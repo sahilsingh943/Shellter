@@ -1,0 +1,15 @@
+.animated-beam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.animated-beam-path {
+  stroke: currentColor;
+  stroke-opacity: 0.14;
+  stroke-width: 2;
+}

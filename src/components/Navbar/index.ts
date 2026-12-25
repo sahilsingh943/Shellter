@@ -1,3 +1,4 @@
+export { Brand } from './Brand'
 export { Navbar } from './Navbar'
 export { ProductDropdown } from './ProductDropdown'
 export { navigationItems } from './navbarData'

@@ -1,0 +1,28 @@
+.glowing-effect {
+  --glow-angle: 0deg;
+  --glow-spread: 48deg;
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+  /* Cut out the middle so only the 2px ring shows. */
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* The arc of the ring that faces the pointer. */
+.glowing-effect::before {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(#090b0c, #838484, #090b0c, #565758, #090b0c);
+  mask: conic-gradient(from calc(var(--glow-angle) - var(--glow-spread)), transparent, #000 var(--glow-spread), transparent calc(var(--glow-spread) * 2));
+  content: "";
+}
+
+.glowing-effect[data-active="true"] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glowing-effect { display: none; }
+}

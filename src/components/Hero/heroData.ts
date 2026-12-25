@@ -12,15 +12,16 @@ export const headline: readonly (readonly HeadlinePart[])[] = [
     { text: 'macOS,', platform: 'mac' },
     { text: 'Linux', platform: 'linux', delay: 0.04 },
     { text: 'or' },
-    { text: 'Shelter OS', platform: 'shelter', delay: 0.08 },
+    { text: 'Shellter OS', platform: 'shelter', delay: 0.08 },
   ],
   [{ text: 'directly in your' }, { text: 'browser.', platform: 'browser' }],
 ]
 
 export const heroCopy = {
-  description: 'Shelter brings your computer to the cloud. Choose your operating system, customize your hardware, and access your workspace from any device, anywhere.',
+  description: 'Shellter brings your computer to the cloud. Choose your operating system, customize your hardware, and access your workspace from any device, anywhere.',
+  stream: 'Windows, macOS, Linux, Android and Shellter screens moving out from the center of the page.',
   primaryAction: 'Get Early Access',
-  secondaryAction: 'Explore Shelter',
+  secondaryAction: 'Explore Shellter',
 }
 
 export const layoutSpring = { type: 'spring', stiffness: 260, damping: 32, mass: 0.85 } as const

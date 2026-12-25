@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
+import { Link, NavLink } from 'react-router-dom'
+import { Brand } from './Brand'
 import { ProductDropdown } from './ProductDropdown'
 import { navigationItems, type DropdownId } from './navbarData'
 import './Navbar.css'
@@ -80,10 +82,7 @@ export function Navbar() {
   return (
     <header className="shelter-header">
       <nav className="shelter-navbar" ref={navRef} aria-label="Main navigation">
-        <a className="navbar-brand" href="/" onClick={closeNavigation}>
-          <span className="navbar-brand-mark" aria-hidden="true"><span /></span>
-          <span>Shelter</span>
-        </a>
+        <Brand onClick={closeNavigation} />
         <button
           ref={mobileButton}
           className="navbar-mobile-toggle"
@@ -102,6 +101,9 @@ export function Navbar() {
           <div className="navbar-navigation" data-menu-open={Boolean(openMenu)}>
             {navigationItems.map((item) => {
               if ('href' in item) {
+                if (item.built) {
+                  return <NavLink className="navbar-link" to={item.href} key={item.href} onClick={closeNavigation}>{item.label}</NavLink>
+                }
                 return <a className="navbar-link" href={item.href} key={item.href} onClick={closeNavigation}>{item.label}</a>
               }
 
@@ -142,9 +144,8 @@ export function Navbar() {
               <FaGithub size={18} aria-hidden="true" />
               GitHub
             </a>
-            <a className="navbar-link" href="/sign-in" onClick={closeNavigation}>Sign In</a>
-            <a className="navbar-button navbar-button-outline" href="/sign-up" onClick={closeNavigation}>Sign Up</a>
-            <a className="navbar-button navbar-button-primary" href="/try" onClick={closeNavigation}>Try Now</a>
+            <Link className="navbar-link" to="/sign-in" onClick={closeNavigation}>Sign In</Link>
+            <Link className="navbar-button navbar-button-primary" to="/sign-up" onClick={closeNavigation}>Get Early Access</Link>
           </div>
         </div>
       </nav>

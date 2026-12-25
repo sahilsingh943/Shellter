@@ -1,0 +1,128 @@
+.auth-page h1:focus-visible { outline: none; }
+
+.cloud-orbit {
+  position: relative;
+  aspect-ratio: 450 / 330;
+}
+
+/*
+ * A masked ellipse shows a metallic disc turning in the ring's own plane, so only the disc moves.
+ * The ellipse is thicker at the bottom, which reads as the near side in perspective.
+ */
+.cloud-ring {
+  position: absolute;
+  top: 12.73%;
+  left: 3.33%;
+  width: 91.56%;
+  aspect-ratio: 412 / 140;
+  overflow: hidden;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 412 140'%3E%3Cpath fill-rule='evenodd' transform='translate(206 70) rotate(-14)' d='M-208 0A208 47 0 0 1 208 0A208 47 0 0 1 -208 0ZM-205.4 -.9A205.4 44 0 0 1 205.4 -.9A205.4 44 0 0 1 -205.4 -.9Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Keeps only the near half, split along the ring's 14deg tilt, so the far half stays behind the cloud. */
+.cloud-ring--front { clip-path: polygon(0 86.7%, 100% 13.3%, 100% 100%, 0 100%); }
+
+/* Two dark highlights with fading tails, so the direction of travel is easy to see. */
+.cloud-ring span {
+  position: absolute;
+  top: 50%;
+  left: -2%;
+  width: 104%;
+  aspect-ratio: 1;
+  margin-top: -52%;
+  border-radius: 50%;
+  background: conic-gradient(#c4c4cc, #09090b 3%, #52525b 14%, #a1a1aa 28%, #c4c4cc 50%, #202222 53%, #71717a 64%, #a1a1aa 78%, #c4c4cc);
+  animation: cloud-ring-spin 9s linear infinite;
+}
+
+@keyframes cloud-ring-spin {
+  from { transform: rotate(-14deg) rotateX(77.3deg) rotateZ(0deg); }
+  to { transform: rotate(-14deg) rotateX(77.3deg) rotateZ(-360deg); }
+}
+
+.cloud-tile {
+  position: absolute;
+  isolation: isolate;
+  aspect-ratio: 1;
+  border: 1px solid white;
+  border-radius: 22%;
+  background: linear-gradient(145deg, #fff, #f0f0f2);
+  box-shadow: 0 10px 20px -6px rgb(0 0 0 / 20%), 0 1px 3px rgb(0 0 0 / 10%);
+  color: #202222;
+}
+
+.cloud-tile-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  filter: grayscale(1) brightness(0.8) contrast(1.3);
+  animation: cloud-tile-rest 12s ease-in-out var(--tile-delay) infinite;
+}
+
+.cloud-tile-icon > svg { width: 54%; height: 54%; }
+/* This icon has built-in padding. */
+.cloud-tile[data-os="linux"] .cloud-tile-icon > svg { width: 68%; height: 68%; }
+
+.cloud-tile-icon--color {
+  color: var(--tile-glow);
+  filter: none;
+}
+
+.cloud-tile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 16px 3px color-mix(in srgb, var(--tile-glow) 50%, transparent);
+}
+
+.cloud-tile::before,
+.cloud-tile-icon--color {
+  opacity: 0;
+  animation: cloud-tile-active 12s ease-in-out var(--tile-delay) infinite;
+}
+
+/* Four tiles share the 12s loop. Each stays inside its own 25% slot, so only one is ever active. */
+@keyframes cloud-tile-active {
+  0%, 25%, 100% { opacity: 0; }
+  9%, 16% { opacity: 1; }
+}
+
+@keyframes cloud-tile-rest {
+  0%, 25%, 100% { opacity: 1; }
+  9%, 16% { opacity: 0; }
+}
+
+/* Greys that end in the --primary button color. */
+.auth-wave {
+  --wave-top: #565758;
+  --wave-middle: #1d1f20;
+  --wave-bottom: var(--primary);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-width: none;
+  height: 100%;
+  animation: auth-wave-flow linear infinite;
+}
+
+.auth-wave--back { --wave-middle: #565758; --wave-bottom: #565758; width: 320%; opacity: 0.2; animation-duration: 34s; }
+.auth-wave--middle { --wave-bottom: #1d1f20; width: 260%; opacity: 0.45; animation-duration: 25s; animation-direction: reverse; }
+.auth-wave--front { width: 200%; animation-duration: 18s; }
+
+@keyframes auth-wave-flow {
+  to { transform: translateX(-50%); }
+}
+
+@media (min-width: 768px) {
+  .cloud-tile::before { box-shadow: 0 0 30px 6px color-mix(in srgb, var(--tile-glow) 50%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-ring span { animation: none; transform: rotate(-14deg) rotateX(77.3deg); }
+  .cloud-tile::before,
+  .cloud-tile-icon,
+  .auth-wave { animation: none; }
+}

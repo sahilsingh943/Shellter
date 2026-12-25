@@ -1,9 +1,10 @@
 import { useEffect, useId, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { LayoutGroup, motion, MotionConfig, useReducedMotion } from 'motion/react'
+import { ImageStream } from '../ImageStream'
 import { easeOutQuint, headline, heroCopy, layoutSpring } from './heroData'
 import { PlatformBadge } from './PlatformBadge'
-import { DesktopPreview } from './DesktopPreview'
+import { streamCards } from './streamCards'
 import './Hero.css'
 
 export interface HeroProps {
@@ -41,32 +42,40 @@ export function Hero({ onPrimaryClick, onSecondaryClick }: HeroProps) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="shelter-hero" aria-labelledby={id}>
+        <h1 id={id} aria-label={headingText}>
+          {headline.map((parts, row) => {
+            const showBadges = reduced || row < visibleRows
+            return (
+              <LayoutGroup id={`${id}-row-${row}`} key={row}>
+                <motion.span className="hero-line" {...entrance(row, true)}>
+                  {parts.map(({ platform, text, delay = 0 }) => (
+                    <span
+                      key={text}
+                      className="hero-word"
+                      data-reserve={Boolean(platform && !showBadges)}
+                    >
+                      {platform && showBadges && (
+                        <PlatformBadge platform={platform} reducedMotion={reduced} delay={delay} />
+                      )}
+                      <motion.span layout={reduced ? false : 'position'} transition={{ layout: layoutSpring }}>
+                        {text}
+                      </motion.span>
+                    </span>
+                  ))}
+                </motion.span>
+              </LayoutGroup>
+            )
+          })}
+        </h1>
+        <motion.div
+          className="hero-stream"
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={reduced ? { duration: 0 } : { duration: 1, delay: 0.3, ease: easeOutQuint }}
+        >
+          <ImageStream cards={streamCards} label={heroCopy.stream} />
+        </motion.div>
         <div className="hero-copy">
-          <h1 id={id} aria-label={headingText}>
-            {headline.map((parts, row) => {
-              const showBadges = reduced || row < visibleRows
-              return (
-                <LayoutGroup id={`${id}-row-${row}`} key={row}>
-                  <motion.span className="hero-line" {...entrance(row, true)}>
-                    {parts.map(({ platform, text, delay = 0 }) => (
-                      <span
-                        key={text}
-                        className="hero-word"
-                        data-reserve={Boolean(platform && !showBadges)}
-                      >
-                        {platform && showBadges && (
-                          <PlatformBadge platform={platform} reducedMotion={reduced} delay={delay} />
-                        )}
-                        <motion.span layout={reduced ? false : 'position'} transition={{ layout: layoutSpring }}>
-                          {text}
-                        </motion.span>
-                      </span>
-                    ))}
-                  </motion.span>
-                </LayoutGroup>
-              )
-            })}
-          </h1>
           <motion.p className="hero-description" {...entrance(3.1)}>{heroCopy.description}</motion.p>
           <motion.div className="hero-actions" {...entrance(3.8)}>
             <button className="hero-primary" type="button" disabled={!onPrimaryClick} onClick={onPrimaryClick}>
@@ -78,8 +87,6 @@ export function Hero({ onPrimaryClick, onSecondaryClick }: HeroProps) {
             </button>
           </motion.div>
         </div>
-        <DesktopPreview platform="macos" />
-        <DesktopPreview platform="windows" />
       </section>
     </MotionConfig>
   )

@@ -1,0 +1,237 @@
+.browser-hub {
+  position: relative;
+  /* No top padding: the hero's bottom padding is the gap between the two. */
+  padding: 0 16px 72px;
+  overflow-x: clip;
+  /* Clears the sticky navbar when the hero button scrolls here. */
+  scroll-margin-top: 82px;
+}
+
+.browser-hub-stage {
+  position: relative;
+  max-width: clamp(880px, 62vw, 1180px);
+  margin-inline: auto;
+  perspective: 1800px;
+  animation: browser-hub-float 9s ease-in-out infinite alternate;
+}
+
+@keyframes browser-hub-float {
+  from { transform: translateY(6px); }
+  to { transform: translateY(-6px); }
+}
+
+.browser-hub-window {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--background);
+  box-shadow: var(--shadow-large);
+  transform: rotateX(5deg);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-hub-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 8px 10px 0;
+  background: var(--muted);
+}
+
+.browser-hub-dots {
+  display: none;
+  align-self: center;
+  gap: 7px;
+  padding: 0 12px 6px 6px;
+}
+
+.browser-hub-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--control-border);
+}
+
+.browser-hub-tab {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.browser-hub-tab svg { flex: none; }
+.browser-hub-tab:hover { color: var(--foreground); }
+.browser-hub-tab:focus-visible { outline-offset: -3px; }
+
+.browser-hub-tab[aria-pressed="true"] {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.browser-hub-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.browser-hub-address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.browser-hub-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101218;
+}
+
+.browser-hub-screen {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+/* The new screen slides in on top while the old one drifts away underneath, whichever tab was picked. */
+.browser-hub-screen[data-state="active"] {
+  z-index: 1;
+  visibility: visible;
+}
+
+.browser-hub-screen[data-state="active"][data-moving="true"] {
+  box-shadow: 0 0 40px rgb(16 18 24 / 40%);
+  animation: browser-hub-enter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-hub-screen[data-state="previous"] {
+  animation: browser-hub-leave 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes browser-hub-enter {
+  from { transform: translateX(100%); }
+}
+
+@keyframes browser-hub-leave {
+  from { visibility: visible; transform: none; }
+  to { visibility: visible; transform: translateX(-30%); }
+}
+
+/* Glass panels behind the window: the environment that just left, and the one coming next. */
+.browser-hub-side {
+  position: absolute;
+  top: 17%;
+  display: none;
+  width: 34%;
+  height: 66%;
+  align-items: center;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--muted);
+  color: var(--foreground);
+  overflow: hidden;
+}
+
+/* A 16:9 box taller than the panel, so any screen covers it before the blur. */
+.browser-hub-side-backdrop {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 50%;
+  aspect-ratio: 16 / 9;
+  translate: -50% 0;
+  opacity: 0.6;
+  filter: blur(9px);
+  animation: browser-hub-fade 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-hub-side-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 80%);
+  box-shadow: var(--shadow-small);
+  backdrop-filter: blur(6px);
+  animation: browser-hub-icon 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-hub-side--previous {
+  left: -21%;
+  padding-left: 7%;
+  transform: rotateY(32deg);
+}
+
+.browser-hub-side--next {
+  right: -21%;
+  justify-content: flex-end;
+  padding-right: 7%;
+  transform: rotateY(-32deg);
+}
+
+@keyframes browser-hub-icon {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+@keyframes browser-hub-fade {
+  from { opacity: 0; }
+}
+
+.browser-hub-cursor { animation: browser-hub-blink 1.2s steps(1) infinite; }
+
+@keyframes browser-hub-blink {
+  50% { opacity: 0; }
+}
+
+@media (hover: hover) {
+  .browser-hub-window:hover { transform: rotateX(0deg); }
+}
+
+@media (max-width: 480px) {
+  .browser-hub-tab span { position: absolute; clip-path: inset(50%); }
+}
+
+@media (min-width: 640px) {
+  .browser-hub { padding: 0 32px 80px; }
+  .browser-hub-dots { display: flex; }
+  .browser-hub-tab { flex: 0 1 132px; }
+}
+
+@media (min-width: 1100px) {
+  .browser-hub-side { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browser-hub-stage,
+  .browser-hub-screen[data-state],
+  .browser-hub-screen[data-state][data-moving="true"],
+  .browser-hub-side-backdrop,
+  .browser-hub-side-icon,
+  .browser-hub-cursor { animation: none; }
+  .browser-hub-window,
+  .browser-hub-tab { transition: none; }
+}

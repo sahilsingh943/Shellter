@@ -1,4 +1,4 @@
-# Shelter
+# Shellter
 
 React, TypeScript, Vite, and Tailwind CSS frontend foundation.
 

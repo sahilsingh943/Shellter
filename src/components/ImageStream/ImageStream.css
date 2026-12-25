@@ -1,0 +1,67 @@
+.image-stream {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wider than a phone, so the cards stay large enough to read there. */
+.image-stream-stage {
+  width: 240%;
+  margin-left: -70%;
+  container-type: inline-size;
+}
+
+.image-stream-scene {
+  position: relative;
+  height: 22cqw;
+  transform-style: preserve-3d;
+}
+
+.image-stream-card {
+  --size: 24cqw;
+  position: absolute;
+  top: calc(50% - var(--size) / 2);
+  left: calc(50% - var(--size) / 2);
+  overflow: hidden;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 1cqw;
+  background: var(--muted);
+}
+
+.image-stream-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The drawn desktops are 16:9; show their middle square. */
+.image-stream-card > svg {
+  width: 178%;
+  max-width: none;
+  height: 100%;
+  margin-left: -39%;
+}
+
+.image-stream-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.image-stream-toggle:hover { background: var(--muted); }
+.image-stream-toggle:focus-visible { outline-offset: -3px; }
+
+@media (min-width: 768px) {
+  .image-stream-stage { width: 100%; margin-left: 0; }
+  .image-stream-scene { height: 44cqw; }
+  .image-stream-toggle { right: 32px; }
+}
