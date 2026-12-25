@@ -112,9 +112,3 @@ export const progress = [
   { stage: 'Next', active: false, title: 'Accounts and early access', description: 'A way to join, sign in and hear from us.' },
   { stage: 'Later', active: false, title: 'Desktops in your browser', description: 'Windows, macOS, Linux, Shellter Home and Shellter Pro, each with a choice of hardware.' },
 ] as const
-
-export const closingCopy = {
-  heading: 'Your next computer is a place, not a box',
-  description: 'Join early and help shape it.',
-  action: 'Get Early Access',
-}

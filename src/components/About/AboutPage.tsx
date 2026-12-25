@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { GlowingEffect } from '../GlowingEffect'
 import { Navbar } from '../Navbar'
-import { aboutCopy, changes, changesCopy, closingCopy, principles, principlesHeading, progress, progressCopy } from './aboutData'
+import { aboutCopy, changes, changesCopy, principles, principlesHeading, progress, progressCopy } from './aboutData'
 import { GettingStarted } from './GettingStarted'
 import { GrowingShell } from './GrowingShell'
 import { Manifesto } from './Manifesto'
@@ -79,12 +78,6 @@ export function AboutPage() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="about-closing" aria-labelledby={`${id}-closing`}>
-          <h2 id={`${id}-closing`}>{closingCopy.heading}</h2>
-          <p>{closingCopy.description}</p>
-          <Link className="about-action" to="/sign-up">{closingCopy.action}</Link>
         </section>
       </main>
     </>

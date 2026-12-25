@@ -3,13 +3,14 @@ import { FaApple, FaLinux, FaWindows } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import { WindowsScreen } from '../BrowserHub/OsScreens'
 import { sizes } from '../HowItWorks/howItWorksData'
-import { closingCopy, type StartStepId } from './aboutData'
+import { footerCopy } from '../Footer/footerData'
+import type { StartStepId } from './aboutData'
 
 /** The small picture inside each getting-started card. */
 export function StepVisual({ id }: { id: StartStepId }) {
   switch (id) {
     case 'account':
-      return <Link className="start-action" to="/sign-up">{closingCopy.action}</Link>
+      return <Link className="start-action" to="/sign-up">{footerCopy.action}</Link>
     case 'system':
       return (
         <div className="start-options" aria-hidden="true">

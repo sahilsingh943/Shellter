@@ -22,9 +22,10 @@ function wallControl(angle: number) {
 function chamber(index: number) {
   const start = index * step
   const end = start + step
-  const angles = [0.25, 0.5, 0.75, 1].map((part) => start + step * part)
-  const outer = angles.map((angle) => point(angle, radiusAt(angle)))
-  const inner = [0.75, 0.5, 0.25, 0].map((part) => start + step * part).map((angle) => point(angle, radiusAt(angle - turn)))
+  // Short enough steps that the edge stays round in the footer, where the shell is drawn largest.
+  const angles = Array.from({ length: 11 }, (_, part) => start + step * part / 10)
+  const outer = angles.slice(1).map((angle) => point(angle, radiusAt(angle)))
+  const inner = angles.slice(0, -1).reverse().map((angle) => point(angle, radiusAt(angle - turn)))
   return [
     `M${point(start, radiusAt(start))}`,
     ...outer.map((position) => `L${position}`),

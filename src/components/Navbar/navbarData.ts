@@ -104,7 +104,8 @@ export const navigationItems: readonly (NavigationLink | DropdownConfig)[] = [
       {
         label: 'Global Regions',
         href: '/infra/regions',
-        description: 'Explore planned cloud infrastructure locations.',
+        built: true,
+        description: 'Choose where your desktop runs.',
         icon: Globe,
       },
       {
