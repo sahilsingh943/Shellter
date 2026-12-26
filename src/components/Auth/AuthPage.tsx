@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Eye, EyeOff, LockKeyhole, Mail, User } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useSession } from '../ShellStore/useSession'
 import { authCopy, minPasswordLength, socialProviders, type AuthMode } from './authData'
 import { AuthField } from './AuthField'
 import { AuthShowcase } from './AuthShowcase'
@@ -8,6 +9,8 @@ import './Auth.css'
 
 export function AuthPage({ mode }: { mode: AuthMode }) {
   const id = useId()
+  const navigate = useNavigate()
+  const { signedIn, togglePreview } = useSession()
   const heading = useRef<HTMLHeadingElement>(null)
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [notice, setNotice] = useState('')
@@ -30,6 +33,12 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    // shortcut: any input opens the dashboard preview in `npm run dev`; nothing is checked, so this must never reach a build.
+    if (import.meta.env.DEV) {
+      if (!signedIn) togglePreview()
+      navigate('/dashboard')
+      return
+    }
     showUnavailable(isSignUp ? 'Account creation' : 'Sign in')
   }
 

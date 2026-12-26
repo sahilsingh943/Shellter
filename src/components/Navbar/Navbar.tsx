@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import { Link, NavLink } from 'react-router-dom'
+import { useSession } from '../ShellStore/useSession'
 import { Brand } from './Brand'
 import { ProductDropdown } from './ProductDropdown'
 import { navigationItems, type DropdownId } from './navbarData'
@@ -16,6 +17,7 @@ const desktopHover = '(width >= 1280px) and (hover: hover)'
 
 export function Navbar() {
   const [openMenu, setOpenMenu] = useState<OpenDropdown | null>(null)
+  const { signedIn } = useSession()
   const [mobileOpen, setMobileOpen] = useState(false)
   const id = useId()
   const navRef = useRef<HTMLElement>(null)
@@ -144,7 +146,7 @@ export function Navbar() {
               <FaGithub size={18} aria-hidden="true" />
               GitHub
             </a>
-            <Link className="navbar-link" to="/sign-in" onClick={closeNavigation}>Sign In</Link>
+            <Link className="navbar-link" to={signedIn ? '/dashboard' : '/sign-in'} onClick={closeNavigation}>{signedIn ? 'Dashboard' : 'Sign In'}</Link>
             <Link className="navbar-button navbar-button-primary" to="/sign-up" onClick={closeNavigation}>Get Early Access</Link>
           </div>
         </div>

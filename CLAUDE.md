@@ -11,7 +11,7 @@ Windows, macOS, Linux, Shellter Home (everyday use), and Shellter Pro (demanding
 environment, configure hardware, and use the desktop from a browser.
 
 This repo is currently the **marketing frontend only**: a landing page (`Navbar` + animated `Hero`)
-plus `/about`, `/shell-store`, `/infra/regions`, `/sign-in` and `/sign-up` pages. There is no backend, API layer, real authentication, state management,
+plus `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, `/sign-in` and `/sign-up` pages. There is no backend, API layer, real authentication, state management,
 test suite, or CI yet.
 
 - The product name is **Shellter** (two l's) in all copy. Internal names keep the old spelling: this folder, `package.json`, CSS classes,
@@ -28,6 +28,7 @@ test suite, or CI yet.
 | Hero CTAs | "Get Early Access" goes to `/sign-up`; "Explore Shellter" scrolls to `#browser-hub` (handlers in `App.tsx`) |
 | `/sign-in`, `/sign-up` (`AuthPage`) | UI and native form validation only; submit, Google, GitHub and "Forgot?" show a "not available yet" message and send nothing |
 | `/about` (`AboutPage`): beam hero, getting-started steps, manifesto, comparison, growing shell, principles, progress | Built; principles and progress order are drafts for the owner to confirm |
+| `/dashboard` (`DashboardPage`): one tab per desktop, settings rail, start and stop, new and delete | First design; desktops are pictures and live in `localStorage` only. Needs a session: a build always redirects to `/sign-in`; in `npm run dev` submitting the sign-in or sign-up form opens it without checking anything |
 | `/shell-store` (`ShellStorePage`): Apps (search, categories, featured) and My Apps (`?tab=my-apps`) | First design; example catalog, installs saved in `localStorage` only, apps do not open. My Apps needs a session (`useSession.ts`); nobody can sign in yet, so `npm run dev` shows a preview toggle |
 | `/infra/regions` (`RegionsPage`): dotted world map, region list, delay and price | Built; AWS region list, prices are examples, choice is kept in `?region=` only |
 | Every other nav destination in `navbarData.ts` | Link only, no page; set `built: true` on a link once its page exists |
@@ -94,6 +95,7 @@ src/
     ImageStream/           # two rails of cards riding out of the center in 3D, own code after 21st.dev's Image Stream Hero; used by Hero
     AnimatedBeam/          # light pulse along a curve between two refs (adapted from 21st.dev, MIT credit in the file)
     Footer/                # invitation, turning shell, link card; links come from navbarData.ts. Rendered by WithFooter in App.tsx
+    Dashboard/             # /dashboard, no Navbar or Footer; dashboardData.ts (panels, disk sizes, prices), useMachines.ts (desktops), DesktopStage, SidePanel, NewDesktop, OptionList
     GlowingEffect/         # border light that follows the pointer; put it inside any `position: relative` parent (adapted from 21st.dev)
     HowItWorks/            # landing section: pick a system and size, step 3 previews the result
     BrowserHub/            # landing section: browser window that slides through OS screens

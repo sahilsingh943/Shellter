@@ -37,3 +37,6 @@ function chamber(index: number) {
 
 /** SVG paths around (0, 0), from the smallest chamber to the largest. */
 export const shellChambers = Array.from({ length: chamberCount }, (_, index) => chamber(index))
+
+/** Chambers in use for each hardware size; the last size fills the shell. */
+export const sizeChambers = [16, 23, chamberCount] as const

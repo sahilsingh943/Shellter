@@ -1,16 +1,13 @@
 import { useId, useState, type CSSProperties } from 'react'
 import { sizes } from '../HowItWorks/howItWorksData'
 import { shellCopy } from './aboutData'
-import { shellChambers } from './shellChambers'
-
-/** Chambers in use for each hardware size; the last size fills the shell. */
-const chambersPerSize = [16, 23, shellChambers.length]
+import { shellChambers, sizeChambers } from './shellChambers'
 
 export function GrowingShell() {
   const id = useId()
   const [sizeIndex, setSizeIndex] = useState(1)
   const { label: size, cpu, ram } = sizes[sizeIndex]
-  const filled = chambersPerSize[sizeIndex]
+  const filled = sizeChambers[sizeIndex]
 
   return (
     <section className="about-section about-shell" aria-labelledby={id}>
@@ -31,7 +28,7 @@ export function GrowingShell() {
             key={path}
             d={path}
             data-filled={index < filled}
-            style={{ '--chamber': index / shellChambers.length, '--order': Math.max(0, index - chambersPerSize[0]) } as CSSProperties}
+            style={{ '--chamber': index / shellChambers.length, '--order': Math.max(0, index - sizeChambers[0]) } as CSSProperties}
           />
         ))}
       </svg>

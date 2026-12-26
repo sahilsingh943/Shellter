@@ -2,6 +2,7 @@ import { BrowserRouter, Outlet, Route, Routes, useNavigate } from 'react-router-
 import { AboutPage } from './components/About'
 import { AuthPage } from './components/Auth'
 import { BrowserHub } from './components/BrowserHub'
+import { DashboardPage } from './components/Dashboard'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
@@ -29,7 +30,7 @@ function LandingPage() {
   )
 }
 
-/** Every page except sign in and sign up ends with the footer. */
+/** Every page except sign in, sign up and the dashboard ends with the footer. */
 function WithFooter() {
   return (
     <>
@@ -45,6 +46,7 @@ function App() {
       <Routes>
         <Route path="/sign-in" element={<AuthPage key="sign-in" mode="sign-in" />} />
         <Route path="/sign-up" element={<AuthPage key="sign-up" mode="sign-up" />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route element={<WithFooter />}>
           <Route path="/about" element={<AboutPage />} />
           <Route path="/shell-store" element={<ShellStorePage />} />
