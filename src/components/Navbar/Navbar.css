@@ -178,6 +178,8 @@
 }
 
 .account-name { font-weight: 500; }
+/* Without a name the email stands here alone, and that keeps its own letters. */
+.account-name:has(+ .account-email) { text-transform: capitalize; }
 
 .account-email {
   color: var(--muted-foreground);
