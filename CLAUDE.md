@@ -113,7 +113,7 @@ src/
     ShellStore/            # /shell-store page; storeData.ts (catalog, categories, copy), useInstalledApps.ts (localStorage), AppsView, MyAppsView (system switcher)
     ImageStream/           # two rails of cards riding out of the center in 3D, own code after 21st.dev's Image Stream Hero; used by Hero
     AnimatedBeam/          # light pulse along a curve between two refs (adapted from 21st.dev, MIT credit in the file)
-    Footer/                # invitation, turning shell, link card; links in footerData.ts. Rendered by WithFooter in App.tsx
+    Footer/                # invitation, turning shell, link card; links in footerData.ts. StickerWordmark is the big name that peels when pulled (geometry in fold.ts, tested in server/fold.test.ts). Rendered by WithFooter in App.tsx
     Dashboard/             # /dashboard, no Navbar or Footer; dashboardData.ts (panels, disk sizes, prices), useMachines.ts (desktops), DesktopStage, SidePanel, NewDesktop, OptionList
     GlowingEffect/         # border light that follows the pointer; put it inside any `position: relative` parent (adapted from 21st.dev)
     HowItWorks/            # landing section: pick a system and size, step 3 previews the result

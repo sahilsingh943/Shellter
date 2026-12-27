@@ -101,14 +101,39 @@
   white-space: nowrap;
 }
 
-.footer-wordmark { width: 100%; }
+/* Sideways pulls lift the sticker, up and down still scrolls the page. */
+.footer-wordmark {
+  overflow: visible;
+  width: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.footer-wordmark:active { cursor: grabbing; }
 
 .footer-wordmark text {
-  fill: var(--foreground);
-  opacity: 0.1;
   font-size: 122px;
   font-weight: 600;
 }
+
+.footer-imprint { fill: var(--foreground); opacity: 0.1; }
+
+/* The same blues as the shell behind the card. */
+.footer-sticker tspan { fill: color-mix(in srgb, #5263ff calc(100% - var(--letter) * 50%), #dfe3ff); }
+
+.footer-sticker-edge {
+  fill: #ffffff;
+  stroke: #ffffff;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+
+.footer-sticker { filter: drop-shadow(0 1px 1.5px rgb(9 11 12 / 28%)); }
+.footer-flap { filter: drop-shadow(0 2px 3px rgb(9 11 12 / 32%)); }
+
+.footer-sticker-light { opacity: 0; transition: opacity 200ms ease; }
+.footer-wordmark:hover .footer-sticker-light { opacity: 1; }
 
 .footer-copyright,
 .footer-status { color: var(--muted-foreground); font-size: 0.8125rem; }
@@ -131,5 +156,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-action { transition: none; }
+  .footer-action,
+  .footer-sticker-light { transition: none; }
 }

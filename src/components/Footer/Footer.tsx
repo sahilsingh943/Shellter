@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { shellChambers } from '../About/shellChambers'
 import { Brand } from '../Navbar'
 import { footerCopy, footerGroups } from './footerData'
+import { StickerWordmark } from './StickerWordmark'
 import './Footer.css'
 
 /** Puts the round back of the shell above the card and keeps its open end behind it. */
@@ -54,9 +55,7 @@ export function Footer() {
           ))}
         </nav>
 
-        <svg className="footer-wordmark" viewBox="0 0 400 104" aria-hidden="true">
-          <text x="-4" y="98" textLength="404">Shellter</text>
-        </svg>
+        <StickerWordmark />
 
         <p className="footer-copyright">{footerCopy.copyright}</p>
         <p className="footer-status">{footerCopy.status}</p>
