@@ -1,28 +1,39 @@
-import { BrowserRouter, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AboutPage } from './components/About'
 import { AuthPage } from './components/Auth'
 import { BrowserHub } from './components/BrowserHub'
 import { DashboardPage } from './components/Dashboard'
+import { EarlyAccessPage } from './components/EarlyAccess'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Navbar } from './components/Navbar'
 import { RegionsPage } from './components/Regions'
 import { ShellStorePage } from './components/ShellStore'
+import { SupportPage } from './components/Support'
+import { WindowsPage } from './components/Windows'
+import { WindowsSandboxPage } from './components/WindowsSandbox'
+
+function scrollToSection(id: string) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+}
 
 function LandingPage() {
   const navigate = useNavigate()
+  const { hash, key } = useLocation()
 
-  function exploreShelter() {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById('browser-hub')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-  }
+  // The router does not scroll to #links itself; `key` also covers a second click on the same one.
+  useEffect(() => {
+    if (hash) scrollToSection(hash.slice(1))
+  }, [hash, key])
 
   return (
     <>
       <Navbar />
       <main>
-        <Hero onPrimaryClick={() => navigate('/sign-up')} onSecondaryClick={exploreShelter} />
+        <Hero onPrimaryClick={() => navigate('/early-access')} onSecondaryClick={() => scrollToSection('browser-hub')} />
         <BrowserHub />
         <HowItWorks />
       </main>
@@ -46,11 +57,17 @@ function App() {
       <Routes>
         <Route path="/sign-in" element={<AuthPage key="sign-in" mode="sign-in" />} />
         <Route path="/sign-up" element={<AuthPage key="sign-up" mode="sign-up" />} />
+        <Route path="/forgot-password" element={<AuthPage key="forgot-password" mode="forgot-password" />} />
+        <Route path="/reset-password" element={<AuthPage key="reset-password" mode="reset-password" />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/operating-systems/windows/try" element={<WindowsSandboxPage />} />
         <Route element={<WithFooter />}>
+          <Route path="/early-access" element={<EarlyAccessPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/shell-store" element={<ShellStorePage />} />
           <Route path="/infra/regions" element={<RegionsPage />} />
+          <Route path="/help/support-ticket" element={<SupportPage />} />
+          <Route path="/operating-systems/windows" element={<WindowsPage />} />
           <Route path="*" element={<LandingPage />} />
         </Route>
       </Routes>

@@ -1,8 +1,12 @@
 import { useId, type ReactNode } from 'react'
-import { FaApple, FaWindows } from 'react-icons/fa'
+import { FaApple } from 'react-icons/fa'
 import linuxShot from '../../assets/images/browser-hub/linux.webp'
 import macShot from '../../assets/images/browser-hub/macos.webp'
 import windowsShot from '../../assets/images/browser-hub/windows.webp'
+import windows7Shot from '../../assets/images/windows/windows-7.webp'
+import windows8Shot from '../../assets/images/windows/windows-8.webp'
+import windows10Shot from '../../assets/images/windows/windows-10.webp'
+import windows11Shot from '../../assets/images/windows/windows-11.webp'
 
 /** Simplified desktops drawn on a 960 x 540 canvas. */
 function Screen({ children }: { children: ReactNode }) {
@@ -38,39 +42,6 @@ function FileWindow({ x, y, surface, sidebar, line, folder, controls }: FileWind
         </g>
       ))}
     </g>
-  )
-}
-
-export function WindowsScreen() {
-  const id = useId()
-
-  return (
-    <Screen>
-      <defs>
-        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e6f1ff" />
-          <stop offset="1" stopColor="#a9c8ff" />
-        </linearGradient>
-        <linearGradient id={`${id}-petal`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8fb4ff" />
-          <stop offset="0.5" stopColor="#3e6eff" />
-          <stop offset="1" stopColor="#1c3a8a" />
-        </linearGradient>
-      </defs>
-      <rect width="960" height="540" fill={`url(#${id}-sky)`} />
-      {[-76, -52, -28, 0, 28, 52, 76].map((angle) => (
-        <path key={angle} d="M640 560C520 420 540 220 640 90 740 220 760 420 640 560Z" fill={`url(#${id}-petal)`} opacity="0.62" transform={`rotate(${angle} 640 520)`} />
-      ))}
-      <FileWindow
-        x={110} y={84} surface="#ffffff" sidebar="#f3f6fc" line="#d5dceb" folder="#f4cb5a"
-        controls={<path d="M404 22H414M430 17H440V27H430ZM456 17 466 27M466 17 456 27" fill="none" stroke="#52525b" strokeWidth="1.5" />}
-      />
-      <rect y="494" width="960" height="46" fill="#f6f9ff" opacity="0.92" />
-      <FaWindows x={366} y={506} size={22} fill="#0078d4" />
-      {['#1c3a8a', '#f4cb5a', '#3e6eff', '#1d7d84', '#7b96ff'].map((color, index) => (
-        <rect key={color} x={408 + index * 40} y="506" width="22" height="22" rx="6" fill={color} />
-      ))}
-    </Screen>
   )
 }
 
@@ -192,6 +163,22 @@ function ScreenPhoto({ src, width, height, position = 'center' }: ScreenPhotoPro
 
 export function WindowsPhoto() {
   return <ScreenPhoto src={windowsShot} width={2000} height={1090} />
+}
+
+export function WindowsScreen() {
+  return <ScreenPhoto src={windows11Shot} width={1600} height={868} position="left" />
+}
+
+export function Windows10Screen() {
+  return <ScreenPhoto src={windows10Shot} width={1600} height={900} />
+}
+
+export function Windows8Screen() {
+  return <ScreenPhoto src={windows8Shot} width={1080} height={607} />
+}
+
+export function Windows7Screen() {
+  return <ScreenPhoto src={windows7Shot} width={1080} height={607} />
 }
 
 // Anchor to the top so the menu bar and window stay in frame.

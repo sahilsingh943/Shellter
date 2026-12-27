@@ -4,7 +4,7 @@
   padding: 0 16px 72px;
   overflow-x: clip;
   /* Clears the sticky navbar when the hero button scrolls here. */
-  scroll-margin-top: 82px;
+  scroll-margin-top: calc(var(--navbar-height) + 24px);
 }
 
 .browser-hub-stage {

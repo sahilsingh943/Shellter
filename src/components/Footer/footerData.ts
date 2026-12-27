@@ -1,4 +1,4 @@
-import { navigationItems, type NavigationLink } from '../Navbar'
+import type { NavigationLink } from '../Navbar'
 
 export const footerCopy = {
   heading: 'Your next computer is a place, not a box',
@@ -14,17 +14,41 @@ interface FooterGroup {
   links: readonly NavigationLink[]
 }
 
-/** Navbar entries without a place in the footer: a placeholder, and a second link to help. */
-const leftOut = ['/page', '/help']
-
-/** Taken from the navbar, so a page marked `built` there becomes a link here too. */
+/** Links without `built` show as "Soon" until their page exists. */
 export const footerGroups: readonly FooterGroup[] = [
-  ...navigationItems.flatMap((item) => 'links' in item
-    ? [{ label: item.label, links: item.links.filter(({ href }) => !leftOut.includes(href)) }]
-    : []),
+  {
+    label: 'Operating System',
+    links: [
+      { label: 'Windows', href: '/operating-systems/windows', built: true },
+      { label: 'Mac', href: '/operating-systems/mac' },
+      { label: 'Linux', href: '/operating-systems/linux' },
+      { label: 'Shellter Home', href: '/products/home' },
+      { label: 'Shellter Pro', href: '/products/pro' },
+    ],
+  },
+  {
+    label: 'Infra',
+    links: [
+      { label: 'Compute', href: '/infra/compute' },
+      { label: 'Cloud Storage', href: '/infra/storage' },
+      { label: 'Global Regions', href: '/infra/regions', built: true },
+      { label: 'Security', href: '/infra/security' },
+    ],
+  },
+  {
+    label: 'Help',
+    links: [
+      { label: 'Raise a Support Ticket', href: '/help/support-ticket', built: true },
+      { label: 'Documentation', href: '/docs' },
+    ],
+  },
   {
     label: 'Explore',
-    links: navigationItems.flatMap((item) => 'links' in item || leftOut.includes(item.href) ? [] : [item]),
+    links: [
+      { label: 'Shell Store', href: '/shell-store', built: true },
+      { label: 'About', href: '/about', built: true },
+      { label: 'Blog', href: '/blog' },
+    ],
   },
   {
     label: 'Account',

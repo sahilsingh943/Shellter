@@ -1,0 +1,103 @@
+.wsandbox {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--background);
+}
+
+.wsandbox header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.wsandbox h1 { margin-right: auto; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+
+.wsandbox p {
+  flex-basis: 100%;
+  order: 1;
+  padding: 2px 8px 4px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.wsandbox a,
+.wsandbox button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wsandbox a:hover,
+.wsandbox button:hover { background: var(--muted); }
+
+.wsandbox button span { display: none; }
+.wsandbox iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+
+.wsandbox-section {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 80px 16px 0;
+}
+
+.wsandbox-intro { max-width: 36em; margin-top: 12px; color: var(--muted-foreground); }
+
+.wsandbox-screen {
+  overflow: hidden;
+  height: clamp(520px, 80svh, 740px);
+  margin-top: 24px;
+  border: 1px solid #00000024;
+  border-radius: var(--radius-card);
+  background: #000;
+  box-shadow: var(--shadow-large);
+}
+
+.wsandbox-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.wsandbox-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+}
+
+.wsandbox-foot p { flex: 1 1 300px; color: var(--muted-foreground); }
+
+.wsandbox-foot a,
+.wsandbox-foot button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wsandbox-foot a:hover,
+.wsandbox-foot button:hover { background: var(--muted); }
+
+@media (min-width: 768px) {
+  .wsandbox-section { padding-inline: 32px; }
+  .wsandbox h1 { margin-right: 0; }
+  .wsandbox p { flex: 1; order: 0; padding: 0; font-size: 0.875rem; }
+  .wsandbox button { padding-inline: 12px; }
+  .wsandbox button span { display: inline; }
+}

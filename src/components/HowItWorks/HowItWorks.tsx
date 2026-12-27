@@ -13,7 +13,7 @@ export function HowItWorks() {
   const { heading, description, system: systemStep, size: sizeStep, open: openStep } = howItWorksCopy
 
   return (
-    <section className="how-it-works" aria-labelledby={id}>
+    <section id="how-it-works" className="how-it-works" aria-labelledby={id}>
       <h2 id={id}>{heading}</h2>
       <p className="how-intro">{description}</p>
       <ol className="how-steps">

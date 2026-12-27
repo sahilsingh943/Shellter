@@ -74,7 +74,7 @@
   display: grid;
   gap: 24px;
   padding-top: 24px;
-  scroll-margin-top: 58px;
+  scroll-margin-top: var(--navbar-height);
 }
 
 .store-side,
@@ -450,8 +450,6 @@
 }
 
 .store-gate-back:hover { color: var(--foreground); text-decoration: underline; }
-
-.store-preview { margin-top: 16px; }
 
 .store-list-heading { margin-top: 44px; }
 

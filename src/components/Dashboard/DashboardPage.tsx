@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { LogOut, Plus, Store } from 'lucide-react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { Brand } from '../Navbar'
-import { useSession } from '../ShellStore/useSession'
-import { detailsOf, maxMachines, panels, statusLabels, type PanelId } from './dashboardData'
+import { signOut, useSession, type User } from '../Auth/useSession'
+import { versions } from '../Windows/versions'
+import { dashboardCopy, detailsOf, maxMachines, panels, statusLabels, type PanelId } from './dashboardData'
 import { DesktopStage } from './DesktopStage'
 import { NewDesktop } from './NewDesktop'
 import { SidePanel } from './SidePanel'
@@ -12,15 +13,22 @@ import './Dashboard.css'
 
 /** Layout after ClickUp's home screen: https://21st.dev/ref/live-screen-click-up/3571dac2961c9dc7 */
 export function DashboardPage() {
-  const { signedIn, togglePreview } = useSession()
-  return signedIn ? <Dashboard onSignOut={togglePreview} /> : <Navigate to="/sign-in" replace />
+  const { user, loading } = useSession()
+  const { search } = useLocation()
+  if (loading) return null
+  return user ? <Dashboard key={user.id} user={user} /> : <Navigate to="/sign-in" replace state={{ from: `/dashboard${search}` }} />
 }
 
-function Dashboard({ onSignOut }: { onSignOut: () => void }) {
-  const { machines, change, start, stop, remove, add } = useMachines()
+function Dashboard({ user }: { user: User }) {
+  const { machines, change, start, stop, remove, add } = useMachines(user.id)
   const [activeId, setActiveId] = useState(machines[0]?.id)
   const [panel, setPanel] = useState<PanelId>('compute')
-  const [creating, setCreating] = useState(false)
+  const [signOutError, setSignOutError] = useState('')
+  // `?install=Windows 95` opens the new desktop form with that version picked.
+  const [params, setParams] = useSearchParams()
+  const install = versions.find(({ name }) => name === params.get('install'))?.name
+  const full = machines.length >= maxMachines
+  const [creating, setCreating] = useState(Boolean(install) && !full)
   const active = machines.find(({ id }) => id === activeId) ?? machines[0]
   const showNew = creating || !active
   const running = machines.filter(({ status }) => status !== 'stopped')
@@ -35,15 +43,22 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
 
   function open(id: string) {
     setActiveId(id)
+    closeForm()
+  }
+
+  function closeForm() {
     setCreating(false)
+    if (install) setParams({}, { replace: true })
   }
 
   return (
     <div className="dash" data-new={showNew}>
       <header className="dash-top">
         <Brand />
+        <span className="dash-user">{user.name}</span>
+        <p role="alert">{signOutError}</p>
         <p>{running.length} of {machines.length} running, <strong>${total.toFixed(2)}/h</strong></p>
-        <button type="button" className="dash-button" onClick={onSignOut}><LogOut size={16} aria-hidden="true" />Sign out</button>
+        <button type="button" className="dash-button" title={user.email} onClick={async () => setSignOutError(await signOut())}><LogOut size={16} aria-hidden="true" />Sign out</button>
       </header>
 
       <nav className="dash-rail" aria-label="Desktop settings">
@@ -73,15 +88,17 @@ function Dashboard({ onSignOut }: { onSignOut: () => void }) {
               </button>
             )
           })}
-          {machines.length < maxMachines && (
+          {!full && (
             <button type="button" className="dash-add" aria-current={showNew} onClick={() => setCreating(true)}>
               <Plus size={20} aria-hidden="true" />New desktop
             </button>
           )}
         </nav>
 
+        {install && full && <p className="dash-full" role="alert">{dashboardCopy.full} {install}</p>}
+
         {showNew ? (
-          <NewDesktop onCreate={(details) => open(add(details))} onCancel={active && (() => setCreating(false))} />
+          <NewDesktop startVersion={install} onCreate={(details) => open(add(details))} onCancel={active && closeForm} />
         ) : (
           <DesktopStage
             key={active.id}

@@ -74,3 +74,6 @@ coverage/
 *.bak
 *.tfstate*
 *.tfvars
+
+# Untouched download of win11React; our trimmed copy is OS/windows-11
+/OS/win11React-master/

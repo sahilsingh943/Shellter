@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useSession } from '../Auth/useSession'
 import { Navbar } from '../Navbar'
 import { AppsView } from './AppsView'
 import { MyAppsView } from './MyAppsView'
 import { SignInReminder } from './SignInReminder'
 import { storeCopy } from './storeData'
 import { useInstalledApps } from './useInstalledApps'
-import { useSession } from './useSession'
 import './ShellStore.css'
 
 const myAppsHref = '/shell-store?tab=my-apps'
@@ -17,7 +17,7 @@ export function ShellStorePage() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const { installed, install, remove } = useInstalledApps()
-  const { signedIn, togglePreview } = useSession()
+  const { user, loading } = useSession()
   const [message, setMessage] = useState('')
   const showMine = params.get('tab') === 'my-apps'
 
@@ -43,12 +43,12 @@ export function ShellStorePage() {
         <nav className="store-tabs" aria-label="Shell Store">
           <Link to="/shell-store" aria-current={showMine ? undefined : 'page'}>Apps</Link>
           <Link to={myAppsHref} aria-current={showMine ? 'page' : undefined}>
-            My Apps{signedIn && installed.length > 0 && <span>{installed.length}</span>}
+            My Apps{user && installed.length > 0 && <span>{installed.length}</span>}
           </Link>
         </nav>
 
-        {showMine && !signedIn && <SignInReminder waiting={installed.length} />}
-        {showMine && signedIn && (
+        {showMine && !loading && !user && <SignInReminder waiting={installed.length} />}
+        {showMine && user && (
           <MyAppsView
             installed={installed}
             onRemove={(app) => { remove(app.id); setMessage(`${app.name} removed from My Apps`) }}
@@ -64,11 +64,6 @@ export function ShellStorePage() {
         )}
 
         <p className="store-note">{storeCopy.note}</p>
-        {import.meta.env.DEV && (
-          <button type="button" className="store-install store-preview" onClick={togglePreview}>
-            Dev only: preview as {signedIn ? 'signed out' : 'signed in'}
-          </button>
-        )}
         <p className="sr-only" role="status">{message}</p>
       </main>
     </>

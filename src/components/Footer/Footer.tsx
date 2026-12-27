@@ -33,7 +33,7 @@ export function Footer() {
       <section className="footer-invite" aria-labelledby={id}>
         <h2 id={id}>{footerCopy.heading}</h2>
         <p>{footerCopy.description}</p>
-        <Link className="footer-action" to="/sign-up">{footerCopy.action}</Link>
+        <Link className="footer-action" to="/early-access">{footerCopy.action}</Link>
       </section>
 
       <div className="footer-card">

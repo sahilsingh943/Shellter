@@ -20,7 +20,9 @@
   padding-inline: 8px;
 }
 
-.dash-top p { margin-left: auto; color: var(--muted-foreground); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.dash-user { overflow: hidden; font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
+.dash-top [role="alert"] { margin-left: auto; }
+.dash-top p { color: var(--muted-foreground); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .dash-top strong { color: var(--foreground); font-weight: 500; }
 
 .dash-button {
@@ -261,6 +263,11 @@
 .dash-new .dash-hint { margin-top: 16px; }
 .dash-new .dash-actions { margin-top: 16px; }
 
+.dash-full { padding: 12px 16px; border: 1px solid var(--control-border); border-radius: var(--radius-tile); font-size: 0.875rem; }
+
+.dash-version { display: grid; gap: 8px; max-width: 320px; margin-top: 24px; font-size: 0.875rem; font-weight: 500; }
+.dash-version select { height: 44px; padding-inline: 12px; border: 1px solid var(--control-border); border-radius: var(--radius-control); background: var(--background); font-size: 1rem; font-weight: 430; }
+
 .dash-systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
 .dash-systems legend { margin-bottom: 8px; }
 .dash-systems label { position: relative; overflow: hidden; border: 1px solid var(--card-border); border-radius: var(--radius-tile); cursor: pointer; }
@@ -268,6 +275,10 @@
 .dash-systems label:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
 .dash-systems-picture { display: block; aspect-ratio: 16 / 9; }
 .dash-systems-name { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-size: 0.875rem; font-weight: 500; }
+
+@media (max-width: 639px) {
+  .dash-user { display: none; }
+}
 
 @media (min-width: 640px) {
   .dash-toolbar .dash-actions { margin-left: auto; }

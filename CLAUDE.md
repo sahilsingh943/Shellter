@@ -10,9 +10,8 @@ Shellter is a browser-based cloud operating system platform. It aims to provide 
 Windows, macOS, Linux, Shellter Home (everyday use), and Shellter Pro (demanding workloads). Users pick an
 environment, configure hardware, and use the desktop from a browser.
 
-This repo is currently the **marketing frontend only**: a landing page (`Navbar` + animated `Hero`)
-plus `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, `/sign-in` and `/sign-up` pages. There is no backend, API layer, real authentication, state management,
-test suite, or CI yet.
+This repo is the website plus a small Express server: a landing page (`Navbar` + animated `Hero`)
+plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, `/help/support-ticket`, `/operating-systems/windows`, `/sign-in`, `/sign-up`, `/forgot-password` and `/reset-password` pages. Accounts live in Supabase Auth. There is no state management library or CI yet.
 
 - The product name is **Shellter** (two l's) in all copy. Internal names keep the old spelling: this folder, `package.json`, CSS classes,
   `shelter.svg` and identifiers such as `ShelterScreen`. Never show that spelling to visitors.
@@ -23,23 +22,25 @@ test suite, or CI yet.
 
 | Area | Status |
 |------|--------|
-| Navbar: desktop dropdowns, mobile menu, keyboard handling | Built |
+| Navbar: logo, a notch with three tabs (Compute, Shell Store, Playground), Log in and Sign up | Built; Compute scrolls to `#how-it-works` until `/infra/compute` exists, Playground opens `/dashboard` |
 | Hero: headline animation, expanding badges, 3D stream of OS screens | Built |
-| Hero CTAs | "Get Early Access" goes to `/sign-up`; "Explore Shellter" scrolls to `#browser-hub` (handlers in `App.tsx`) |
-| `/sign-in`, `/sign-up` (`AuthPage`) | UI and native form validation only; submit, Google, GitHub and "Forgot?" show a "not available yet" message and send nothing |
+| Hero CTAs | "Get Early Access" goes to `/early-access`; "Explore Shellter" scrolls to `#browser-hub` (handlers in `App.tsx`) |
+| `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password` (`AuthPage`) | Built on Supabase Auth. Without keys in `.env.local` the forms say accounts are not set up yet; Google and GitHub say they are not available until switched on in Supabase |
+| `/early-access` (`EarlyAccessPage`): request form and a pass that mirrors it | The Edge Function `supabase/functions/request-access` stores to `access_requests` and emails the visitor and the owner (secrets `SMTP_USER`, `SMTP_PASS`, `ADMIN_EMAIL`). Approval and the approval email are not built |
+| `/help/support-ticket` (`SupportPage`): new ticket, `?view=check` to look one up by number and email, `?view=mine` for a signed-in user's own tickets, which they can close | The Edge Function `supabase/functions/support-ticket` stores to `support_tickets` and emails the number to the visitor and the ticket to the owner. Support answers by adding a row to `support_replies` in the Supabase dashboard, which marks the ticket answered. No admin page, and no email when support answers |
+| `/operating-systems/windows` (`WindowsPage`): version timeline, version panels, Windows 11 demo in a frame (`WindowsSandbox`), sizes, apps, questions | First design. 17 versions, 1.0 to 11; no NT 3.5x or Server. Install opens a dialog: `/dashboard?install=<version>` (preview desktop, no real system) or Microsoft's own ISO page, only for 10 and 11 because Microsoft offers no others. Never link to other ISO sources. Whether a Windows license is included is undecided, so make no promise about it |
+| `/operating-systems/windows/try` (`WindowsSandboxPage`): full Windows 11 look-alike in a frame | Trimmed win11React (CC0) from `OS/windows-11`, built into `public/sandbox/windows-11`. Not a real Windows; nothing is saved. It contains Microsoft icons and wallpapers, so the owner must check the rights before launch. The app's Browser pane blocks the frame and shows it empty; check it in Chrome |
 | `/about` (`AboutPage`): beam hero, getting-started steps, manifesto, comparison, growing shell, principles, progress | Built; principles and progress order are drafts for the owner to confirm |
-| `/dashboard` (`DashboardPage`): one tab per desktop, settings rail, start and stop, new and delete | First design; desktops are pictures and live in `localStorage` only. Needs a session: a build always redirects to `/sign-in`; in `npm run dev` submitting the sign-in or sign-up form opens it without checking anything |
-| `/shell-store` (`ShellStorePage`): Apps (search, categories, featured) and My Apps (`?tab=my-apps`) | First design; example catalog, installs saved in `localStorage` only, apps do not open. My Apps needs a session (`useSession.ts`); nobody can sign in yet, so `npm run dev` shows a preview toggle |
+| `/dashboard` (`DashboardPage`): one tab per desktop, settings rail, start and stop, new and delete | First design; desktops are pictures and live in `localStorage` only. Needs a signed-in user, else redirects to `/sign-in`; the desktops are kept per user id |
+| `/shell-store` (`ShellStorePage`): Apps (search, categories, featured) and My Apps (`?tab=my-apps`) | First design; example catalog, installs saved in `localStorage` only, apps do not open. My Apps needs a signed-in user |
 | `/infra/regions` (`RegionsPage`): dotted world map, region list, delay and price | Built; AWS region list, prices are examples, choice is kept in `?region=` only |
-| Every other nav destination in `navbarData.ts` | Link only, no page; set `built: true` on a link once its page exists |
-| Primary action | One label everywhere: "Get Early Access" to `/sign-up` (navbar and hero). Do not add competing CTAs |
-| Navbar GitHub link | Placeholder, points to `https://github.com/` |
-| "Page" nav item (`/page`) | Placeholder |
+| Every other destination in `footerData.ts` | No page yet, shown as "Soon"; set `built: true` on a link once its page exists |
+| Primary action | One label everywhere: "Get Early Access" to `/early-access` (hero, footer, About, Regions). The navbar has Log in and Sign up instead, at the owner's request. Do not add competing CTAs |
 | `BrowserHub` below the hero: OS screens in a 3D browser window | Built |
 | `HowItWorks`: three-step interactive demo; sizes are examples, not real plans | Built |
 | `Footer` on every page except sign in and sign up | Built; unbuilt pages show "Soon" instead of a link. No legal pages or social links yet |
 | Other landing sections | Not started |
-| OS environments, hardware configuration, accounts | Not started; the desktops shown are images and drawings |
+| OS environments, hardware configuration | Not started; the desktops shown are images and drawings |
 
 ## Tech stack
 
@@ -52,6 +53,8 @@ test suite, or CI yet.
 | Animation | `motion` (import from `motion/react`) |
 | Icons | `lucide-react` (generic UI icons), `react-icons/fa` (brand logos) |
 | Lint | `oxlint` (`.oxlintrc.json`: react, typescript, oxc plugins) |
+| API | Express 5 on Node 24, which runs the TypeScript directly; `morgan` logs requests; no routes yet |
+| Accounts | Supabase Auth through `@supabase/supabase-js`, called from the browser; keys in `.env.local` (see `README.md`) |
 | Package manager | npm (`package-lock.json` is committed) |
 
 Routing uses `react-router-dom` (`BrowserRouter` in `App.tsx`). Use `<Link>` for pages that exist; nav links to
@@ -61,54 +64,71 @@ pages that do not exist yet are still plain `<a href>`.
 
 ```sh
 npm install        # install deps
-npm run dev        # Vite dev server
+npm run dev        # Vite dev server with the API inside it (plugin in vite.config.ts)
 npm run build      # tsc -b type-check, then vite build to dist/
 npm run lint       # oxlint
-npm run preview    # serve dist/
+npm run preview    # serve dist/ without the API
+npm start          # production: dist/ and the API, needs a build first
+npm test           # server tests
 ```
 
-There is no test runner, so there is no single-test command. Before finishing any change, run `npm run lint` and `npm run build`; both must pass.
+Tests use Node's own runner; run one with `node --test --test-name-pattern="unknown API" server/app.test.ts`. The frontend has no tests.
+Before finishing any change, run `npm run lint`, `npm run build` and `npm test`; all must pass.
 
 ## Architecture
 
 ```
 index.html                 # mounts #root, loads /src/main.tsx
+supabase/config.jsonc      # settings of the hosted project (site URL, redirects, password length); preview with `npx supabase config diff`, and ask the owner before `config push`
+supabase/functions/        # request-access and support-ticket; _shared/mail.ts holds the mail server and the email layout for both
+OS/windows-11/             # source of the framed Windows 11 demo, own package.json and README; run its build after a change and commit public/sandbox too
+server/                    # app.ts (Express, morgan, future API routes), index.ts (production server), app.test.ts
 src/
   main.tsx                 # createRoot + StrictMode, imports styles/globals.css
   App.tsx                  # BrowserRouter routes; unknown paths render LandingPage (Navbar + Hero + BrowserHub + HowItWorks)
   styles/globals.css       # @import "tailwindcss"; root font/colors; :focus-visible ring
-  assets/images/hero/      # {macos,windows}-reference.webp, used by the stream cards
+  assets/images/hero/      # macos-reference.webp, used by the stream cards
+  assets/images/windows/   # one desktop per Windows version (7, 8, 10, 11), used by OsScreens, the stream cards and the early access pass
   components/
     Auth/                  # split-screen auth pages, no Navbar
-      AuthPage.tsx         # form side; `mode` prop: sign-in | sign-up
+      AuthPage.tsx         # form side; `mode` prop: sign-in | sign-up | forgot-password | reset-password
       AuthField.tsx        # labelled input with icon, hint and action slots
+      ResendButton.tsx     # "Send again" on the check-your-email screen, waits `resendDelay` (3 minutes)
       AuthShowcase.tsx     # left panel: Back to Home, Brand, headline
       AuthWaves.tsx        # three looping wave layers in grey
       CloudOrbit.tsx       # stationary SVG cloud, rotating ring, OS tiles
       OsIcons.tsx          # Apple color and Terminal icons that react-icons lacks
+      supabase.ts          # the one Supabase client
+      useSession.ts        # signed-in user shared by the whole site; all account calls (forms, Google, GitHub, sign out, error messages)
       authData.ts          # copy, social providers, tile positions
       Auth.css             # scene and animations only; layout uses Tailwind utilities
+    EarlyAccess/           # /early-access; EarlyAccessPage (form), AccessPass (ticket that follows the form), requestAccess.ts (calls the Edge Function), earlyAccessData.ts
+    Support/               # /help/support-ticket; SupportPage (forms), TicketPrinter (print and tear, adapted from 21st.dev), TicketPaper (steps and answers), MyTickets (reads and closes through row level security, by the account's confirmed email), tickets.ts (calls the Edge Function), supportData.ts
+    Windows/               # /operating-systems/windows; VersionTimeline (stack of windows, plays from 1985 to today on load), VersionPanels (pictures that widen), SizeCards, AppTaskbar (icons grow near the pointer), InstallButton (dialog), versions.ts (all versions, also used by the dashboard), ClassicScreens.tsx (our drawings of versions without a picture), windowsData.ts (eras, copy)
+    WindowsSandbox/        # WindowsSandbox (section of the Windows page) and WindowsSandboxPage (/operating-systems/windows/try), both around SandboxFrame, which shows public/sandbox. Never add `allow-same-origin`: the demo could then read the visitor's sign-in
+    WindowsDemo/           # not used now, replaced by WindowsSandbox; our own small desktop: WindowsDemo (state of windows, files and look), DemoWindow (drag, snap, resize), StartMenu, apps.tsx (Notepad, Paint, Calculator, Files, Settings), Wallpapers.tsx (own drawings), calculator.ts (tested in server/calculator.test.ts). Nothing is stored
     About/                 # /about page; SystemFlow (beam diagram), GettingStarted (steps pinned to a board; StepVisual draws each card), Manifesto (words light up on scroll),
                            # GrowingShell + shellChambers.ts (nautilus that fills with hardware size), aboutData.ts (all copy)
     Regions/               # /infra/regions; regionsData.ts (regions, example rates), geo.ts (projection, distance, time zone guess), worldData.ts (coastlines, time zone cities), Flag.tsx (SVG flags by country name; emoji flags do not show on Windows), RegionMap
     ShellStore/            # /shell-store page; storeData.ts (catalog, categories, copy), useInstalledApps.ts (localStorage), AppsView, MyAppsView (system switcher)
     ImageStream/           # two rails of cards riding out of the center in 3D, own code after 21st.dev's Image Stream Hero; used by Hero
     AnimatedBeam/          # light pulse along a curve between two refs (adapted from 21st.dev, MIT credit in the file)
-    Footer/                # invitation, turning shell, link card; links come from navbarData.ts. Rendered by WithFooter in App.tsx
+    Footer/                # invitation, turning shell, link card; links in footerData.ts. Rendered by WithFooter in App.tsx
     Dashboard/             # /dashboard, no Navbar or Footer; dashboardData.ts (panels, disk sizes, prices), useMachines.ts (desktops), DesktopStage, SidePanel, NewDesktop, OptionList
     GlowingEffect/         # border light that follows the pointer; put it inside any `position: relative` parent (adapted from 21st.dev)
     HowItWorks/            # landing section: pick a system and size, step 3 previews the result
     BrowserHub/            # landing section: browser window that slides through OS screens
       BrowserHub.tsx       # tabs, autoplay, glass side panels
-      OsScreens.tsx        # simplified SVG desktops, 960 x 540 each
+      OsScreens.tsx        # Windows and browser photos, and simplified SVG desktops, 960 x 540 each
       browserHubData.ts    # environment order, icons, screens, slideInterval
       BrowserHub.css
     Navbar/
-      index.ts             # barrel: Navbar, Brand, ProductDropdown, navigationItems, types
+      index.ts             # barrel: Navbar, Brand, NavigationLink type
       Brand.tsx            # logo link, shared by Navbar and Auth (styled in Navbar.css)
-      Navbar.tsx           # header, desktop hover/click dropdowns, mobile toggle, Esc/outside-click handling
-      ProductDropdown.tsx  # dropdown panel (uses `inert` when closed)
-      navbarData.ts        # navigationItems: NavigationLink | DropdownConfig, typed DropdownId
+      Navbar.tsx           # header: brand, notch with tabs, account links; no state, no mobile menu
+      AccountMenu.tsx      # signed-in user's avatar and menu, on the browser's popover
+      UserAvatar.tsx       # 3D-style SVG portrait; avatars.ts holds the ten looks and picks one per user id
+      navbarData.ts        # navbarTabs (label, href, icon, icon color)
       Navbar.css
     Hero/
       index.ts             # barrel: Hero, HeroProps
@@ -124,14 +144,10 @@ public/images/             # empty placeholder (.gitkeep)
 
 ### Behavior that spans files
 
-- **Navbar menu state** lives in `Navbar.tsx` as one `openMenu: { id, pinned } | null`, so only one dropdown
-  can be open. Hover opens unpinned (closes on leave); click pins. `ProductDropdown` is presentational.
-- **The 1280px navbar breakpoint exists twice**: `desktopHover` in `Navbar.tsx` and the media query in
-  `Navbar.css`. Change both together.
-- **Adding a dropdown** needs a new `DropdownId` member and a `navigationItems` entry; items with `href`
-  render as plain links, all others as dropdowns.
-- **Dropdown hover color**: each link blinks three times in `glow`, colors its title (`glowText` when `glow` is too light to read) and swaps to `colorIcon` (`navbarData.ts`; `Navbar.css` holds the
-  Shellter default). The Apple color icon comes from `Auth/OsIcons.tsx`.
+- **Demo desktops** in `public/sandbox` are sent with `sandboxHeaders` (`server/app.ts`, used by Vite too). A static host needs the same headers, or the frame stays empty.
+- **Navbar height** is `--navbar-height` in `globals.css`: 104px in two rows, 64px in one row from 900px. That breakpoint is also in
+  `Navbar.css`, so change both together. Sections that are scrolled to use the token in `scroll-margin-top`.
+- **Links to a landing section** use `/#id`; the effect in `LandingPage` (`App.tsx`) does the scrolling.
 - **Hero badge reveal**: timers in `Hero.tsx` mount badges row by row. Until then `data-reserve` pads each
   word by the badge width (`--badge-size` + `--badge-gap`) so the line does not reflow. Keep these in sync.
 - **Hero logo growth**: hovering, focusing or tapping a headline logo widens it to show its versions (`platformVariants.ts`).
@@ -153,7 +169,7 @@ public/images/             # empty placeholder (.gitkeep)
 - **BrowserHub slides**: state holds the `active` and `previous` index; CSS keyframes keyed on `data-state` move both.
   Autoplay pauses on hover and focus, stops for good once a tab is picked, and is off for reduced motion.
   It has no top padding: the hero's bottom padding is the gap between the two. The hero has no minimum height; keep it so or a gap shows there.
-  `scroll-margin-top` clears the sticky 58px navbar.
+  `scroll-margin-top` clears the sticky navbar.
 
 ### Component pattern (follow it for new sections)
 
@@ -161,7 +177,7 @@ One folder per component under `src/components/<Name>/` containing:
 
 - `<Name>.tsx`: named export (`export function Name`), imports its own `./<Name>.css`.
 - `<name>Data.ts`: copy, links, typed config, and shared animation constants. Keep content out of JSX.
-- Small sub-components in sibling files (`PlatformBadge.tsx`, `ProductDropdown.tsx`).
+- Small sub-components in sibling files (`PlatformBadge.tsx`, `AccessPass.tsx`).
 - `index.ts`: barrel that re-exports the public API. Import components via the folder (`./components/Hero`).
 
 `App.tsx` defines routes. Add a new page as a `<Route>`; keep the `*` route last.
@@ -184,7 +200,7 @@ Match the existing code exactly:
 ### Styling and design system
 
 - Styling lives in each component's CSS file with BEM-ish, component-prefixed classes
-  (`shelter-hero`, `hero-badge--mac`, `navbar-dropdown-link`). Tailwind utilities appear only occasionally
+  (`shelter-hero`, `hero-badge--mac`, `navbar-tab-icon`). Tailwind utilities appear only occasionally
   (e.g. `block h-full w-full object-cover`). Prefer the component CSS file for new styles.
 - Component CSS is unlayered, so it always beats Tailwind v4 utilities (which sit in a cascade layer).
   A utility class cannot override a property that the component CSS already sets.
@@ -200,7 +216,7 @@ Match the existing code exactly:
 - Shapes: `--radius-control` 8px (buttons, fields), `--radius-tile` 12px, `--radius-card` 16px. Hero buttons are 40px tall.
 - Spacing steps: 8, 12, 16, 20, 24, 32, 44, 80px. Sections use 80px.
 - Responsive: `Hero.css` is mobile-first (`min-width` 640, 768, 1100px, plus a `max-width: 380px` tweak).
-  `Navbar.css` is desktop-first (`width < 1280px`, `max-width: 600px`). Follow the file you are in; use
+  `Navbar.css` is mobile-first (`min-width: 900px`). Follow the file you are in; use
   mobile-first for new sections. Fluid sizes via `clamp()`.
 - Motion: springs and the `easeOutQuint` curve from `heroData.ts`. Reuse `layoutSpring` / `easeOutQuint`
   rather than inventing new curves.
@@ -224,11 +240,10 @@ blank card slides in; use `srcSet`/`sizes` and `decoding="async"` for new images
 Found by reading the code on 2026-12-23; not fixed. Remove an entry when you fix it.
 
 - Unknown URLs render the landing page (no 404 page), so unbuilt nav links reload the page and show the hero.
-- Production hosting needs an SPA fallback to `index.html`, or direct visits to `/sign-in` return 404.
+- `npm start` has the SPA fallback; a static host needs its own, or direct visits to `/sign-in` and the links in emails fail.
 - Inter has no `@font-face`, package, or font link. Visitors without it installed see a system font.
 - `index.html` has no meta description or social tags.
-- Naming is inconsistent: the hero says "Shellter OS", while the navbar lists Shellter Home and Shellter Pro.
-- "Help & Support" sits in the Operating System dropdown although a separate Help menu exists.
+- Naming is inconsistent: the hero says "Shellter OS", while the footer lists Shellter Home and Shellter Pro.
 - Hero's shared motion constants live inside `Hero/`, although other sections import them.
 
 ## Working rules for agents

@@ -10,7 +10,7 @@ import type { StartStepId } from './aboutData'
 export function StepVisual({ id }: { id: StartStepId }) {
   switch (id) {
     case 'account':
-      return <Link className="start-action" to="/sign-up">{footerCopy.action}</Link>
+      return <Link className="start-action" to="/early-access">{footerCopy.action}</Link>
     case 'system':
       return (
         <div className="start-options" aria-hidden="true">

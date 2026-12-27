@@ -1,0 +1,543 @@
+.windows-hero {
+  position: relative;
+  isolation: isolate;
+  /* Windows of later versions wait at a larger size and reach past a phone's edge. */
+  overflow-x: clip;
+  padding: 44px 16px;
+  text-align: center;
+}
+
+/* The chosen desktop, blurred until only its colors are left, fading into the page. */
+.windows-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--tint);
+  transition: background-color 700ms ease;
+}
+
+.windows-hero .windows-backdrop { mask-image: linear-gradient(#000 60%, transparent); }
+
+.windows-backdrop > div {
+  position: absolute;
+  inset: -80px;
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(56px);
+  transition: opacity 900ms ease, visibility 900ms;
+}
+
+.windows-backdrop > div[data-active="true"] { visibility: visible; opacity: 0.42; }
+
+.windows h1 {
+  font-size: clamp(2.25rem, 5vw, 3.625rem);
+  font-weight: 430;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.windows h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 430;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.windows h3 { font-weight: 500; }
+
+.windows-intro {
+  max-width: 36em;
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  text-wrap: balance;
+}
+
+/* Muted text is too faint on the colored backdrops. */
+.windows-hero .windows-intro,
+.windows-desktop .windows-intro { margin-inline: auto; color: var(--foreground); }
+
+/* The space above holds the tops of the older windows. The width follows the screen height so the timeline stays in view. */
+.windows-stack {
+  --step: clamp(14px, 2.4vw, 26px);
+  display: grid;
+  max-width: clamp(480px, (100svh - 480px) * 1.78, 860px);
+  margin: calc(24px + var(--step) * 3) auto 0;
+}
+
+.windows-frame {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  border: 1px solid #00000024;
+  border-radius: var(--radius-tile);
+  background: var(--background);
+  box-shadow: var(--shadow-large);
+  transform: translateY(calc(var(--behind) * var(--step) * -1)) scale(calc(1 - var(--behind) * 0.06));
+  transform-origin: 50% 0;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms ease, visibility 700ms;
+}
+
+.windows-frame[data-state="newer"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(48px) scale(1.14);
+}
+
+.windows-frame[data-state="gone"] { visibility: hidden; opacity: 0; }
+
+.windows-frame > p {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: clamp(20px, 3.6vw, 34px);
+  padding-inline: 14px;
+  font-size: clamp(0.625rem, 1.5vw, 0.8125rem);
+  font-weight: 500;
+  text-align: left;
+}
+
+.windows-address {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted-foreground);
+  font-weight: 430;
+}
+
+.windows-screen { aspect-ratio: 16 / 9; }
+
+.windows-timeline { min-width: 0; margin: 32px -16px 0; }
+
+.windows-stops {
+  position: relative;
+  overflow-x: auto;
+  padding-block: 4px;
+  scrollbar-width: none;
+}
+
+.windows-stops > div {
+  --stop: 64px;
+  position: relative;
+  display: grid;
+  grid-auto-columns: var(--stop);
+  grid-auto-flow: column;
+  width: max-content;
+  margin-inline: auto;
+}
+
+.windows-timeline legend {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* The rail runs between the middles of the first and last stop. */
+.windows-stops > div::before,
+.windows-stops > div::after {
+  position: absolute;
+  top: 15px;
+  right: calc(var(--stop) / 2);
+  left: calc(var(--stop) / 2);
+  height: 2px;
+  background: #00000026;
+  content: "";
+}
+
+.windows-stops > div::after {
+  background: var(--primary);
+  transform: scaleX(var(--reached));
+  transform-origin: 0 50%;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.windows-timeline label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  padding: 6px 2px;
+  border-radius: var(--radius-control);
+  font-size: 0.8125rem;
+}
+
+.windows-timeline strong { margin-top: 8px; font-weight: 500; }
+
+.windows-timeline input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.windows-timeline label:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.windows-dot {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8d9294;
+  border-radius: 50%;
+  background: var(--background);
+  transition: border-width 200ms ease, border-color 200ms ease;
+}
+
+.windows-timeline label[data-reached="true"] .windows-dot { border-color: var(--primary); }
+.windows-timeline label:has(:checked) .windows-dot { border-width: 6px; }
+
+.windows-choice {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.windows-choice p { min-height: 3em; text-wrap: balance; }
+
+.windows-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 20px;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.windows-action:hover { background: var(--primary-hover); }
+
+.windows .windows-install,
+.windows-install {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.windows-install::backdrop { background: #10111680; }
+.windows-install > div { padding: 24px; }
+
+.windows .windows-install h2 { padding-right: 44px; font-size: 1.25rem; font-weight: 500; }
+
+.windows-install form button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.windows-install form button:hover { background: var(--muted); }
+
+.windows-install-option {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-tile);
+}
+
+.windows-install-option:is(a):hover { border-color: var(--primary); }
+.windows-install-option[data-missing="true"] { border-style: dashed; }
+.windows-install-option > svg { flex: none; }
+.windows-install-option strong { display: flex; align-items: center; gap: 4px; font-weight: 500; }
+.windows-install-option span span { display: block; margin-top: 4px; color: var(--muted-foreground); font-size: 0.875rem; }
+
+.windows-section {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 80px 16px 0;
+}
+
+.windows-section:last-child { padding-bottom: 80px; }
+
+.windows-eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.windows-eras button {
+  height: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.windows-eras button:hover { background: var(--muted); }
+.windows-eras button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+
+.windows-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.windows-panels > li {
+  position: relative;
+  overflow: hidden;
+  height: 76px;
+  border-radius: var(--radius-card);
+  transition: height 600ms cubic-bezier(0.16, 1, 0.3, 1), flex-grow 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.windows-panels > li[data-open="true"] { height: 420px; }
+
+/* As tall as the open panel, so opening uncovers the picture instead of zooming it. */
+.windows-panel-picture {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 420px;
+}
+
+/* The narrow panels need the middle of the picture; the images set their own position inline. */
+.windows-panel-picture img { object-position: center !important; }
+
+.windows-panel-card {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-tile);
+  background: var(--background);
+}
+
+.windows-panel-card h3 { white-space: nowrap; }
+
+.windows-panel-card h3 button { font-weight: 500; cursor: pointer; }
+
+/* The whole panel is the button. */
+.windows-panel-card h3 button::after {
+  position: absolute;
+  inset: -500px;
+  content: "";
+}
+
+.windows-panel-card:has(h3 :focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.windows-panel-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-template-columns: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 500ms cubic-bezier(0.16, 1, 0.3, 1), grid-template-columns 500ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease, visibility 500ms;
+}
+
+[data-open="true"] > .windows-panel-card .windows-panel-more {
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.windows-panel-more > div { overflow: hidden; min-width: 0; }
+
+.windows-panel-more > div > * { width: min(270px, 100vw - 84px); }
+
+.windows-panel-more > div > ul,
+.windows-panel-more > div > p { margin-top: 8px; font-size: 0.875rem; }
+
+.windows-panel-more > div > ul { padding-left: 18px; color: var(--muted-foreground); list-style: disc; }
+
+/* Above the button that covers the whole panel. */
+.windows-panel-more .windows-action { position: relative; z-index: 1; justify-content: center; margin-top: 12px; font-size: 0.875rem; }
+
+.windows-support[data-supported="true"] { font-weight: 500; }
+
+.windows-support::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border: 1px solid #8d9294;
+  border-radius: 50%;
+  content: "";
+}
+
+.windows-support[data-supported="true"]::before { border-color: #1f9d55; background: #1f9d55; }
+
+.windows-sizes {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.windows-sizes li {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.windows-sizes h3 { margin-top: 24px; font-size: 1.25rem; }
+.windows-sizes p + p { margin-top: 8px; color: var(--muted-foreground); font-size: 0.875rem; }
+
+.windows-cores {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  max-width: 220px;
+}
+
+.windows-cores i {
+  aspect-ratio: 1;
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+}
+
+.windows-sizes[data-seen="true"] .windows-cores i[data-on="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  transition: background-color 300ms ease calc(var(--core) * 60ms), border-color 300ms ease calc(var(--core) * 60ms);
+}
+
+.windows-desktop {
+  --tint: #dceaf7;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 44px 16px 16px;
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.windows-taskbar {
+  --icon-size: 44px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 4px;
+  max-width: 800px;
+  margin: 44px auto 0;
+  padding: 16px 8px;
+  border: 1px solid #ffffffb3;
+  border-radius: var(--radius-card);
+  background: #ffffffa6;
+}
+
+.windows-taskbar li {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.windows-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 24px;
+  font-weight: 500;
+}
+
+.windows-link:hover { text-decoration: underline; }
+
+.windows-questions { margin-top: 24px; border-bottom: 1px solid var(--border); }
+.windows-questions details { border-top: 1px solid var(--border); }
+
+.windows-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.windows-questions summary::-webkit-details-marker { display: none; }
+.windows-questions svg { flex: none; transition: transform 200ms ease; }
+.windows-questions details[open] svg { transform: rotate(45deg); }
+
+.windows-questions p {
+  max-width: 44em;
+  padding-bottom: 20px;
+  color: var(--muted-foreground);
+}
+
+.windows-legal { margin-top: 24px; color: var(--muted-foreground); font-size: 0.8125rem; }
+
+@media (min-width: 640px) {
+  .windows-section { padding-inline: 32px; }
+  .windows-choice p { min-height: 0; }
+  .windows-timeline label { font-size: 0.875rem; }
+  .windows-sizes { grid-template-columns: repeat(3, 1fr); }
+
+  .windows-desktop { padding: 80px 24px 24px; }
+
+  .windows-taskbar {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-top: 80px;
+  }
+}
+
+@media (min-width: 900px) {
+  .windows-panels {
+    flex-direction: row;
+    gap: 12px;
+    height: 440px;
+  }
+
+  .windows-panels > li,
+  .windows-panels > li[data-open="true"] {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+  }
+
+  .windows-panels > li[data-open="true"] { flex-grow: 3.5; }
+  .windows-panel-picture { height: 100%; }
+  .windows-panel-card { padding-inline: 12px; font-size: 0.875rem; }
+
+  /* "Windows" does not fit a narrow panel; screen readers still get it. */
+  .windows-panels > li[data-open="false"] h3 span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-backdrop,
+  .windows-backdrop > div,
+  .windows-panels > li,
+  .windows-panel-more,
+  .windows-sizes[data-seen="true"] .windows-cores i[data-on="true"],
+  .windows-frame,
+  .windows-stops > div::after,
+  .windows-dot,
+  .windows-questions svg { transition: none; }
+}

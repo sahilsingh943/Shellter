@@ -2,6 +2,7 @@ import { CircleDollarSign, Cpu, Globe, HardDrive, LayoutGrid } from 'lucide-reac
 import { environments } from '../BrowserHub/browserHubData'
 import { sizes } from '../HowItWorks/howItWorksData'
 import { distanceKm, estimateDelay, visitorPlace } from '../Regions/geo'
+import { versions } from '../Windows/versions'
 import { baseRate, regions, type Region } from '../Regions/regionsData'
 
 export const panels = [
@@ -32,6 +33,8 @@ export interface Machine {
   id: string
   name: string
   system: System['id']
+  /** Windows only; desktops made before versions existed have none. */
+  version?: string
   size: Size['label']
   storage: number
   region: string
@@ -53,8 +56,10 @@ export const closestRegions = place
   : regions
 
 /** Everything a stored machine points to. */
-export function detailsOf(machine: Pick<Machine, 'system' | 'size' | 'region'>) {
-  const system = systems.find(({ id }) => id === machine.system) ?? systems[0]
+export function detailsOf(machine: Pick<Machine, 'system' | 'version' | 'size' | 'region'>) {
+  const base = systems.find(({ id }) => id === machine.system) ?? systems[0]
+  const version = base.id === 'windows' && versions.find(({ name }) => name === machine.version)
+  const system = version ? { ...base, label: version.name, screen: version.screen } : base
   const size = sizes.find(({ label }) => label === machine.size) ?? sizes[0]
   const region = regions.find(({ id }) => id === machine.region) ?? closestRegions[0]
   return { system, size, region, hourly: hourlyPrice(size, region) }
@@ -69,6 +74,7 @@ export const dashboardCopy = {
   storage: 'Storage can grow at any time, but it cannot shrink.',
   region: 'Closest regions come first. A closer one feels faster.',
   apps: 'Your apps are the same on every desktop.',
+  full: 'You already have the most desktops you can. Delete one, then install this version again:',
   noApps: 'You have no apps yet.',
   cost: 'Example prices. A desktop costs compute only while it runs.',
 }

@@ -86,7 +86,7 @@ export function RegionsPage() {
                 </div>
               )}
             </dl>
-            <Link className="region-action" to="/sign-up">{regionsCopy.action}</Link>
+            <Link className="region-action" to="/early-access">{regionsCopy.action}</Link>
           </section>
         </div>
 

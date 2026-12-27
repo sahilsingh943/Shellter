@@ -1,0 +1,301 @@
+.early {
+  display: grid;
+  gap: 44px;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 44px 16px 80px;
+}
+
+.early-panel { min-width: 0; }
+
+.early h1 {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 430;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.early h1:focus { outline: none; }
+
+.early-intro {
+  max-width: 34em;
+  margin-top: 16px;
+  color: var(--muted-foreground);
+}
+
+.early-form,
+.early-row {
+  display: grid;
+  gap: 20px;
+}
+
+.early-form { margin-top: 32px; }
+
+.early-systems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.early-systems legend,
+.early-label {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.early-label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.early-label span {
+  color: var(--muted-foreground);
+  font-weight: 430;
+}
+
+.early-systems label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.early-systems label:hover { background: var(--muted); }
+
+.early-systems label:has(:checked) {
+  border-color: var(--primary);
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.early-systems label:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.early-versions {
+  display: flex;
+  flex-wrap: wrap;
+  animation: early-versions-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes early-versions-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.early-versions label {
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 11px 0 8px;
+  font-size: 0.875rem;
+}
+
+.early-version-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.75rem;
+}
+
+.early-version-icon svg { width: 15px; height: 15px; }
+
+/* Covers the card, so the browser's own "select one" hint and touch both land on it. */
+.early-systems input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.early textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--background);
+  resize: vertical;
+}
+
+.early textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
+
+.early-action {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding-inline: 24px;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.early-action:hover { background: var(--primary-hover); }
+.early-action:disabled { cursor: default; opacity: 0.6; }
+
+a.early-action {
+  width: fit-content;
+  margin-top: 24px;
+}
+
+.early-error { font-size: 0.875rem; }
+.early-error:empty { display: none; }
+
+.early-note {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.early-address {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 34em;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  background: var(--muted);
+  font-weight: 500;
+}
+
+.early-address svg { flex: none; }
+.early-address span { min-width: 0; overflow-wrap: anywhere; }
+
+.pass-stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  perspective: 1100px;
+}
+
+.pass {
+  --notch: 11px;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.pass-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.pass-head img { border-radius: 6px; }
+
+.pass-title {
+  margin-left: auto;
+  font-size: 0.875rem;
+  font-weight: 430;
+  opacity: 0.7;
+}
+
+.pass-screen {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-top: 16px;
+  border-radius: 10px;
+  animation: pass-screen-in 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pass-screen-in {
+  from { opacity: 0; transform: scale(1.06); }
+}
+
+/* The tear line: two page-colored notches joined by a dashed rule. */
+.pass-tear {
+  position: relative;
+  margin: 24px -20px 20px;
+  border-top: 1px dashed #ffffff4d;
+}
+
+.pass-tear::before,
+.pass-tear::after {
+  position: absolute;
+  top: calc(var(--notch) * -1);
+  width: calc(var(--notch) * 2);
+  height: calc(var(--notch) * 2);
+  border-radius: 50%;
+  background: var(--background);
+  content: "";
+}
+
+.pass-tear::before { left: calc(var(--notch) * -1); }
+.pass-tear::after { right: calc(var(--notch) * -1); }
+
+.pass-name {
+  overflow: hidden;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pass-name[data-empty="true"] { opacity: 0.45; }
+
+.pass-details {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+}
+
+.pass-details dt { opacity: 0.6; }
+.pass-details dd { font-weight: 500; }
+
+.pass-status::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 1px;
+  opacity: 0.4;
+  content: "";
+}
+
+.pass[data-sent="true"] .pass-status::before { background: #4ade80; opacity: 1; }
+
+@media (min-width: 640px) {
+  .early { padding-inline: 32px; }
+  .early-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .early {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 80px;
+    padding-block: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .early-systems label,
+  .early-action { transition: none; }
+  .early-versions,
+  .pass-screen { animation: none; }
+}
