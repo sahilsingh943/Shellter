@@ -144,10 +144,12 @@
 .account-menu {
   position: fixed;
   inset: 58px 16px auto auto;
-  width: 256px;
+  width: 288px;
+  max-height: calc(100dvh - 74px);
+  overflow-y: auto;
   border: 1px solid var(--card-border);
-  border-radius: var(--radius-tile);
-  background: var(--background);
+  border-radius: var(--radius-card);
+  background: var(--muted);
   color: var(--foreground);
   box-shadow: var(--shadow-large);
   font-size: 14px;
@@ -182,30 +184,47 @@
   font-size: 13px;
 }
 
-.account-links,
-.account-footer { padding: 6px; }
+/* White card on the grey sheet that holds the last two options. */
+.account-main {
+  border-bottom: 1px solid var(--card-border);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--background);
+  box-shadow: var(--shadow-small);
+}
 
-.account-footer { border-top: 1px solid var(--border); }
+.account-online {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.account-group { padding: 6px; }
+.account-group + .account-group { border-top: 1px solid var(--border); }
 
 .account-error:not(:empty) { padding: 6px 10px; }
 
-.account-links a,
-.account-footer button {
+.account-option {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 38px;
+  height: 36px;
   padding: 0 10px;
   border-radius: var(--radius-control);
   cursor: pointer;
 }
 
-.account-links a:hover,
-.account-footer button:hover { background: var(--muted); }
-
-.account-links a:focus-visible,
-.account-footer button:focus-visible { outline-offset: -2px; }
+.account-option svg { color: var(--muted-foreground); }
+.account-option:hover:enabled,
+a.account-option:hover { background: var(--muted); }
+.account-main + .account-group .account-option:hover:enabled { background: var(--border); }
+.account-option:focus-visible { outline-offset: -2px; }
+.account-option:disabled { color: var(--muted-foreground); cursor: default; }
+.account-soon { margin-left: auto; font-size: 12px; }
 
 @media (max-width: 359px) {
   .navbar-tab { gap: 5px; padding: 0 6px 0 5px; font-size: 12px; }
@@ -215,7 +234,7 @@
   .shelter-navbar { grid-template-columns: 1fr auto 1fr; }
   .shelter-navbar > .navbar-brand { margin-left: 32px; }
   .navbar-actions { margin-right: 32px; }
-  .account-menu { inset: calc(var(--navbar-height) + 4px) 32px auto auto; }
+  .account-menu { inset: calc(var(--navbar-height) + 4px) 32px auto auto; max-height: calc(100dvh - var(--navbar-height) - 20px); }
 
   /* Hangs from the top edge of the window, clear of the bar's bottom line. */
   .navbar-notch {
