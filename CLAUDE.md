@@ -126,7 +126,7 @@ src/
       index.ts             # barrel: Navbar, Brand, NavigationLink type
       Brand.tsx            # logo link, shared by Navbar and Auth (styled in Navbar.css)
       Navbar.tsx           # header: brand, notch with tabs, account links; no state, no mobile menu
-      AccountMenu.tsx      # signed-in user's avatar and menu, on the browser's popover; options in navbarData.ts, those without `href` show "Soon"
+      AccountMenu.tsx      # signed-in user's avatar and menu, on the browser's popover; options in navbarData.ts, those without `href` show "Soon". Its Notifications tab lists notifications.ts (written by hand, same for everyone, read state in `localStorage`)
       UserAvatar.tsx       # 3D-style SVG portrait; avatars.ts holds the ten looks and picks one per user id
       navbarData.ts        # navbarTabs (label, href, icon, icon color)
       Navbar.css

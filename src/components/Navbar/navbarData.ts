@@ -13,6 +13,7 @@ import {
   Sparkles,
   Star,
   Sun,
+  UserRound,
   UsersRound,
   type LucideIcon,
 } from 'lucide-react'
@@ -48,7 +49,6 @@ export const accountGroups: readonly (readonly AccountOption[])[] = [
     { label: 'Your profile', icon: CircleUserRound },
     { label: 'Appearance', icon: Sun },
     { label: 'Settings', icon: Settings },
-    { label: 'Notifications', icon: Bell },
   ],
   [
     { label: 'Upgrade to Pro', icon: Star },
@@ -60,5 +60,12 @@ export const accountGroups: readonly (readonly AccountOption[])[] = [
     { label: 'Get help?', icon: CircleQuestionMark, href: '/help/support-ticket' },
   ],
 ]
+
+export const accountTabs = [
+  { id: 'profile', label: 'Profile', icon: UserRound },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+] as const
+
+export type AccountTab = (typeof accountTabs)[number]['id']
 
 export const switchAccount: AccountOption = { label: 'Switch account', icon: UsersRound }

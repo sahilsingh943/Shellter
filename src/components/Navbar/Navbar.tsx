@@ -38,7 +38,7 @@ export function Navbar() {
         </div>
         <div className="navbar-actions">
           {user ? (
-            <AccountMenu user={user} />
+            <AccountMenu key={user.id} user={user} />
           ) : (
             <>
               <Link className="navbar-link" to="/sign-in">Log in</Link>

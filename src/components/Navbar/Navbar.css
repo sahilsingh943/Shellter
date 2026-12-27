@@ -126,6 +126,7 @@
 .navbar-button:hover { background: var(--primary-hover); }
 
 .account-button {
+  position: relative;
   border-radius: 50%;
   cursor: pointer;
 }
@@ -144,7 +145,7 @@
 .account-menu {
   position: fixed;
   inset: 58px 16px auto auto;
-  width: 288px;
+  width: min(320px, calc(100vw - 32px));
   max-height: calc(100dvh - 74px);
   overflow-y: auto;
   border: 1px solid var(--card-border);
@@ -165,7 +166,6 @@
   align-items: center;
   gap: 12px;
   padding: 12px;
-  border-bottom: 1px solid var(--border);
 }
 
 .account-header div { min-width: 0; }
@@ -202,8 +202,111 @@
   font-weight: 500;
 }
 
+.account-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--background);
+  border-radius: 50%;
+  background: #dc2626;
+}
+
+.account-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 12px 12px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 65%, var(--background));
+}
+
+/* The white pill that slides under the chosen tab. */
+.account-tabs::before {
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: 999px;
+  background: var(--background);
+  box-shadow: var(--shadow-small);
+  content: "";
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.account-tabs[data-tab="notifications"]::before { transform: translateX(100%); }
+
+.account-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.account-tabs button:hover,
+.account-tabs [aria-selected="true"] { color: var(--foreground); }
+.account-tabs button:focus-visible { outline-offset: -2px; }
+
+.account-count {
+  min-width: 18px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.notification-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 8px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.notification-bar button { padding-block: 4px; color: var(--foreground); font-weight: 500; cursor: pointer; }
+.notification-bar button:hover { text-decoration: underline; }
+.notification-bar button[aria-disabled="true"] { opacity: 0.5; text-decoration: none; cursor: default; }
+
+.notification-list { padding: 6px; border-top: 1px solid var(--border); }
+
+.notification-list a {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 10px 10px 10px 26px;
+  border-radius: var(--radius-control);
+}
+
+.notification-list a:hover { background: var(--muted); }
+.notification-list a:focus-visible { outline-offset: -2px; }
+
+.notification-list a[data-unread="true"]::before {
+  position: absolute;
+  top: 17px;
+  left: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dc2626;
+  content: "";
+}
+
+.notification-title { font-weight: 500; }
+.notification-text { color: var(--muted-foreground); font-size: 13px; }
+.notification-list time { color: var(--muted-foreground); font-size: 12px; }
+
 .account-group { padding: 6px; }
-.account-group + .account-group { border-top: 1px solid var(--border); }
+.account-main .account-group { border-top: 1px solid var(--border); }
 
 .account-error:not(:empty) { padding: 6px 10px; }
 
@@ -274,5 +377,6 @@ a.account-option:hover { background: var(--muted); }
   .navbar-link,
   .navbar-button,
   .account-button .account-avatar,
+  .account-tabs::before,
   .account-menu { transition: none; }
 }
