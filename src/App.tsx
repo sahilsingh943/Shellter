@@ -11,6 +11,7 @@ import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Navbar } from './components/Navbar'
 import { RegionsPage } from './components/Regions'
+import { MacPage } from './components/Mac'
 import { macDemo, SandboxPage, windowsDemo } from './components/Sandbox'
 import { ShellStorePage } from './components/ShellStore'
 import { SupportPage } from './components/Support'
@@ -73,6 +74,7 @@ function App() {
           <Route path="/infra/regions" element={<RegionsPage />} />
           <Route path="/help/support-ticket" element={<SupportPage />} />
           <Route path="/operating-systems/windows" element={<WindowsPage />} />
+          <Route path="/operating-systems/mac" element={<MacPage />} />
           <Route path="*" element={<LandingPage />} />
         </Route>
       </Routes>

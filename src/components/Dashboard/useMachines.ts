@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { sizes } from '../HowItWorks/howItWorksData'
 import { regions } from '../Regions/regionsData'
-import { versions } from '../Windows/versions'
-import { closestRegions, startTime, storageSizes, systems, type Machine } from './dashboardData'
+import { closestRegions, startTime, storageSizes, systems, systemVersions, type Machine } from './dashboardData'
 
 /** One list per account, so people who share a browser do not see each other's desktops. */
 const storageKey = (userId: string) => `shellter-machines-${userId}`
@@ -21,7 +20,7 @@ function isMachine(value: unknown): value is Machine {
   return typeof machine.id === 'string'
     && typeof machine.name === 'string'
     && systems.some(({ id }) => id === machine.system)
-    && (machine.version === undefined || versions.some(({ name }) => name === machine.version))
+    && (machine.version === undefined || systemVersions[machine.system as Machine['system']]?.some(({ name }) => name === machine.version) === true)
     && sizes.some(({ label }) => label === machine.size)
     && storageSizes.some((size) => size === machine.storage)
     && regions.some(({ id }) => id === machine.region)

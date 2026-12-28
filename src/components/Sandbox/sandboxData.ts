@@ -2,12 +2,15 @@ export interface Demo {
   /** Built from the OS folder into public/sandbox; server/app.ts sends it with the headers that lock it down. */
   address: string
   title: string
+  heading: string
+  description: string
   note: string
   back: string
+  /** Page of the system; the demo's own page is `/try` below it. */
   backTo: string
 }
 
-export const windowsDemo = {
+export const windowsDemo: Demo = {
   address: '/sandbox/windows-11/index.html',
   title: 'Windows 11 demo',
   heading: 'It feels like Windows, because it is',
@@ -17,13 +20,14 @@ export const windowsDemo = {
   backTo: '/operating-systems/windows',
 }
 
-/** shortcut: goes back to the landing page until `/operating-systems/mac` exists. */
 export const macDemo: Demo = {
   address: '/sandbox/macos/index.html',
   title: 'macOS demo',
+  heading: 'Take a Mac for a spin',
+  description: 'Go ahead, use it. Open Finder, type a command in Terminal, or change the wallpaper.',
   note: 'A copy of the desktop made for the web, not a running macOS. Nothing is saved.',
-  back: 'Back to Shellter',
-  backTo: '/',
+  back: 'Back to macOS',
+  backTo: '/operating-systems/mac',
 }
 
 export const sandboxCopy = {

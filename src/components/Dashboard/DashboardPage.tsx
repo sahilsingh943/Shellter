@@ -3,8 +3,7 @@ import { LogOut, Plus, Store } from 'lucide-react'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { Brand } from '../Navbar'
 import { signOut, useSession, type User } from '../Auth/useSession'
-import { versions } from '../Windows/versions'
-import { dashboardCopy, detailsOf, maxMachines, panels, statusLabels, type PanelId } from './dashboardData'
+import { dashboardCopy, detailsOf, maxMachines, panels, statusLabels, systemVersions, type PanelId } from './dashboardData'
 import { DesktopStage } from './DesktopStage'
 import { NewDesktop } from './NewDesktop'
 import { SidePanel } from './SidePanel'
@@ -26,7 +25,7 @@ function Dashboard({ user }: { user: User }) {
   const [signOutError, setSignOutError] = useState('')
   // `?install=Windows 95` opens the new desktop form with that version picked.
   const [params, setParams] = useSearchParams()
-  const install = versions.find(({ name }) => name === params.get('install'))?.name
+  const install = Object.values(systemVersions).flat().find(({ name }) => name === params.get('install'))?.name
   const full = machines.length >= maxMachines
   const [creating, setCreating] = useState(Boolean(install) && !full)
   const active = machines.find(({ id }) => id === activeId) ?? machines[0]

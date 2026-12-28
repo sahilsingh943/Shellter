@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { AppIcon } from '../ShellStore/AppIcon'
 import { apps, type StoreApp } from '../ShellStore/storeData'
-import { appIds } from './windowsData'
+import { appIds } from './osPageData'
 
 /** How far from the pointer, in px, an icon still grows. */
 const reach = 130
@@ -31,7 +31,7 @@ export function AppTaskbar() {
 
   return (
     <ul
-      className="windows-taskbar"
+      className="ospage-taskbar"
       onPointerMove={({ clientX, pointerType }) => { if (pointerType === 'mouse' && !reducedMotion) pointerX.set(clientX) }}
       onPointerLeave={() => pointerX.set(-Infinity)}
     >

@@ -2,7 +2,9 @@ import { CircleDollarSign, Cpu, Globe, HardDrive, LayoutGrid } from 'lucide-reac
 import { environments } from '../BrowserHub/browserHubData'
 import { sizes } from '../HowItWorks/howItWorksData'
 import { distanceKm, estimateDelay, visitorPlace } from '../Regions/geo'
-import { versions } from '../Windows/versions'
+import { macVersions } from '../Mac/macVersions'
+import type { OsVersion } from '../OsPage'
+import { versions as windowsVersions } from '../Windows/versions'
 import { baseRate, regions, type Region } from '../Regions/regionsData'
 
 export const panels = [
@@ -21,6 +23,9 @@ export const systems = environments.filter(({ id }) => id !== 'shelter')
 export type System = (typeof systems)[number]
 export type Size = (typeof sizes)[number]
 
+/** Systems that come in more than one version, oldest first. */
+export const systemVersions: Partial<Record<System['id'], readonly OsVersion[]>> = { windows: windowsVersions, mac: macVersions }
+
 /** Example disk sizes in GB. */
 export const storageSizes = [64, 128, 256, 512] as const
 
@@ -33,7 +38,7 @@ export interface Machine {
   id: string
   name: string
   system: System['id']
-  /** Windows only; desktops made before versions existed have none. */
+  /** Windows and macOS only; desktops made before versions existed have none. */
   version?: string
   size: Size['label']
   storage: number
@@ -58,7 +63,7 @@ export const closestRegions = place
 /** Everything a stored machine points to. */
 export function detailsOf(machine: Pick<Machine, 'system' | 'version' | 'size' | 'region'>) {
   const base = systems.find(({ id }) => id === machine.system) ?? systems[0]
-  const version = base.id === 'windows' && versions.find(({ name }) => name === machine.version)
+  const version = systemVersions[base.id]?.find(({ name }) => name === machine.version)
   const system = version ? { ...base, label: version.name, screen: version.screen } : base
   const size = sizes.find(({ label }) => label === machine.size) ?? sizes[0]
   const region = regions.find(({ id }) => id === machine.region) ?? closestRegions[0]

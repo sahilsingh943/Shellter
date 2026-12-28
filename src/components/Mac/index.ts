@@ -1,0 +1,1 @@
+export { MacPage } from './MacPage'

@@ -1,3 +1,4 @@
 export { SandboxPage } from './SandboxPage'
 export { macDemo, windowsDemo } from './sandboxData'
-export { WindowsSandbox } from './WindowsSandbox'
+export type { Demo } from './sandboxData'
+export { SandboxSection } from './SandboxSection'

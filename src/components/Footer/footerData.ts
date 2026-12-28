@@ -14,13 +14,13 @@ interface FooterGroup {
   links: readonly NavigationLink[]
 }
 
-/** shortcut: Mac opens its demo until `/operating-systems/mac` exists. Links without `built` show as "Soon" until their page exists. */
+/** Links without `built` show as "Soon" until their page exists. */
 export const footerGroups: readonly FooterGroup[] = [
   {
     label: 'Operating System',
     links: [
       { label: 'Windows', href: '/operating-systems/windows', built: true },
-      { label: 'Mac', href: '/operating-systems/mac/try', built: true },
+      { label: 'Mac', href: '/operating-systems/mac', built: true },
       { label: 'Linux', href: '/operating-systems/linux' },
       { label: 'Shellter Home', href: '/products/home' },
       { label: 'Shellter Pro', href: '/products/pro' },
