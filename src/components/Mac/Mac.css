@@ -1,0 +1,302 @@
+.mac {
+  --mac-page: #fbfaf6;
+  --mac-line: 2px dashed #10121833;
+  background: var(--mac-page);
+}
+
+/* Only the picture, without the menu bar, the Dock and the window drawn on it. */
+.mac-art :is(.os-bars, .os-window) { display: none; }
+
+.mac-hero {
+  /* 12vw keeps all versions of a row on a wide screen. */
+  --tile: clamp(132px, min(23svh, 12vw), 200px);
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(600px, calc(100svh - var(--navbar-height)));
+  overflow: clip;
+}
+
+.mac-walls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-area: 1 / 1;
+  min-height: calc(var(--tile) * 2.2 + 140px);
+  overflow: clip;
+}
+
+/* Small screens show a part of each row, so the row moves to the version in use, but never past its own end. */
+.mac-wall {
+  --most: max(0px, (var(--last) * 0.66 + 1) * var(--tile) / 2 + 16px - 50vw);
+  position: relative;
+  height: calc(var(--tile) * 1.12);
+  transform: translateX(clamp(-1 * var(--most), var(--focus) * var(--tile) * -0.66, var(--most)));
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mac-tile {
+  position: absolute;
+  left: 50%;
+  width: var(--tile);
+  height: var(--tile);
+  margin-left: calc(var(--tile) / -2);
+  border-radius: var(--radius-card);
+  background: #eeede8;
+  --depth: 10px;
+  transform: translate(calc(var(--column) * var(--tile) * 0.66 + var(--drift-x) * var(--depth)), calc(var(--drift-y) * var(--depth)));
+  cursor: pointer;
+}
+
+.mac-wall[data-row="0"] .mac-tile { top: -28%; }
+.mac-wall[data-row="1"] .mac-tile { bottom: -28%; }
+.mac-tile[data-front="true"] { --depth: 28px; z-index: 1; box-shadow: var(--shadow-large); }
+.mac-wall[data-row="0"] .mac-tile[data-front="true"] { top: 6%; }
+.mac-wall[data-row="1"] .mac-tile[data-front="true"] { bottom: 6%; }
+.mac-tile[data-active="true"] { z-index: 2; }
+.mac-tile:has(:focus-visible) { outline: 3px solid var(--primary); outline-offset: 10px; }
+
+/* Paper until its turn comes. */
+.mac-tile .mac-art {
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 400ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+
+.mac-tile[data-lit="true"] .mac-art { opacity: 1; transform: none; }
+.mac-tile[data-active="true"] .mac-art { box-shadow: 0 0 0 4px var(--mac-page), 0 0 0 7px var(--primary); }
+
+.mac-tile span {
+  position: absolute;
+  left: 10px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #fffffff0;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* The numbers sit on the edge that no other picture covers. */
+.mac-wall[data-row="0"] .mac-tile span { bottom: 10px; }
+.mac-wall[data-row="1"] .mac-tile span { top: 10px; }
+.mac-tile[data-front="false"] span { left: 50%; transform: translateX(-50%); }
+
+.mac h1 {
+  z-index: 3;
+  grid-area: 1 / 1;
+  place-self: center;
+  font-size: min(23vw, 30svh, 17rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  pointer-events: none;
+}
+
+.mac-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 16px;
+  border-top: var(--mac-line);
+  background: var(--mac-page);
+}
+
+.mac-foot p { min-height: 3em; }
+.mac-foot strong { display: block; font-weight: 600; }
+
+.mac-pill {
+  width: fit-content;
+  padding: 4px 12px;
+  border: 1px solid currentcolor;
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.mac-facts {
+  display: grid;
+  margin: 12px 12px 0;
+  padding: 12px 24px;
+  border-radius: var(--radius-card);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.mac-facts li { padding: 24px 0; }
+.mac-facts li + li { border-top: 2px dashed #ffffff4d; }
+.mac-facts strong { font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+.mac-facts p { max-width: 18em; margin-top: 12px; color: #ffffffb8; }
+
+.mac-statement {
+  display: grid;
+  gap: 24px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 80px 16px 44px;
+}
+
+.mac-statement .mac-pill { margin-bottom: 20px; }
+.mac-statement > div > p:last-child { max-width: 24em; }
+.mac h2 { font-weight: 550; line-height: 1.12; letter-spacing: -0.04em; }
+.mac-statement h2 { font-size: clamp(2rem, 4.6vw, 3.625rem); }
+
+.mac-tickets { display: grid; gap: 16px; padding-inline: 12px; }
+
+.mac-ticket {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+  transform-origin: 50% 0;
+}
+
+.mac-ticket header { padding: 18px 20px 20px; }
+.mac-ticket header > p { display: flex; justify-content: space-between; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; }
+.mac .mac-ticket h3 { margin-top: 4px; font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+.mac-ticket header ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.mac-ticket header li { padding: 3px 11px; border: 1px solid currentcolor; border-radius: 99px; font-size: 0.8125rem; }
+
+.mac-ticket-body {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding: 28px 20px 0;
+  border-top: 2px dashed currentcolor;
+}
+
+/* The two notches where a ticket tears. */
+.mac-ticket-body::before,
+.mac-ticket-body::after {
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mac-page);
+  content: "";
+}
+
+.mac-ticket-body::before { left: -12px; }
+.mac-ticket-body::after { right: -12px; }
+
+.mac-ticket-text { max-width: 15em; font-size: 1.125rem; font-weight: 500; }
+.mac-ticket .ospage-action { margin-top: 20px; background: var(--ink); color: var(--paper); font-size: 0.875rem; }
+.mac-ticket .ospage-action:hover { background: color-mix(in srgb, var(--ink), var(--paper) 18%); }
+
+/* A display that stands on the lower edge of the ticket. */
+.mac-display {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 8px solid #101218;
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+}
+
+.mac-stamp {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  display: none;
+  place-content: center;
+  width: 116px;
+  height: 116px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  outline: 1px solid currentcolor;
+  outline-offset: -9px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-11deg);
+}
+
+.mac-stamp strong { font-family: "Inter Variable", Inter, sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+
+.mac-board {
+  margin: 12px 12px 0;
+  padding: 64px 16px 16px;
+  border-radius: var(--radius-card);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.mac-board > .mac-pill,
+.mac-board > h2 { margin-inline: auto; text-align: center; }
+.mac-board > h2 { margin-top: 20px; font-size: clamp(2rem, 4.6vw, 3.625rem); }
+
+.mac-eras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-block: 28px 44px; }
+
+.mac-eras button {
+  height: 44px;
+  padding-inline: 18px;
+  border: 1px solid #ffffff4d;
+  border-radius: 99px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mac-eras button:hover { background: #ffffff1f; }
+.mac-eras button[aria-pressed="true"] { border-color: #fff; background: #fff; color: var(--primary); }
+
+.mac-cards { display: grid; gap: 32px 16px; }
+.mac-cards > li { display: flex; flex-direction: column; align-items: flex-start; }
+.mac-card-art { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-tile); }
+.mac-card-top { display: flex; justify-content: space-between; width: 100%; margin-top: 12px; color: #ffffffb8; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; }
+.mac .mac-cards h3 { margin-top: 2px; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.03em; }
+.mac-cards h3 + p { margin-top: 4px; color: #ffffffb8; font-size: 0.875rem; }
+.mac-cards li ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.mac-cards li li { padding: 2px 10px; border: 1px solid #ffffff66; border-radius: 99px; font-size: 0.75rem; }
+.mac-cards .ospage-action { margin-top: 16px; background: #fff; color: var(--primary); font-size: 0.875rem; }
+.mac-cards .ospage-action:hover { background: #e4e5e8; }
+
+.mac-support { margin: auto 0 0; padding-top: 14px; font-size: 0.8125rem; }
+.mac-support::before { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border: 1px solid #ffffffb3; border-radius: 50%; content: ""; }
+.mac-support[data-supported="true"]::before { border-color: #4cc05c; background: #4cc05c; }
+
+@media (min-width: 640px) {
+  .mac-foot { padding-inline: 24px; }
+  .mac-foot p { min-height: 0; }
+  .mac-facts { grid-template-columns: repeat(3, 1fr); }
+  .mac-facts li { padding: 20px 24px; }
+  .mac-facts li + li { border-top: 0; border-left: 2px dashed #ffffff4d; }
+  .mac-cards { grid-template-columns: repeat(2, 1fr); }
+  .mac-stamp { display: grid; }
+}
+
+@media (min-width: 1100px) {
+  .mac-wall { transform: none; }
+}
+
+@media (min-width: 900px) {
+  .mac-statement { grid-template-columns: 1fr 2fr; padding: 120px 32px 64px; }
+  .mac-cards { grid-template-columns: repeat(3, 1fr); }
+  .mac-board { padding: 96px 24px 24px; }
+
+  .mac-ticket-body { grid-template-columns: 250px minmax(0, 1fr) 130px; padding: 36px 32px 0; }
+  .mac-ticket header { padding-inline: 32px; }
+  .mac-stamp { top: 32px; right: 32px; }
+
+  /* Stands on the lower edge; where it is too tall, its top shows and the rest continues below. */
+  .mac-display { align-self: safe end; justify-self: center; width: min(100%, 860px); }
+}
+
+/* Tickets pile up only where a whole one fits on the screen. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .mac-tickets > li { position: sticky; top: calc(var(--navbar-height) + 12px); }
+  .mac-ticket { height: min(700px, 100svh - var(--navbar-height) - 28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-wall,
+  .mac-tile .mac-art { transition: none; }
+}

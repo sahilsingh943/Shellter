@@ -31,21 +31,24 @@ export interface InstallCopy {
   noDownloadDetail: string
 }
 
-/** Everything that differs between the pages of two systems. */
-export interface OsPageContent {
+/** What the parts shared by all systems need. */
+export interface OsDetailsContent {
   /** Oldest first. */
   versions: readonly OsVersion[]
+  questions: readonly { question: string; answer: string }[]
+  apps: string
+  legal: string
+}
+
+export interface OsPageContent extends OsDetailsContent {
   eras: readonly Era[]
   demo: Demo
   install: InstallCopy
-  questions: readonly { question: string; answer: string }[]
   pageTitle: string
   title: string
   description: string
   timeline: string
   support: string
-  apps: string
-  legal: string
 }
 
 /** Matches the order of `sizes` in howItWorksData. */

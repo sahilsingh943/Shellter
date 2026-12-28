@@ -1,2 +1,5 @@
+export { InstallButton } from './InstallButton'
+export { OsDetails } from './OsDetails'
 export { OsPage } from './OsPage'
-export type { Era, OsPageContent, OsVersion } from './osPageData'
+export { useRocket } from './useRocket'
+export type { Era, InstallCopy, OsDetailsContent, OsPageContent, OsVersion } from './osPageData'

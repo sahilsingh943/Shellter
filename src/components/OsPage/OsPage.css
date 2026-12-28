@@ -151,7 +151,36 @@
   background: var(--primary);
   transform: scaleX(var(--reached));
   transform-origin: 0 50%;
-  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ospage-rocket {
+  position: absolute;
+  top: 2px;
+  left: calc(var(--stop) / 2 + var(--reached) * (100% - var(--stop)));
+  z-index: 2;
+  width: 44px;
+  height: 28px;
+  margin-left: -22px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+[data-flying="true"] > .ospage-rocket { opacity: 1; }
+[data-back="true"] > .ospage-rocket { transform: scaleX(-1); }
+.ospage-rocket svg { position: relative; display: block; }
+
+/* A short flame while idling, a long streak at full speed. */
+.ospage-flame {
+  position: absolute;
+  top: 8px;
+  right: 36px;
+  width: 190px;
+  height: 12px;
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+  background: linear-gradient(90deg, transparent, #f2b13c 60%, #e4573d);
+  transform: scaleX(calc(0.08 + var(--thrust) * 0.92));
+  transform-origin: 100% 50%;
 }
 
 .ospage-timeline label {
@@ -189,6 +218,14 @@
 
 .ospage-timeline label[data-reached="true"] .ospage-dot { border-color: var(--primary); }
 .ospage-timeline label:has(:checked) .ospage-dot { border-width: 6px; }
+
+/* The rocket lands: one ring spreads from the chosen stop. */
+[data-flying="false"] label:has(:checked) .ospage-dot { animation: ospage-landing 600ms ease-out; }
+
+@keyframes ospage-landing {
+  from { box-shadow: 0 0 0 0 #e4573d99; }
+  to { box-shadow: 0 0 0 12px #e4573d00; }
+}
 
 .ospage-choice {
   display: grid;
@@ -313,9 +350,6 @@
   inset: 0 0 auto;
   height: 420px;
 }
-
-/* A drawn window would cover most of a narrow panel and make the versions look alike. */
-.ospage-panel-picture .os-window { display: none; }
 
 /* The narrow panels need the middle of the picture; the images set their own position inline. */
 .ospage-panel-picture img { object-position: center !important; }
@@ -540,7 +574,9 @@
   .ospage-panel-more,
   .ospage-sizes[data-seen="true"] .ospage-cores i[data-on="true"],
   .ospage-frame,
-  .ospage-stops > div::after,
+  .ospage-rocket,
   .ospage-dot,
   .ospage-questions svg { transition: none; }
+
+  [data-flying="false"] label:has(:checked) .ospage-dot { animation: none; }
 }

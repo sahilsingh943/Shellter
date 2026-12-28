@@ -85,15 +85,17 @@ function MacDesktop({ look, dark = false, children }: { look: Look, dark?: boole
   return (
     <svg className="block h-full w-full" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" fontFamily="Inter Variable, Inter, sans-serif" aria-hidden="true">
       {children}
-      <rect width="960" height="26" fill={dark ? '#000' : '#fff'} opacity={{ aqua: 0.95, shelf: 0.78, flat: 0.72, round: 0.32, glass: 0 }[look]} />
-      {look === 'aqua' && [5, 10, 15, 20].map((y) => <path key={y} d={`M0 ${y}H960`} stroke="#d3d8df" />)}
-      <FaApple x={18} y={5} size={15} fill={look === 'aqua' ? '#2f7de1' : ink} />
-      {['Finder', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'].map((label, index) => (
-        <text key={label} x={[46, 98, 132, 168, 210, 240, 300][index]} y="18" fill={ink} fontSize="13" fontWeight={index ? 400 : 700}>{label}</text>
-      ))}
-      <text x="942" y="18" fill={ink} fontSize="13" textAnchor="end">9:41 AM</text>
+      <g className="os-bars">
+        <rect width="960" height="26" fill={dark ? '#000' : '#fff'} opacity={{ aqua: 0.95, shelf: 0.78, flat: 0.72, round: 0.32, glass: 0 }[look]} />
+        {look === 'aqua' && [5, 10, 15, 20].map((y) => <path key={y} d={`M0 ${y}H960`} stroke="#d3d8df" />)}
+        <FaApple x={18} y={5} size={15} fill={look === 'aqua' ? '#2f7de1' : ink} />
+        {['Finder', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'].map((label, index) => (
+          <text key={label} x={[46, 98, 132, 168, 210, 240, 300][index]} y="18" fill={ink} fontSize="13" fontWeight={index ? 400 : 700}>{label}</text>
+        ))}
+        <text x="942" y="18" fill={ink} fontSize="13" textAnchor="end">9:41 AM</text>
+        <Dock look={look} dark={dark} />
+      </g>
       <Finder look={look} dark={dark} />
-      <Dock look={look} dark={dark} />
     </svg>
   )
 }
