@@ -11,11 +11,11 @@ import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Navbar } from './components/Navbar'
 import { RegionsPage } from './components/Regions'
+import { macDemo, SandboxPage, windowsDemo } from './components/Sandbox'
 import { ShellStorePage } from './components/ShellStore'
 import { SupportPage } from './components/Support'
 import { UseCases } from './components/UseCases'
 import { WindowsPage } from './components/Windows'
-import { WindowsSandboxPage } from './components/WindowsSandbox'
 
 function scrollToSection(id: string) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -64,7 +64,8 @@ function App() {
         <Route path="/forgot-password" element={<AuthPage key="forgot-password" mode="forgot-password" />} />
         <Route path="/reset-password" element={<AuthPage key="reset-password" mode="reset-password" />} />
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/operating-systems/windows/try" element={<WindowsSandboxPage />} />
+        <Route path="/operating-systems/windows/try" element={<SandboxPage key="windows" demo={windowsDemo} />} />
+        <Route path="/operating-systems/mac/try" element={<SandboxPage key="mac" demo={macDemo} />} />
         <Route element={<WithFooter />}>
           <Route path="/early-access" element={<EarlyAccessPage />} />
           <Route path="/about" element={<AboutPage />} />
