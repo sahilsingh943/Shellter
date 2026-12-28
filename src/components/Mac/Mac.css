@@ -251,6 +251,64 @@
 .mac-support::before { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border: 1px solid #ffffffb3; border-radius: 50%; content: ""; }
 .mac-support[data-supported="true"]::before { border-color: #4cc05c; background: #4cc05c; }
 
+.mac-apps-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0 24px; }
+
+.mac-folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 16px; margin-top: 64px; }
+.mac-folders a { display: block; }
+.mac .mac-folders h3 { margin-top: 16px; font-size: 1.125rem; font-weight: 550; letter-spacing: -0.02em; }
+.mac-folders p { margin-top: 2px; color: var(--muted-foreground); font-size: 0.875rem; }
+
+/* The blue of the folders in our drawn Finder. */
+.mac-folder {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  perspective: 700px;
+}
+
+/* Back of the folder: the tab, then the sheet. */
+.mac-folder::before,
+.mac-folder::after { position: absolute; background: #3f9ce8; content: ""; }
+.mac-folder::before { top: 0; left: 0; width: 42%; height: 30%; border-radius: 14px 14px 0 0; }
+.mac-folder::after { inset: 9% 0 0; border-radius: 0 14px 14px 14px; }
+
+/* The front leans towards the visitor when the folder opens. */
+.mac-folder i {
+  position: absolute;
+  inset: 46% 0 0;
+  z-index: 2;
+  border-radius: 12px 12px 14px 14px;
+  background: #7cc3fa;
+  transform-origin: 50% 100%;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mac-folder .mac-app {
+  position: absolute;
+  top: 13%;
+  left: 33%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 24%;
+  background: #fff;
+  box-shadow: 0 1px 3px #10121838;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mac-app img { width: 80%; height: auto; }
+.mac-app[data-tile="true"] img { width: 102%; max-width: none; }
+
+.mac-folder .mac-app:nth-child(1) { transform: translateX(-76%) rotate(-7deg); }
+.mac-folder .mac-app:nth-child(3) { transform: translateX(76%) rotate(7deg); }
+
+.mac-folders a:is(:hover, :focus-visible) i { transform: rotateX(-24deg); }
+.mac-folders a:is(:hover, :focus-visible) .mac-app:nth-child(1) { transform: translate(-88%, -44%) rotate(-13deg); }
+.mac-folders a:is(:hover, :focus-visible) .mac-app:nth-child(2) { transform: translateY(-62%); }
+.mac-folders a:is(:hover, :focus-visible) .mac-app:nth-child(3) { transform: translate(88%, -44%) rotate(13deg); }
+
 @media (min-width: 640px) {
   .mac-foot { padding-inline: 24px; }
   .mac-foot p { min-height: 0; }
@@ -267,6 +325,7 @@
 @media (min-width: 900px) {
   .mac-statement { grid-template-columns: 1fr 2fr; padding: 120px 32px 64px; }
   .mac-cards { grid-template-columns: repeat(3, 1fr); }
+  .mac-folders { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .mac-board { padding: 96px 24px 24px; }
 }
 
@@ -294,5 +353,7 @@
   .mac-names button,
   .mac-names button::after,
   .mac-lid > div,
+  .mac-folder i,
+  .mac-folder .mac-app,
   .mac-tile .mac-art { transition: none; }
 }

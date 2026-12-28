@@ -36,6 +36,9 @@ export const macInstall: InstallCopy = {
   noDownloadDetail: 'Apple’s download guide does not offer this version.',
 }
 
+/** Store categories shown as folders. */
+export const macFolders: readonly string[] = ['design', 'coding', 'video', 'office']
+
 export const macDetails: OsDetailsContent = {
   versions: macVersions,
   apps: 'A few from the Shell Store that run on current macOS.',

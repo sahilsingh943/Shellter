@@ -3,6 +3,7 @@ import { Navbar } from '../Navbar'
 import { OsDetails } from '../OsPage'
 import { macDemo, SandboxSection } from '../Sandbox'
 import { facts, macCopy, macDetails } from './macData'
+import { MacApps } from './MacApps'
 import { MacBoard } from './MacBoard'
 import { MacHero } from './MacHero'
 import { MacStory } from './MacStory'
@@ -28,7 +29,7 @@ export function MacPage() {
         <MacStory />
         <MacBoard />
         <SandboxSection demo={macDemo} />
-        <OsDetails content={macDetails} />
+        <OsDetails content={macDetails} apps={<MacApps />} />
       </main>
     </>
   )
