@@ -1,21 +1,45 @@
 import { useRef, useState } from 'react'
-import { useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionStyle } from 'motion/react'
 import { InstallButton } from '../OsPage'
-import { macCopy, macInstall, turningPoints } from './macData'
+import { macCopy, macInstall, closeUps } from './macData'
 
 const copy = macCopy.story
-const count = turningPoints.length
+const count = closeUps.length
+/** Screen heights the opening is spread over. */
+const travel = 1.35
+const spring = { stiffness: 220, damping: 34 }
 
-/** One MacBook whose desktop changes while the page scrolls. Small screens do not pin it; there the names change it. */
+/** One MacBook that opens as it scrolls into view, whose desktop then changes while the page scrolls, and that closes as the section leaves. Small screens do not pin it; there the names change it. */
 export function MacStory() {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const book = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const [active, setActive] = useState(0)
   const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] })
-  const version = turningPoints[active]
+  function pinned() {
+    return track.current!.offsetHeight > stage.current!.offsetHeight + 1
+  }
 
-  const pinned = () => track.current!.offsetHeight > stage.current!.offsetHeight + 1
+  // How many screen heights the track has moved up since it came into view.
+  const { scrollYProgress: arrival } = useScroll({ target: track, offset: ['start end', `start -${travel - 1}`] })
+  const smoothArrival = useSpring(arrival, spring)
+  // 0 to 1 while the section leaves: from just before the stage lets go, or where it is not pinned, as the MacBook nears the navbar.
+  const { scrollYProgress: letGo } = useScroll({ target: track, offset: ['end 1.35', 'end 0.85'] })
+  const { scrollYProgress: passBy } = useScroll({ target: book, offset: ['center 0.3', 'end 0.2'] })
+  const smoothLetGo = useSpring(letGo, spring)
+  const smoothPassBy = useSpring(passBy, spring)
+  /** 0 closed, 1 open. The lid waits until the whole MacBook is on the screen, which is later where it is pinned. */
+  const open = useTransform(() => {
+    const progress = smoothArrival.get() * travel
+    const leaving = [smoothLetGo.get(), smoothPassBy.get()]
+    if (!track.current || !stage.current) return 0
+    const [from, to] = pinned() ? [0.8, 1.3] : [0.45, 0.85]
+    return Math.min(1 - leaving[pinned() ? 0 : 1], Math.max(0, (progress - from) / (to - from)))
+  })
+  const angle = useTransform(open, [0, 1], ['-88deg', '0deg'])
+  const sleep = useTransform(open, [0.4, 1], [1, 0])
+  const { version } = closeUps[active]
 
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
     if (pinned()) setActive(Math.min(count - 1, Math.floor(progress * count)))
@@ -39,17 +63,20 @@ export function MacStory() {
       <div ref={track} className="mac-track">
         <div ref={stage} className="mac-stage">
           <div className="mac-names" role="group" aria-label={copy.versions}>
-            {turningPoints.map(({ name, year }, index) => (
+            {closeUps.map(({ version: { name, year } }, index) => (
               <button key={name} type="button" aria-pressed={index === active} onClick={() => show(index)}>
                 <span>{year}</span>{name}
               </button>
             ))}
           </div>
-          <div className="mac-book" aria-hidden="true">
+          <motion.div ref={book} className="mac-book" style={(reducedMotion ? {} : { '--angle': angle, '--sleep': sleep }) as MotionStyle} aria-hidden="true">
             <div className="mac-lid">
-              {turningPoints.map(({ short, screen: Screen }, index) => <div key={short} data-shown={index <= active}><Screen /></div>)}
+              <div className="mac-screen">
+                {closeUps.map(({ picture }, index) => <img key={picture} src={picture} alt="" width="1600" height="1000" decoding="sync" data-shown={index <= active} />)}
+              </div>
             </div>
-          </div>
+            <div className="mac-base" />
+          </motion.div>
           <div className="mac-story-text">
             <h3>{version.line}</h3>
             <ul>{version.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>

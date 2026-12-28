@@ -178,29 +178,87 @@
 
 .mac-names button[aria-pressed="true"]::after { background-size: 100% 100%; }
 
-.mac-book { width: 100%; padding-inline: 5%; }
+/* Every size is a share of the MacBook's width, so it scales as one object. */
+.mac-book { container-type: inline-size; width: 100%; }
 
+/* Metal edge around the black glass. */
 .mac-lid {
   position: relative;
-  overflow: hidden;
-  /* The shape of the drawings, so nothing is cut off. */
-  aspect-ratio: 16 / 9;
-  border: clamp(6px, 1vw, 12px) solid #101218;
-  border-radius: clamp(12px, 1.8vw, 22px) clamp(12px, 1.8vw, 22px) 0 0;
-  background: #101218;
+  width: 84cqw;
+  margin-inline: auto;
+  padding: 1.15cqw 1.15cqw 2.3cqw;
+  border-radius: 2.7cqw 2.7cqw 0 0;
+  background: #08090a;
+  /* Closed, the lid lies towards the visitor. */
+  transform: perspective(300cqw) rotateX(var(--angle, 0deg));
+  transform-origin: 50% 100%;
+  box-shadow: inset 0 0 0 0.16cqw #303236, inset 0 0 0 0.32cqw #a7a9ae;
 }
 
-/* The next desktop slides up over the one before it. */
-.mac-lid > div { position: absolute; inset: 0; clip-path: inset(100% 0 0); transition: clip-path 800ms cubic-bezier(0.16, 1, 0.3, 1); }
-.mac-lid > div[data-shown="true"] { clip-path: inset(0); }
+/* The camera notch. */
+.mac-lid::before {
+  position: absolute;
+  top: 1cqw;
+  left: 50%;
+  z-index: 1;
+  width: 9cqw;
+  height: 1.65cqw;
+  border-radius: 0 0 0.7cqw 0.7cqw;
+  background: radial-gradient(circle at 50% 45%, #27344c 0 0.2cqw, #15171b 0.24cqw 0.4cqw, transparent 0.44cqw), #08090a;
+  transform: translateX(-50%);
+  content: "";
+}
 
-/* The lower half of the MacBook, with the notch for opening it. */
-.mac-book::after {
-  display: block;
-  height: clamp(10px, 1.4vw, 18px);
-  margin-inline: -5.5%;
-  border-radius: 2px 2px 16px 16px;
-  background: linear-gradient(#a9abb1, #a9abb1) no-repeat 50% 0 / 16% 40% #cfd1d6;
+/* The hinge between the glass and the base. */
+.mac-lid::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1cqw;
+  background: linear-gradient(#1b1c1f, #050506 45%, #2b2d30);
+  content: "";
+}
+
+.mac-screen { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 1.5cqw 1.5cqw 0 0; }
+
+/* The display is dark until the lid is nearly open. */
+.mac-screen::after { position: absolute; inset: 0; background: #08090a; opacity: var(--sleep, 0); content: ""; }
+
+/* The next desktop slides up over the one before it. */
+.mac-screen img { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(100% 0 0); transition: clip-path 800ms cubic-bezier(0.16, 1, 0.3, 1); }
+.mac-screen img[data-shown="true"] { clip-path: inset(0); }
+
+/* Aluminium: bright upper edge, darker round ends. */
+.mac-base {
+  position: relative;
+  height: 2.1cqw;
+  border-radius: 0.3cqw 0.3cqw 1.9cqw 1.9cqw / 0.3cqw 0.3cqw 1.5cqw 1.5cqw;
+  background:
+    linear-gradient(90deg, #5c5e63b3, #ffffff80 1.2%, transparent 4% 96%, #ffffff80 98.8%, #5c5e63b3),
+    linear-gradient(#f4f5f7, #d3d5d9 22%, #b9bbc0 62%, #77797e);
+}
+
+/* The recess for a finger. */
+.mac-base::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 13.5cqw;
+  height: 0.95cqw;
+  border-radius: 0 0 0.9cqw 0.9cqw;
+  background: linear-gradient(90deg, #7f8186, #c9cbcf 9% 91%, #7f8186);
+  box-shadow: inset 0 0.15cqw 0.3cqw #1012184d;
+  transform: translateX(-50%);
+  content: "";
+}
+
+/* Rubber feet and the shadow on the table. */
+.mac-base::after {
+  position: absolute;
+  inset: 100% 3cqw auto;
+  height: 0.5cqw;
+  border-radius: 0 0 0.4cqw 0.4cqw;
+  background: linear-gradient(90deg, transparent 2%, #2b2d30 2% 9%, transparent 9% 91%, #2b2d30 91% 98%, transparent 98%);
+  box-shadow: 0 1cqw 2cqw #10121840;
   content: "";
 }
 
@@ -329,9 +387,9 @@
   .mac-board { padding: 96px 24px 24px; }
 }
 
-/* The stage stays while its track scrolls by, one screen per version. */
+/* The stage stays while its track scrolls by: about one screen per version, and some for opening and closing the lid. */
 @media (min-width: 1000px) and (min-height: 600px) {
-  .mac-track { height: 300svh; }
+  .mac-track { height: 370svh; }
 
   .mac-stage {
     position: sticky;
@@ -344,7 +402,7 @@
   }
 
   /* As wide as the height allows. */
-  .mac-book { justify-self: center; max-width: calc((100svh - var(--navbar-height) - 80px) * 1.75); }
+  .mac-book { justify-self: center; max-width: calc((100svh - var(--navbar-height) - 80px) * 1.65); }
   .mac-story-text { min-height: 290px; }
 }
 
@@ -352,7 +410,7 @@
   .mac-wall,
   .mac-names button,
   .mac-names button::after,
-  .mac-lid > div,
+  .mac-screen img,
   .mac-folder i,
   .mac-folder .mac-app,
   .mac-tile .mac-art { transition: none; }
