@@ -3,7 +3,7 @@ import { ArrowRight, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AppTaskbar } from './AppTaskbar'
 import { osPageCopy as copy, type OsDetailsContent } from './osPageData'
-import { SizeCards } from './SizeCards'
+import { SizeBoard } from './SizeBoard'
 import './OsPage.css'
 
 /** Sizes, apps and questions, the same on every system's page. `apps` replaces the taskbar section. */
@@ -16,7 +16,7 @@ export function OsDetails({ content, apps }: { content: OsDetailsContent; apps?:
       <section className="ospage-section">
         <h2>{copy.sizes.title}</h2>
         <p className="ospage-intro">{copy.sizes.description}</p>
-        <SizeCards />
+        <SizeBoard />
       </section>
 
       {apps ?? (

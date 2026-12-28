@@ -425,38 +425,69 @@
 
 .ospage-sizes {
   display: grid;
-  gap: 16px;
+  gap: 24px;
+  overflow: hidden;
   margin-top: 32px;
-}
-
-.ospage-sizes li {
-  position: relative;
-  padding: 24px;
-  border: 1px solid var(--border);
+  padding: 16px;
   border-radius: var(--radius-card);
-}
-
-.ospage-sizes h3 { margin-top: 24px; font-size: 1.25rem; }
-.ospage-sizes p + p { margin-top: 8px; color: var(--muted-foreground); font-size: 0.875rem; }
-
-.ospage-cores {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
-  max-width: 220px;
-}
-
-.ospage-cores i {
-  aspect-ratio: 1;
-  border: 1px solid var(--control-border);
-  border-radius: 5px;
-}
-
-.ospage-sizes[data-seen="true"] .ospage-cores i[data-on="true"] {
-  border-color: var(--primary);
   background: var(--primary);
-  transition: background-color 300ms ease calc(var(--core) * 60ms), border-color 300ms ease calc(var(--core) * 60ms);
+  color: var(--primary-foreground);
 }
+
+.ospage-size-names { display: grid; gap: 8px; }
+
+.ospage-size-names button {
+  padding: 16px;
+  border: 1px solid #ffffff26;
+  border-radius: var(--radius-tile);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.ospage-size-names button:hover { border-color: #ffffff73; }
+.ospage-size-names button:focus-visible { outline-color: var(--primary-foreground); }
+.ospage-size-names button[aria-pressed="true"] { border-color: #ffb45e; background: #ffffff14; }
+.ospage-size-names strong { display: block; font-size: 1.25rem; font-weight: 550; letter-spacing: -0.02em; }
+.ospage-size-names span { display: block; }
+.ospage-size-names small { display: block; margin-top: 4px; color: #b4b8ba; font-size: 0.875rem; }
+
+.ospage-circuit { width: 100%; height: auto; }
+.ospage-circuit-base { --top: #191c1e; --left: #2a2e31; --right: #222629; }
+.ospage-chip { --top: #2c3134; --left: #42484c; --right: #363b3f; }
+.ospage-slot { fill: #0f1112; stroke: #4c5357; }
+.ospage-core { --top: #ffc27a; --left: #e8953a; --right: #c47722; }
+.ospage-stick { --top: #ffffff; --left: #b9bdc0; --right: #e2e4e6; }
+.ospage-stick rect { fill: #24282b; }
+.ospage-stick text { fill: #24282b; font-size: 13px; font-weight: 650; }
+.ospage-stick g path { stroke: #d08a35; stroke-width: 6; stroke-dasharray: 4 2; }
+
+.ospage-trace,
+.ospage-pulse { fill: none; stroke: #3d4347; stroke-width: 2; }
+
+.ospage-pulse {
+  opacity: 0;
+  stroke: #ffb45e;
+  stroke-dasharray: 22 78;
+  stroke-linecap: round;
+  transition: opacity 400ms ease 500ms;
+}
+
+.ospage-pulse[data-on="true"] { opacity: 1; animation: ospage-pulse 1.8s linear calc(var(--lane) * -0.55s) infinite; }
+
+@keyframes ospage-pulse { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* Parts leave together and arrive one by one. */
+.ospage-part { opacity: 0; transform: translateY(-56px); transition: transform 300ms ease-in, opacity 200ms ease 100ms; }
+
+.ospage-part[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition: transform 600ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--turn) * var(--step)), opacity 150ms ease calc(var(--turn) * var(--step));
+}
+
+.ospage-core { --step: 55ms; }
+.ospage-stick { --step: 160ms; }
 
 .ospage-desktop {
   position: relative;
@@ -528,7 +559,6 @@
   .ospage-section { padding-inline: 32px; }
   .ospage-choice p { min-height: 0; }
   .ospage-timeline label { font-size: 0.875rem; }
-  .ospage-sizes { grid-template-columns: repeat(3, 1fr); }
 
   .ospage-desktop { padding: 80px 24px 24px; }
 
@@ -539,6 +569,7 @@
 }
 
 @media (min-width: 900px) {
+  .ospage-sizes { grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 32px; padding: 32px; }
   .ospage-panels {
     flex-direction: row;
     gap: 12px;
@@ -572,11 +603,14 @@
   .ospage-backdrop > div,
   .ospage-panels > li,
   .ospage-panel-more,
-  .ospage-sizes[data-seen="true"] .ospage-cores i[data-on="true"],
+  .ospage-size-names button,
+  .ospage-part,
+  .ospage-part[data-on="true"],
   .ospage-frame,
   .ospage-rocket,
   .ospage-dot,
   .ospage-questions svg { transition: none; }
 
+  .ospage-pulse[data-on="true"] { animation: none; }
   [data-flying="false"] label:has(:checked) .ospage-dot { animation: none; }
 }
