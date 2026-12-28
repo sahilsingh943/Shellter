@@ -13,6 +13,7 @@ import { Navbar } from './components/Navbar'
 import { RegionsPage } from './components/Regions'
 import { ShellStorePage } from './components/ShellStore'
 import { SupportPage } from './components/Support'
+import { UseCases } from './components/UseCases'
 import { WindowsPage } from './components/Windows'
 import { WindowsSandboxPage } from './components/WindowsSandbox'
 
@@ -36,6 +37,7 @@ function LandingPage() {
       <main>
         <Hero onPrimaryClick={() => navigate('/early-access')} onSecondaryClick={() => scrollToSection('browser-hub')} />
         <BrowserHub />
+        <UseCases />
         <HowItWorks />
         <Explore />
       </main>

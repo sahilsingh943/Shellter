@@ -1,0 +1,92 @@
+.use-cases {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-bottom: 72px;
+}
+
+.use-cases h2 {
+  padding-inline: 16px;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* One row at every width; it scrolls sideways until all five fit. */
+.use-cases ul {
+  display: grid;
+  grid-auto-columns: 208px;
+  grid-auto-flow: column;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 12px 16px;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x proximity;
+}
+
+.use-cases li { scroll-snap-align: start; }
+
+.use-cases a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  transition: background-color 150ms ease;
+}
+
+.use-cases a:hover { background: var(--muted); }
+
+.use-cases svg {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  fill: #ffffff;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.use-cases svg .use-case-bolt { fill: #ffe27a; }
+
+.use-case-eyes {
+  fill: var(--primary);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.use-cases a:hover .use-case-eyes { animation: use-case-blink 700ms ease; }
+
+@keyframes use-case-blink {
+  0%, 30%, 60%, 100% { transform: none; }
+  15%, 45% { transform: scaleY(0.1); }
+}
+
+/* Stays inline, so it never wraps away from the last word. */
+.use-case-arrow { position: relative; left: 0; transition: left 200ms ease; }
+.use-cases a:hover .use-case-arrow { left: 3px; }
+
+@media (min-width: 640px) {
+  .use-cases { padding-bottom: 0; }
+  .use-cases h2 { padding-inline: 32px; }
+  .use-cases ul { padding-inline: 32px; scroll-padding-inline: 32px; }
+}
+
+@media (min-width: 1100px) {
+  .use-cases ul { grid-auto-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .use-cases a,
+  .use-case-arrow { transition: none; }
+  .use-cases a:hover .use-case-eyes { animation: none; }
+  .use-cases a:hover .use-case-arrow { left: 0; }
+}

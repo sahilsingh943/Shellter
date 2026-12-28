@@ -39,6 +39,7 @@ plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, 
 | `BrowserHub` below the hero: OS screens in a 3D browser window | Built |
 | `HowItWorks`: three-step interactive demo; sizes are examples, not real plans | Built |
 | `Footer` on every page except sign in and sign up | Built; unbuilt pages show "Soon" instead of a link. No legal pages or social links yet |
+| `UseCases`: row of five small cards with drawn characters, below `BrowserHub` | Built; link only to pages that work |
 | `Explore`: cards on the landing page that lead to Windows, Shell Store and Regions | Built; add a card only for a page that works |
 | Other landing sections | Not started |
 | OS environments, hardware configuration | Not started; the desktops shown are images and drawings |
@@ -86,7 +87,7 @@ OS/windows-11/             # source of the framed Windows 11 demo, own package.j
 server/                    # app.ts (Express, morgan, future API routes), index.ts (production server), app.test.ts
 src/
   main.tsx                 # createRoot + StrictMode, imports styles/globals.css
-  App.tsx                  # BrowserRouter routes; unknown paths render LandingPage (Navbar + Hero + BrowserHub + HowItWorks + Explore)
+  App.tsx                  # BrowserRouter routes; unknown paths render LandingPage (Navbar + Hero + BrowserHub + UseCases + HowItWorks + Explore)
   styles/globals.css       # @import "tailwindcss"; root font/colors; :focus-visible ring
   assets/images/hero/      # macos-reference.webp, used by the stream cards
   assets/images/windows/   # one desktop per Windows version (7, 8, 10, 11), used by OsScreens, the stream cards and the early access pass
@@ -118,6 +119,7 @@ src/
     Dashboard/             # /dashboard, no Navbar or Footer; dashboardData.ts (panels, disk sizes, prices), useMachines.ts (desktops), DesktopStage, SidePanel, NewDesktop, OptionList
     GlowingEffect/         # border light that follows the pointer; put it inside any `position: relative` parent (adapted from 21st.dev)
     HowItWorks/            # landing section: pick a system and size, step 3 previews the result
+    UseCases/              # landing section: five link cards; Friends.tsx draws the characters
     Explore/               # landing section: three link cards; reuses the store's AppIcon and the regions' Flag
     BrowserHub/            # landing section: browser window that slides through OS screens
       BrowserHub.tsx       # tabs, autoplay, glass side panels
