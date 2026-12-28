@@ -4,11 +4,11 @@ import { macVersions } from './macVersions'
 export const macCopy = {
   title: 'macOS',
   versions: 'Choose a macOS version',
-  tickets: {
+  story: {
     label: 'Turning points',
     description: 'From Cheetah in 2001 to Golden Gate today. See how each one looked, then try a Mac desktop further down.',
-    title: 'Five releases that changed what a Mac could do.',
-    stamp: 'Released',
+    title: 'Three releases that changed what a Mac could do.',
+    versions: 'Turning points',
   },
   board: { label: 'All versions', title: 'Every macOS on the board', eras: 'Years', support: 'Apple security updates' },
 }
@@ -19,14 +19,8 @@ export const facts = [
   { value: '7', text: 'Apps you can open in the demo on this page.' },
 ] as const
 
-/** Ticket colors: `paper` is the card, `ink` everything printed on it. */
-export const tickets = [
-  { short: '27', paper: '#c93f28', ink: '#fff3dc' },
-  { short: '11', paper: '#3a2a8c', ink: '#ffd0dd' },
-  { short: '10.14', paper: '#2b2033', ink: '#f6c08e' },
-  { short: '10.9', paper: '#0d5661', ink: '#c9f0e6' },
-  { short: '10.0', paper: '#f2c230', ink: '#1b2a4a' },
-].map(({ short, ...colors }) => ({ ...colors, version: macVersions.find((version) => version.short === short)! }))
+/** Shown one after the other on the MacBook, oldest first. */
+export const turningPoints = macVersions.filter(({ short }) => ['10.0', '11', '27'].includes(short))
 
 export const macEras: readonly Era[] = [
   { label: '2001 to 2005', from: 2001, to: 2005 },

@@ -5,7 +5,7 @@ import { macDemo, SandboxSection } from '../Sandbox'
 import { facts, macCopy, macDetails } from './macData'
 import { MacBoard } from './MacBoard'
 import { MacHero } from './MacHero'
-import { MacTickets } from './MacTickets'
+import { MacStory } from './MacStory'
 import './Mac.css'
 
 /** Layout idea from Stubwork: https://21st.dev/@lavidarossi.bv/templates/stubwork. All code and drawings are our own. */
@@ -25,7 +25,7 @@ export function MacPage() {
         <ul className="mac-facts">
           {facts.map(({ value, text }) => <li key={text}><strong>{value}</strong><p>{text}</p></li>)}
         </ul>
-        <MacTickets />
+        <MacStory />
         <MacBoard />
         <SandboxSection demo={macDemo} />
         <OsDetails content={macDetails} />
