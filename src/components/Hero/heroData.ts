@@ -12,13 +12,13 @@ export const headline: readonly (readonly HeadlinePart[])[] = [
     { text: 'macOS,', platform: 'mac' },
     { text: 'Linux', platform: 'linux', delay: 0.04 },
     { text: 'or' },
-    { text: 'Shellter OS', platform: 'shelter', delay: 0.08 },
+    { text: 'Shellter', platform: 'shelter', delay: 0.08 },
   ],
   [{ text: 'directly in your' }, { text: 'browser.', platform: 'browser' }],
 ]
 
 export const heroCopy = {
-  description: 'Shellter brings your computer to the cloud. Choose your operating system, customize your hardware, and access your workspace from any device, anywhere.',
+  description: 'Shellter is a cloud computer you open in a tab. Choose the system, choose the power, and pick up where you left off on any device.',
   stream: 'Windows, macOS, Linux, Android and Shellter screens moving out from the center of the page.',
   primaryAction: 'Get Early Access',
   secondaryAction: 'Explore Shellter',

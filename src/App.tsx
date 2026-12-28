@@ -5,6 +5,7 @@ import { AuthPage } from './components/Auth'
 import { BrowserHub } from './components/BrowserHub'
 import { DashboardPage } from './components/Dashboard'
 import { EarlyAccessPage } from './components/EarlyAccess'
+import { Explore } from './components/Explore'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
@@ -36,6 +37,7 @@ function LandingPage() {
         <Hero onPrimaryClick={() => navigate('/early-access')} onSecondaryClick={() => scrollToSection('browser-hub')} />
         <BrowserHub />
         <HowItWorks />
+        <Explore />
       </main>
     </>
   )

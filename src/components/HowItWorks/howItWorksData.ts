@@ -16,8 +16,8 @@ export const sizes = [
 
 export const howItWorksCopy = {
   heading: 'From browser tab to desktop in three steps',
-  description: 'Try it here: pick a system and a size, and watch your desktop change.',
-  system: { title: 'Pick a system', description: 'Start with the operating system you need today.' },
-  size: { title: 'Choose your hardware', description: 'Match the power to the work you do.' },
-  open: { title: 'Open it in your browser', description: 'Your desktop runs in the cloud and appears in a tab.' },
+  description: 'Pick a system and a size below, and the preview follows. The sizes are examples while we build.',
+  system: { title: 'Pick a system', description: 'Start with the one you need today. You can keep more than one.' },
+  size: { title: 'Choose your hardware', description: 'Light is enough for email and browsing. Power is for video, 3D and large projects.' },
+  open: { title: 'Open it in your browser', description: 'The heavy work happens in the cloud, so an old laptop is enough.' },
 }

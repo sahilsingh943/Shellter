@@ -39,6 +39,7 @@ plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, 
 | `BrowserHub` below the hero: OS screens in a 3D browser window | Built |
 | `HowItWorks`: three-step interactive demo; sizes are examples, not real plans | Built |
 | `Footer` on every page except sign in and sign up | Built; unbuilt pages show "Soon" instead of a link. No legal pages or social links yet |
+| `Explore`: cards on the landing page that lead to Windows, Shell Store and Regions | Built; add a card only for a page that works |
 | Other landing sections | Not started |
 | OS environments, hardware configuration | Not started; the desktops shown are images and drawings |
 
@@ -85,7 +86,7 @@ OS/windows-11/             # source of the framed Windows 11 demo, own package.j
 server/                    # app.ts (Express, morgan, future API routes), index.ts (production server), app.test.ts
 src/
   main.tsx                 # createRoot + StrictMode, imports styles/globals.css
-  App.tsx                  # BrowserRouter routes; unknown paths render LandingPage (Navbar + Hero + BrowserHub + HowItWorks)
+  App.tsx                  # BrowserRouter routes; unknown paths render LandingPage (Navbar + Hero + BrowserHub + HowItWorks + Explore)
   styles/globals.css       # @import "tailwindcss"; root font/colors; :focus-visible ring
   assets/images/hero/      # macos-reference.webp, used by the stream cards
   assets/images/windows/   # one desktop per Windows version (7, 8, 10, 11), used by OsScreens, the stream cards and the early access pass
@@ -117,6 +118,7 @@ src/
     Dashboard/             # /dashboard, no Navbar or Footer; dashboardData.ts (panels, disk sizes, prices), useMachines.ts (desktops), DesktopStage, SidePanel, NewDesktop, OptionList
     GlowingEffect/         # border light that follows the pointer; put it inside any `position: relative` parent (adapted from 21st.dev)
     HowItWorks/            # landing section: pick a system and size, step 3 previews the result
+    Explore/               # landing section: three link cards; reuses the store's AppIcon and the regions' Flag
     BrowserHub/            # landing section: browser window that slides through OS screens
       BrowserHub.tsx       # tabs, autoplay, glass side panels
       OsScreens.tsx        # Windows and browser photos, and simplified SVG desktops, 960 x 540 each
@@ -211,8 +213,9 @@ Match the existing code exactly:
   - White page, `--foreground` text, `--muted-foreground` paragraphs, near-black `--primary` buttons. No gradients or blue glows.
   - OS badges, drawn desktops and screenshots keep their own colors.
   - Prefer 1px borders over shadows; only the two shadow tokens exist.
-- Typography: Inter with system fallbacks (Inter is named but not loaded, see Known issues). Weight 430 for headings and body, 500 for
-  buttons and labels. Headings: line height 1.3, letter-spacing -0.03em, 58px at most. Card text 14px, line height 1.6.
+- Typography: Inter with optical sizes, self-hosted from `@fontsource-variable/inter`. Body weight 400, 500 for buttons and labels.
+  Landing page and footer headings follow notion.com: `--heading-weight` (600), `--heading-spacing`, line height 1.15 to 1.2. Other pages
+  still have the older headings: weight 430, line height 1.3, letter-spacing -0.03em. 58px at most. Card text 14px, line height 1.6.
 - Shapes: `--radius-control` 8px (buttons, fields), `--radius-tile` 12px, `--radius-card` 16px. Hero buttons are 40px tall.
 - Spacing steps: 8, 12, 16, 20, 24, 32, 44, 80px. Sections use 80px.
 - Responsive: `Hero.css` is mobile-first (`min-width` 640, 768, 1100px, plus a `max-width: 380px` tweak).
@@ -241,9 +244,8 @@ Found by reading the code on 2026-12-23; not fixed. Remove an entry when you fix
 
 - Unknown URLs render the landing page (no 404 page), so unbuilt nav links reload the page and show the hero.
 - `npm start` has the SPA fallback; a static host needs its own, or direct visits to `/sign-in` and the links in emails fail.
-- Inter has no `@font-face`, package, or font link. Visitors without it installed see a system font.
-- `index.html` has no meta description or social tags.
-- Naming is inconsistent: the hero says "Shellter OS", while the footer lists Shellter Home and Shellter Pro.
+- `index.html` has no social tags.
+- Naming is inconsistent: the hero and tabs say "Shellter", while the footer lists Shellter Home and Shellter Pro.
 - Hero's shared motion constants live inside `Hero/`, although other sections import them.
 
 ## Working rules for agents

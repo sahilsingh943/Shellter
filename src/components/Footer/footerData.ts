@@ -1,8 +1,8 @@
 import type { NavigationLink } from '../Navbar'
 
 export const footerCopy = {
-  heading: 'Your next computer is a place, not a box',
-  description: 'Join early and help shape it.',
+  heading: 'Your next computer opens in a tab',
+  description: 'We are building it now. Join early and help shape it.',
   action: 'Get Early Access',
   soon: 'Soon',
   copyright: `© ${new Date().getFullYear()} Shellter`,
