@@ -1,0 +1,195 @@
+.blog {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 44px 16px 80px;
+}
+
+.blog h1 {
+  font-size: clamp(2.25rem, 5vw, 3.625rem);
+  font-weight: var(--heading-weight);
+  line-height: 1.15;
+  letter-spacing: var(--heading-spacing);
+  text-wrap: balance;
+}
+
+.blog h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: var(--heading-weight); line-height: 1.2; letter-spacing: var(--heading-spacing); }
+.blog-intro { max-width: 36em; margin-block: 16px 24px; color: var(--muted-foreground); font-size: 1.125rem; text-wrap: pretty; }
+
+.blog-folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+
+.blog-folder {
+  --open: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 16px;
+  border-radius: var(--radius-card);
+  text-align: left;
+  cursor: pointer;
+}
+
+.blog-folder[aria-pressed="true"] { background: var(--muted); }
+.blog-folder strong { margin-top: 12px; padding-inline: 8px; font-weight: 550; letter-spacing: -0.02em; }
+.blog-folder-text { padding-inline: 8px; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.6; }
+
+/* Everything in the folder is a share of its width. */
+.blog-folder-scene {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  transform: perspective(900px) rotateX(var(--lean, 0deg)) rotateY(var(--turn, 0deg));
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blog-folder-back {
+  position: absolute;
+  inset: 32% 6% 6%;
+  border-radius: 6cqw;
+  background: color-mix(in srgb, var(--tone) 72%, white);
+}
+
+.blog-sheet {
+  position: absolute;
+  inset: 26% 19% 10%;
+  overflow: hidden;
+  padding: 9cqw 5cqw 0;
+  border-radius: 4cqw;
+  background: white;
+  box-shadow: 0 0 0 1px #1012181f, 0 -1cqw 4cqw -1cqw #10121833;
+  color: var(--foreground);
+  font-size: 5.6cqw;
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  transform:
+    translate(calc(var(--place) * (9% + var(--open) * 17%)), calc(var(--open) * -24% - var(--behind) * (9% - var(--open) * 3%)))
+    rotate(calc(var(--place) * (5deg + var(--open) * 9deg)));
+  transform-origin: 50% 100%;
+  transition: transform 700ms cubic-bezier(0.3, 1.35, 0.4, 1);
+}
+
+.blog-sheet::before { position: absolute; inset: 0 0 auto; height: 4cqw; background: var(--tone); content: ""; }
+
+.blog-folder-front {
+  position: absolute;
+  inset: 45% 4% 4%;
+  transform: perspective(200cqw) rotateX(calc(-6deg - var(--open) * 18deg));
+  transform-origin: 50% 100%;
+  transition: transform 700ms cubic-bezier(0.3, 1.35, 0.4, 1);
+}
+
+/* Frosted glass: the sheets behind it show through as a blur. The mask is the same outline as in CategoryFolder.tsx. */
+.blog-folder-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(color-mix(in srgb, var(--tone) 42%, #ffffff80), color-mix(in srgb, var(--tone) 38%, white) 80%);
+  backdrop-filter: blur(6px) saturate(1.5);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M26 0H160C186 0 192 46 222 46H372Q400 46 399 74L388 272Q386 300 358 300H42Q14 300 12 272L1 28Q0 0 26 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.blog-folder-edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.blog-folder-edge path { fill: none; stroke: color-mix(in srgb, var(--tone) 60%, white); stroke-width: 2; }
+
+.blog-folder-icon {
+  position: absolute;
+  bottom: 14%;
+  left: 11%;
+  width: 14cqw;
+  height: 14cqw;
+  color: color-mix(in srgb, var(--tone) 45%, var(--foreground));
+}
+
+/* 1 lifts the sheets and tips the front; touch screens keep `:hover` after a tap, so it does not count there. */
+.blog-folder:is(:focus-visible, [aria-pressed="true"]) { --open: 1; }
+@media (hover: hover) { .blog-folder:hover { --open: 1; } }
+
+.blog-list-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; margin-top: 44px; }
+
+.blog-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.blog-button:hover { background: var(--muted); }
+
+.blog-list { display: grid; gap: 16px; margin-top: 20px; }
+
+.blog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  padding: 32px 24px 24px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  transition: background-color 150ms ease;
+}
+
+/* The same strip as on the sheets in the folder. */
+.blog-card::before { position: absolute; inset: 0 0 auto; height: 8px; background: var(--tone); content: ""; }
+.blog-card:hover { background: var(--muted); }
+.blog-card:focus-within:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
+.blog-card h3 { margin-block: 8px; font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.blog-card h3 a { outline: none; }
+.blog-card h3 a::after { position: absolute; inset: 0; content: ""; }
+.blog-card > p:not([class]) { color: var(--muted-foreground); text-wrap: pretty; }
+.blog-label { font-size: 0.875rem; font-weight: 500; }
+.blog-meta { color: var(--muted-foreground); font-size: 0.875rem; }
+.blog-card .blog-meta { margin-top: auto; padding-top: 20px; }
+
+.blog-post { max-width: 680px; margin-inline: auto; font-size: 1.0625rem; line-height: 1.7; }
+.blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 0.875rem; }
+.blog-back:hover { color: var(--foreground); }
+.blog-post header { margin-block: 24px 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.blog-post header .blog-label { display: inline-block; padding: 2px 10px; border-radius: var(--radius-control); background: color-mix(in srgb, var(--tone) 28%, white); }
+.blog-post h1 { margin-top: 16px; font-size: clamp(2rem, 4.6vw, 3rem); }
+.blog-summary { margin-block: 16px; color: var(--muted-foreground); font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
+.blog-post section { margin-top: 32px; }
+.blog-post section h2 { font-size: 1.5rem; }
+.blog-post section p { margin-top: 12px; text-wrap: pretty; }
+.blog-post section ul { display: grid; gap: 8px; margin-top: 12px; padding-left: 20px; list-style: disc; }
+.blog-post section li::marker { color: var(--tone); }
+
+.blog-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.blog-next:hover { background: var(--primary-hover); }
+.blog-post .blog-sources { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.875rem; }
+.blog-post .blog-sources h2 { font-size: 1rem; letter-spacing: -0.01em; }
+.blog-sources a { text-decoration: underline; text-underline-offset: 3px; }
+.blog-more { margin-top: 80px; }
+
+@media (min-width: 640px) {
+  .blog { padding: 80px 32px; }
+  .blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .blog-folders { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-folder-scene,
+  .blog-sheet,
+  .blog-folder-front,
+  .blog-card { transition: none; }
+}

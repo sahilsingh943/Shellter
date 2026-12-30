@@ -47,7 +47,7 @@ export const footerGroups: readonly FooterGroup[] = [
     links: [
       { label: 'Shell Store', href: '/shell-store', built: true },
       { label: 'About', href: '/about', built: true },
-      { label: 'Blog', href: '/blog' },
+      { label: 'Blog', href: '/blog', built: true },
     ],
   },
   {

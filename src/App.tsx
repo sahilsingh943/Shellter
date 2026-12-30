@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AboutPage } from './components/About'
 import { AuthPage } from './components/Auth'
+import { BlogPage, PostPage } from './components/Blog'
 import { BrowserHub } from './components/BrowserHub'
 import { DashboardPage } from './components/Dashboard'
 import { EarlyAccessPage } from './components/EarlyAccess'
@@ -75,6 +76,8 @@ function App() {
           <Route path="/help/support-ticket" element={<SupportPage />} />
           <Route path="/operating-systems/windows" element={<WindowsPage />} />
           <Route path="/operating-systems/mac" element={<MacPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<PostPage />} />
           <Route path="*" element={<LandingPage />} />
         </Route>
       </Routes>
