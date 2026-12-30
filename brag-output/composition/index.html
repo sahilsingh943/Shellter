@@ -1,0 +1,304 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Shellter launch video</title>
+<style>
+@font-face { font-family: Inter; src: url(assets/inter-latin-opsz-normal.woff2); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #000; }
+body { width: 1920px; height: 1080px; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #090b0c; color: #fff; font: 600 100px/1 Inter; letter-spacing: -.045em; font-optical-sizing: auto; }
+#stage > *, .abs { position: absolute; }
+.fill { inset: 0; }
+.dark { color: #090b0c; }
+.mask { display: inline-block; overflow: hidden; padding: .06em .05em .2em; margin: -.06em -.05em -.2em; vertical-align: top; white-space: pre; }
+.mask > span { display: inline-block; will-change: transform; }
+.line { white-space: nowrap; }
+.big { left: 0; width: 100%; top: 34px; text-align: center; font-size: 340px; font-weight: 700; letter-spacing: -.06em; color: #090b0c; line-height: 1; }
+.small { font-size: 26px; font-weight: 450; letter-spacing: -.01em; }
+#tab { display: inline-flex; align-items: center; gap: 34px; padding: 0 44px 0 40px; height: 196px; border-radius: 44px; background: #fff; color: #090b0c; vertical-align: middle; }
+#tab img { width: 104px; height: 104px; border-radius: 20px; }
+#tab i { font-style: normal; font-weight: 300; font-size: 110px; color: #8a9194; }
+#cube { left: 310px; top: 290px; width: 1300px; height: 790px; transform-style: preserve-3d; }
+.face { position: absolute; inset: 0; overflow: hidden; border-radius: 22px; background: #fff; backface-visibility: hidden; }
+.face .bar { height: 64px; display: flex; align-items: center; gap: 18px; padding: 0 20px; background: #eceeef; }
+.face .bar b { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 20px 0 14px; border-radius: 12px; background: #fff; color: #090b0c; font-size: 22px; font-weight: 550; letter-spacing: -.01em; }
+.face .bar b img { width: 26px; height: 26px; border-radius: 5px; }
+.face .bar em { flex: 1; height: 38px; border-radius: 19px; background: #fff; }
+.face .pic { position: absolute; inset: 64px 0 0; background: left top / cover; }
+.shade { position: absolute; inset: 0; background: #000; }
+#pointer { width: 92px; }
+.wheel { display: inline-block; overflow: hidden; height: 1em; vertical-align: top; }
+.wheel > span { display: block; }
+.wheel i { display: block; height: 1em; font-style: normal; text-align: left; }
+#device { background: #0b0d0e; }
+#screen { position: absolute; overflow: hidden; background: #fff; color: #090b0c; }
+#base { height: 26px; border-radius: 0 0 26px 26px; background: #1d2123; }
+#note { position: absolute; left: 36px; right: 16px; top: 112px; font-weight: 450; letter-spacing: -.02em; line-height: 1.75; }
+#note h3 { white-space: nowrap; font-size: 1.28em; font-weight: 650; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 26px; }
+#note p { white-space: nowrap; }
+#note p::before { display: inline-block; width: 28px; height: 28px; margin-right: 18px; border: 3px solid #090b0c; border-radius: 8px; vertical-align: -3px; content: ""; }
+#note p.off { visibility: hidden; }
+#app { display: flex; align-items: center; justify-content: center; gap: 12px; height: 68px; background: #eceeef; font-size: 26px; font-weight: 550; letter-spacing: -.01em; }
+#app img { width: 30px; height: 30px; border-radius: 6px; }
+#caret { display: inline-block; width: 4px; height: 38px; margin-left: 3px; background: #ff7a1a; vertical-align: -6px; }
+#logo { left: 0; top: 0; width: 300px; height: 300px; }
+#cta { display: grid; place-items: center; width: 470px; height: 104px; border-radius: 26px; background: #fff; color: #090b0c; font-size: 42px; font-weight: 600; letter-spacing: -.03em; }
+</style>
+<div id="stage">
+  <div id="bg" class="fill"></div>
+  <div id="hook" class="fill" style="font-size:172px;text-align:center">
+    <div class="abs line" id="h1" style="left:0;width:100%;top:350px"></div>
+    <div class="abs line" id="h2" style="left:0;width:100%;top:556px;display:flex;justify-content:center;align-items:center;gap:52px"><span id="isa"></span><span id="tab"><img src="assets/shelter.svg"><span>tab</span><i>×</i></span></div>
+  </div>
+  <div id="names" class="fill"></div>
+  <div id="cubebox" class="fill" style="perspective:2600px;perspective-origin:50% 62%"><div id="cube" class="abs"></div></div>
+  <div id="morph" style="background:#fff"></div>
+  <svg id="shell" class="fill" width="1920" height="1080"><g id="spiral"></g></svg>
+  <div id="power" class="fill dark">
+    <div class="abs line" id="p1" style="left:130px;top:220px;font-size:104px"></div>
+    <div class="abs line" id="p2" style="left:120px;top:400px;font-size:300px;font-weight:700"><span class="wheel" id="v1"><span id="w1"><i>4</i><i>8</i><i>16</i></span></span><span style="font-size:110px;letter-spacing:-.04em;margin-left:26px">CPU</span></div>
+    <div class="abs line" id="p3" style="left:130px;top:740px;font-size:76px"><span class="wheel" id="v2"><span id="w2"><i>8</i><i>16</i><i>32</i></span></span><span style="margin-left:20px">GB memory</span></div>
+    <div class="abs small" id="p4" style="left:134px;top:900px;color:#4e5355">Example sizes</div>
+  </div>
+  <canvas id="map" width="1920" height="1080"></canvas>
+  <div id="regions" class="fill" style="text-align:center">
+    <div class="abs line" id="r1" style="left:0;width:100%;top:70px;font-size:120px"></div>
+    <div class="abs small" id="r2" style="left:0;width:100%;bottom:44px;color:#b9bfc2">Example regions</div>
+  </div>
+  <div id="flood" class="fill" style="background:#ff9447"></div>
+  <div id="devices" class="fill dark">
+    <div class="abs line" id="d1" style="left:120px;top:390px;font-size:118px"></div>
+    <div class="abs line" id="d2" style="left:120px;top:530px;font-size:118px"></div>
+    <div class="abs" id="base"></div>
+    <div class="abs" id="device"><div id="screen"><div id="app"><img src="assets/shelter.svg">Notes</div><div id="note"></div></div></div>
+  </div>
+  <div id="ink" class="fill" style="background:#090b0c"></div>
+  <img id="logo" src="assets/shelter.svg">
+  <div id="end" class="fill">
+    <div class="abs line" id="e1" style="font-size:236px;font-weight:650;letter-spacing:-.055em"></div>
+    <div class="abs" id="cta">Get early access</div>
+    <div class="abs small" id="e2" style="left:0;width:100%;bottom:60px;text-align:center;color:#b9bfc2">Demo screens. Shellter is still in development.</div>
+  </div>
+  <svg id="pointer" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.3 1.5L9.4 18.6z" fill="#090b0c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+<script src="assets/data.js"></script>
+<script>
+const $ = (id) => document.getElementById(id)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const mix = (a, b, k) => a + (b - a) * k
+const out = (x) => 1 - (1 - x) ** 5
+const inn = (x) => x ** 4
+const both = (x) => x < .5 ? 16 * x ** 5 : 1 - (2 - 2 * x) ** 5 / 2
+const cubic = (x) => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2
+const lin = (x) => x
+const at = (t, from, length, ease = out) => ease(clamp((t - from) / length))
+/** Settles after a small overshoot; at rest from `length` on. */
+const spring = (t, from, length = .9) => { const x = clamp((t - from) / length); return x === 1 ? 1 : 1 - Math.exp(-6.5 * x) * Math.cos(9.5 * x) * (1 - x * x) }
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; return on }
+const colors = { ink: '#090b0c', blue: '#5cb8ff', orange: '#ff9447', green: '#45d483', violet: '#b98cf7', paper: '#f7f7f8' }
+
+function words(el, text) {
+  el.innerHTML = text.split(' ').map((w) => `<span class="mask"><span>${w}</span></span>`).join(' ')
+  return [...el.querySelectorAll('.mask > span')]
+}
+/** Each word rises out of its own mask and leaves through the top. */
+function rise(spans, t, starts, leave = 99, gap = .05) {
+  spans.forEach((s, i) => {
+    const from = Array.isArray(starts) ? starts[i] : starts + i * .07
+    const y = (1 - at(t, from, .6)) * 125 - at(t, leave + i * gap, .32, inn) * 125
+    s.style.transform = `translateY(${y}%) rotate(${(1 - at(t, from, .7)) * 7}deg)`
+  })
+}
+
+const h1 = words($('h1'), 'Your next computer'), isa = words($('isa'), 'is a')
+const p1 = words($('p1'), 'Choose your power'), r1 = words($('r1'), 'Run it close to you')
+const d1 = words($('d1'), 'Pick up where'), d2 = words($('d2'), 'you left off'), e1 = words($('e1'), 'Shellter')
+
+// Systems
+const systems = [['Windows', 'windows-11.webp', 'blue', 3], ['macOS', 'ventura.webp', 'orange', 5], ['Linux', 'linux.png', 'green', 6.5], ['Shellter', 'shellter.png', 'violet', 8]]
+$('cube').innerHTML = systems.map(([name, pic], i) => `<div class="face" style="transform:rotateY(${i * 90}deg) translateZ(650px)"><div class="bar"><b><img src="assets/shelter.svg">${name}</b><em></em></div><div class="pic" style="background-image:url(assets/${pic})"></div><div class="shade"></div></div>`).join('')
+const shades = [...document.querySelectorAll('.shade')], pics = [...document.querySelectorAll('.pic')]
+$('names').innerHTML = systems.map(([name]) => `<div class="abs big line"><span class="mask">${[...name].map((c) => `<span>${c}</span>`).join('')}</span></div>`).join('')
+const names = [...$('names').children].map((el) => [...el.querySelectorAll('.mask > span')])
+$('bg').innerHTML = systems.map(([, , c]) => `<div class="abs fill" style="background:${colors[c]}"></div>`).join('') + `<div class="abs fill" style="background:${colors.paper}"></div><div class="abs fill" style="background:${colors.ink}"></div>`
+const floors = [...$('bg').children]
+
+// Shell
+$('spiral').innerHTML = DATA.chambers.map((d) => `<path d="${d}" stroke="#f7f7f8" stroke-width="3.4" stroke-linejoin="round"/>`).join('')
+const chambers = [...$('spiral').children], eye = [1385, 560]
+const pens = chambers.map((_, i) => i < 16 ? 9.62 + i * .035 : i < 23 ? 11 + (i - 16) * .045 : 12 + (i - 23) * .045)
+const tints = [colors.blue, colors.orange, colors.green]
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
+const blend = (a, b, k) => { const [x, y] = [hex(a), hex(b)]; return `rgb(${x.map((v, i) => Math.round(mix(v, y[i], k)))})` }
+
+// Map: every dot starts on the arm of a spiral
+const ctx = $('map').getContext('2d'), size = 1.72, left = 100, top0 = 236
+const wobble = (i) => { const x = Math.sin(i * 127.1) * 43758.5453; return x - Math.floor(x) }
+const dots = DATA.dots.filter(([, y]) => y < 440).map(([x, y], i, all) => {
+  const f = (i + wobble(i)) / all.length, a = f * 6 * Math.PI, r = 26 * Math.exp(a * .195)
+  return { x: left + x * size, y: top0 + y * size, a, r: r * (.9 + .2 * wobble(i + 9)), wait: wobble(i + 3) * .35 }
+})
+const pin = ({ x, y }) => [left + x * size, top0 + y * size]
+const home = pin(DATA.you), near = [...DATA.regions].sort((a, b) => a.km - b.km)
+const target = pin(near[0])
+
+function drawMap(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1920, 1080)
+  const zoom = mix(1, 2.1, at(t, 15.7, 1.1, both)) * mix(1, 7, at(t, 16.72, .5, inn)), k = at(t, 15.7, 1.1, both)
+  // Keeps the chosen region moving to the middle of the screen while the camera comes closer.
+  const cx = mix(960, target[0], k), cy = mix(540, target[1], k), sx = 960, sy = mix(540, 600, k)
+  const place = (x, y) => [(x - cx) * zoom + sx, (y - cy) * zoom + sy]
+  const spin = at(t, 13.4, 1.6, lin) * 1.9, burst = at(t, 13.55, .5)
+  ctx.fillStyle = '#7e878c'; ctx.beginPath()
+  for (const d of dots) {
+    const m = at(t, 13.95 + d.wait, .95, cubic), a = d.a + spin * (1 - m) * 2, r = d.r * mix(.2, 1, burst)
+    const [x, y] = place(mix(960 + Math.cos(a) * r, d.x, m), mix(560 + Math.sin(a) * r, d.y, m))
+    if (x < -20 || x > 1940 || y < -20 || y > 1100) continue
+    const s = mix(3.4, 2.5, m) * Math.min(zoom, 2.6)
+    ctx.moveTo(x + s, y); ctx.arc(x, y, s, 0, 7)
+  }
+  ctx.fill()
+  DATA.regions.forEach((g, i) => {
+    const [px, py] = pin(g), from = 15 + px / 1920 * .45, s = spring(t, from, .7)
+    if (t < from) return
+    const [x, y] = place(px, py), best = g.city === near[0].city, wave = at(t, from, .9)
+    ctx.fillStyle = best ? colors.orange : colors.blue
+    ctx.beginPath(); ctx.arc(x, y, 9 * s * (best ? 1 + .8 * k : 1), 0, 7); ctx.fill()
+    ctx.strokeStyle = ctx.fillStyle; ctx.globalAlpha = 1 - wave; ctx.lineWidth = 3
+    ctx.beginPath(); ctx.arc(x, y, 9 + 40 * wave, 0, 7); ctx.stroke(); ctx.globalAlpha = 1
+  })
+  const me = spring(t, 15.75, .7)
+  if (t > 15.75) {
+    const [x, y] = place(...home), [u, v] = place(...target), go = at(t, 16.05, .5, cubic)
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath()
+    for (let i = 0; i <= 30; i++) { const f = i / 30 * go, bend = Math.sin(f * Math.PI) * 46; ctx.lineTo(mix(x, u, f) + bend, mix(y, v, f)) }
+    if (go > 0) ctx.stroke()
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 15 * me, 0, 7); ctx.fill()
+    ctx.font = '600 44px Inter'; ctx.letterSpacing = '-1.4px'; ctx.globalAlpha = at(t, 15.85, .3) * (1 - at(t, 16.72, .2))
+    ctx.strokeStyle = colors.ink; ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeText('You', x + 32, y + 6); ctx.fillText('You', x + 32, y + 6)
+    ctx.globalAlpha = at(t, 16.4, .25) * (1 - at(t, 16.72, .2)); ctx.fillStyle = colors.orange; ctx.textAlign = 'right'; ctx.strokeStyle = colors.ink; ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeText(near[0].city, u - 36, v + 16); ctx.fillText(near[0].city, u - 36, v + 16); ctx.textAlign = 'left'
+    ctx.globalAlpha = 1
+  }
+}
+
+// Note
+const lines = ['Train at 9:40', 'Book the cabin', 'Bring the camera', 'Charge the lamp']
+const typeFrom = 17.55, perKey = .048
+$('note').innerHTML = '<h3>Trip to the coast</h3>' + lines.map(() => '<p><span></span></p>').join('')
+const rows = [...$('note').querySelectorAll('p')]
+const caret = Object.assign(document.createElement('i'), { id: 'caret' })
+window.KEYS = lines.join('').length
+
+let tabBox
+function seek(t) {
+  // 0 - 3: hook
+  if (show($('hook'), t < 3.3)) {
+    rise(h1, t, [.02, .5, 1], 2.9, .03); rise(isa, t, [1.5, 1.75], 2.86, .03)
+    const press = at(t, 2.86, .08, lin) * (1 - at(t, 2.94, .1, lin)), drop = spring(t, 2, .8)
+    $('tab').style.transform = `translateY(${(1 - drop) * 520}px) rotate(${(1 - drop) * 14}deg) scale(${1 - press * .07})`
+    $('tab').style.visibility = t > 2 && t < 2.98 ? 'inherit' : 'hidden'
+    $('hook').style.transform = `scale(${mix(1, 1.05, at(t, 0, 3, lin))})`
+  }
+  // 3 - 9.5: systems
+  const open = at(t, 2.98, .62, both), sys = t >= 2.98 && t < 10
+  const [bx, by, bw, bh] = tabBox, wx = mix(bx, 310, open), wy = mix(by, 290, open), ww = mix(bw, 1300, open), wh = mix(bh, 790, open)
+  if (show($('morph'), t >= 2.98 && t < 3.7)) Object.assign($('morph').style, { left: wx + 'px', top: wy + 'px', width: ww + 'px', height: wh + 'px', borderRadius: mix(44, 22, open) + 'px', opacity: 1 - at(t, 3.32, .34, lin) })
+  show($('cubebox'), t > 3.3 && t < 10)
+  // Until the tab has opened, the desktop shows only inside it.
+  $('cubebox').style.clipPath = open < 1 ? `inset(${wy}px ${1920 - wx - ww}px ${1080 - wy - wh}px ${wx}px round 22px)` : 'none'
+  floors.forEach((f, i) => {
+    if (i === 0) f.style.clipPath = `circle(${at(t, 2.98, .75, cubic) * 1500}px at ${bx + bw / 2}px ${by + bh / 2}px)`
+    else if (i < 4) f.style.transform = `translateX(${(1 - at(t, systems[i][3] - .28, .56, both)) * 100}%)`
+    else if (i > 4) f.style.clipPath = `circle(${at(t, 13.22, .5, both) * 1200}px at 960px 560px)`
+    else f.style.clipPath = `circle(${at(t, 9.52, .6, cubic) * 1900}px at ${eye[0]}px ${eye[1]}px)`
+  })
+  $('bg').style.visibility = t > 2.9 && t < 14 ? 'visible' : 'hidden'
+  if (sys) {
+    const turn = systems.slice(1).reduce((sum, s) => { const x = t - (s[3] - .28); return sum + at(x, 0, .56, both) + (x > .5 ? Math.sin((x - .5) * 13) * Math.exp(-(x - .5) * 8) * .035 : 0) }, 0)
+    const busy = systems.slice(1).reduce((m, s) => Math.max(m, Math.sin(clamp((t - s[3] + .28) / .56) * Math.PI)), 0)
+    const fall = at(t, 9.12, .46, inn), up = 1 - spring(t, 3.45, 1)
+    $('cube').style.transform = `translate3d(${fall * (eye[0] - 960)}px, ${fall * (eye[1] - 685) - busy * 20}px, ${-busy * 420}px) scale(${mix(1, .02, fall)}) rotateX(${up * 9 + Math.sin(t * 1.3) * 1.2}deg) rotateY(${fall * -120}deg) translateZ(-650px) rotateY(${-turn * 90}deg)`
+    shades.forEach((s, i) => { s.style.opacity = clamp(Math.abs(i - turn)) * .55 })
+    pics.forEach((p, i) => { p.style.transform = `scale(${1.02 + .05 * at(t, systems[i][3] - .3, 2.4, lin)})`; p.style.transformOrigin = '0% 30%' })
+    if (t >= 9.6) show($('cubebox'), false)
+    names.forEach((letters, i) => {
+      const from = i ? systems[i][3] - .08 : 3.3, end = i < 3 ? systems[i + 1][3] - .3 : 9.1
+      letters.forEach((s, j) => { s.style.transform = `translateY(${(1 - spring(t, from + j * .028, .75)) * 125 - at(t, end + j * .016, .26, inn) * 130}%)` })
+    })
+  }
+  show($('names'), sys)
+  // 9.5 - 13.5: shell
+  if (show($('shell'), t > 9.5 && t < 14)) {
+    const zoom = mix(mix(mix(3, 1.72, at(t, 11, .75, both)), 1, at(t, 12, .75, both)), 1.03, at(t, 12.75, .7, lin)) * 1.9 * spring(t, 9.52, 1)
+    const dive = at(t, 13.05, .62, inn), spin = at(t, 9.5, 3.6, lin) * 38 + dive * 110 - 110 * (1 - at(t, 9.5, 1))
+    $('spiral').setAttribute('transform', `translate(${mix(eye[0] - 15, 960, dive)} ${mix(eye[1] + 20, 560, dive)}) rotate(${spin}) scale(${Math.max(.001, zoom * (1 + dive * 26))})`)
+    chambers.forEach((c, i) => {
+      const s = clamp(spring(t, pens[i], .6), 0, 1.2), group = i < 16 ? 0 : i < 23 ? 1 : 2
+      c.setAttribute('fill', blend(tints[group], colors.ink, Math.max(at(t, [10.75, 11.75, 12.9][group], .3, lin), dive)))
+      c.setAttribute('transform', `scale(${mix(.55, 1, s)})`); c.style.opacity = clamp((t - pens[i]) / .06)
+      c.setAttribute('stroke', dive > .02 ? blend('#f7f7f8', colors.ink, clamp(dive * 5)) : '#f7f7f8')
+    })
+  }
+  if (show($('power'), t > 9.8 && t < 13.6)) {
+    rise(p1, t, 9.9, 13, .03)
+    const step = at(t, 10.96, .5, both) + at(t, 11.96, .5, both), gone = at(t, 13.02, .34, inn)
+    $('w1').style.transform = `translateY(${-step / 3 * 100}%)`; $('w2').style.transform = `translateY(${-at(t, 11.03, .5, both) / 3 * 100 - at(t, 12.03, .5, both) / 3 * 100}%)`
+    $('v1').style.width = mix(.61, 1.07, at(t, 11.96, .5, both)) + 'em'
+    $('v2').style.width = mix(.64, 1.16, at(t, 11.03, .5, both)) + 'em'
+    ;[['p2', 10.05], ['p3', 10.2], ['p4', 10.35]].forEach(([id, from]) => { $(id).style.transform = `translateX(${-(1 - at(t, from, .7)) * 1000 - gone * 1100}px)` })
+  }
+  // 13.5 - 17: map
+  $('stage').style.background = t > 13.6 || t < 4 ? colors.ink : colors.paper
+  if (show($('map'), t > 13.45 && t < 17.3)) drawMap(t)
+  if (show($('regions'), t > 14 && t < 17)) { rise(r1, t, 14.45, 16.05, .02); $('r2').style.opacity = at(t, 15, .4, lin) * (1 - at(t, 16.5, .2, lin)) }
+  if (show($('flood'), t > 16.9 && t < 21.4)) $('flood').style.clipPath = `circle(${at(t, 16.9, .5, cubic) * 1300}px at 960px 600px)`
+  // 17 - 20.5: devices
+  if (show($('devices'), t > 17 && t < 21.2)) {
+    rise(d1, t, 17.35, 20.3, .02); rise(d2, t, 17.85, 20.34, .02)
+    const a = spring(t, 18.42, .85), b = spring(t, 19.42, .85), gone = at(t, 20.4, .5, inn), come = spring(t, 17.15, 1)
+    const w = mix(mix(900, 640, a), 404, b), h = mix(mix(580, 850, a), 830, b), x = mix(1375, 960, gone), y = mix(530, 540, gone) + (1 - come) * 1100
+    const tilt = Math.sin(clamp((t - 18.4) / .5) * Math.PI) * 6 - Math.sin(clamp((t - 19.4) / .5) * Math.PI) * 6 + (1 - come) * 8 + gone * 200
+    Object.assign($('device').style, { width: w + 'px', height: h + 'px', left: x - w / 2 + 'px', top: y - h / 2 + 'px', borderRadius: mix(mix(28, 44, a), 74, b) + 'px', transform: `rotate(${tilt}deg) scale(${1 - gone})` })
+    const pad = mix(18, 16, b); Object.assign($('screen').style, { inset: pad + 'px', borderRadius: mix(mix(12, 28, a), 58, b) + 'px' })
+    const foot = 1 - at(t, 18.36, .3, inn)
+    Object.assign($('base').style, { width: 1060 * foot + 'px', left: x - 530 * foot + 'px', top: y + h / 2 - 3 + 'px', opacity: foot > .02 ? 1 : 0 })
+    $('note').style.fontSize = mix(38, 31, b) + 'px'
+    let keys = Math.floor(clamp((t - typeFrom) / perKey, 0, KEYS))
+    rows.forEach((row, i) => {
+      const n = clamp(keys, 0, lines[i].length); row.className = keys > 0 || i === 0 ? '' : 'off'
+      row.firstChild.textContent = lines[i].slice(0, n)
+      if ((keys > 0 && keys <= lines[i].length) || (i === 0 && keys <= 0 && t < typeFrom + .05)) row.append(caret)
+      keys -= lines[i].length
+    })
+  }
+  // 20.5 - 24: end
+  if (show($('ink'), t > 20.78)) $('ink').style.clipPath = `circle(${at(t, 20.78, .42, cubic) * 1300}px at 960px 540px)`
+  const land = spring(t, 20.95, 1), slide = at(t, 21.45, .6, both), start = 960 - (300 + 48 + $('e1').offsetWidth) / 2
+  if (show($('logo'), t > 20.95)) $('logo').style.transform = `translate(${mix(810, start, slide)}px, ${mix(390, 270, slide)}px) rotate(${(1 - land) * -220 - Math.sin(slide * Math.PI) * 10}deg) scale(${land})`
+  if (show($('end'), t > 21.5)) {
+    Object.assign($('e1').style, { left: start + 348 + 'px', top: '288px' })
+    e1.forEach((s) => { s.style.transform = `translateX(${-(1 - at(t, 21.8, .7, out)) * 104}%)` })
+    const c = spring(t, 22.5, .8); Object.assign($('cta').style, { left: '725px', top: '690px', transform: `scale(${c * (1 - .05 * at(t, 23.42, .08, lin) * (1 - at(t, 23.5, .15, lin)))})` })
+    $('e2').style.opacity = at(t, 22.8, .4, lin)
+  }
+  // Pointer
+  const first = t < 3.2, p = $('pointer')
+  if (show(p, (t > 2.3 && t < 3.15) || t > 22.75)) {
+    const k = first ? at(t, 2.3, .52, both) : at(t, 22.75, .62, both), x = first ? mix(1980, bx + bw * .56, k) : mix(1980, 1110, k), y = first ? mix(1000, by + bh * .55, k) : mix(1060, 750, k)
+    const click = first ? at(t, 2.84, .08, lin) - at(t, 2.94, .1, lin) : at(t, 23.42, .08, lin) - at(t, 23.52, .1, lin)
+    p.style.transform = `translate(${x}px, ${y + Math.sin(k * Math.PI) * -80}px) scale(${1 - click * .16})`; p.style.opacity = first ? 1 - at(t, 3, .12, lin) : 1
+  }
+}
+window.seek = seek
+window.ready = (async () => {
+  await document.fonts.load('600 100px Inter'); await document.fonts.ready
+  await Promise.all(['windows-11.webp', 'ventura.webp', 'linux.png', 'shellter.png', 'shelter.svg'].map((f) => { const i = new Image(); i.src = 'assets/' + f; return i.decode() }))
+  await Promise.all([...document.images].map((i) => i.decode()))
+  // The hook has grown by 5 % when the tab opens.
+  const { x, y, width, height } = $('tab').getBoundingClientRect()
+  tabBox = [960 + (x - 960) * 1.05, 540 + (y - 540) * 1.05, width * 1.05, height * 1.05]
+  seek(0)
+  if (!location.hash) { const start = performance.now(); (function loop() { seek((performance.now() - start) / 1000 % 24); requestAnimationFrame(loop) })() }
+  return true
+})()
+</script>

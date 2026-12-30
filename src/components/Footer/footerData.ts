@@ -39,7 +39,7 @@ export const footerGroups: readonly FooterGroup[] = [
     label: 'Help',
     links: [
       { label: 'Raise a Support Ticket', href: '/help/support-ticket', built: true },
-      { label: 'Documentation', href: '/docs' },
+      { label: 'Documentation', href: '/docs', built: true },
     ],
   },
   {

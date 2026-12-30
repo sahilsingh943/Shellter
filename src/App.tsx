@@ -5,6 +5,7 @@ import { AuthPage } from './components/Auth'
 import { BlogPage, PostPage } from './components/Blog'
 import { BrowserHub } from './components/BrowserHub'
 import { DashboardPage } from './components/Dashboard'
+import { DocsPage, GuidePage } from './components/Docs'
 import { EarlyAccessPage } from './components/EarlyAccess'
 import { Explore } from './components/Explore'
 import { Footer } from './components/Footer'
@@ -80,6 +81,8 @@ function App() {
           <Route path="/operating-systems/linux" element={<LinuxPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<PostPage />} />
+          <Route path="/docs" element={<DocsPage />} />
+          <Route path="/docs/:slug" element={<GuidePage />} />
           <Route path="*" element={<LandingPage />} />
         </Route>
       </Routes>
