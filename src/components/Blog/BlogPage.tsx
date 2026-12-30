@@ -4,15 +4,13 @@ import { useSearchParams } from 'react-router-dom'
 import { Navbar } from '../Navbar'
 import { blogCopy, categories } from './blogData'
 import { CategoryFolder } from './CategoryFolder'
-import { PostStack } from './PostStack'
-import { posts } from './posts'
+import { PostChip } from './PostChip'
 import './Blog.css'
 
 /** The open folder is kept in `?category=`, so it can be shared and survives going back from an article. */
 export function BlogPage() {
   const [params, setParams] = useSearchParams()
   const open = categories.find(({ id }) => id === params.get('category'))
-  const shown = open ? posts.filter(({ category }) => category === open.id) : posts
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -40,7 +38,7 @@ export function BlogPage() {
           <h2 aria-live="polite">{open?.label ?? blogCopy.all}</h2>
           {open && <button type="button" className="blog-button" onClick={() => show()}>{blogCopy.all}</button>}
         </div>
-        <PostStack key={open?.id ?? 'all'} posts={shown} />
+        <PostChip open={open?.id} />
       </main>
     </MotionConfig>
   )
