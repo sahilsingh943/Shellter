@@ -303,6 +303,7 @@ export const posts: readonly Post[] = [
         text: ['These parts work, and you can try them today:'],
         points: [
           'The Windows 11 and macOS demos. They are copies of the desktops made for the web, not the real systems, and nothing you do in them is saved.',
+          'The small terminal on the Linux page. It has its own made-up files and is not a real Linux.',
           'The region map, with estimated delay and example prices.',
           'Accounts, early access requests and support tickets.',
         ],

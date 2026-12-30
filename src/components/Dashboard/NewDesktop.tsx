@@ -46,7 +46,7 @@ export function NewDesktop({ startVersion, onCreate, onCancel }: NewDesktopProps
         <label className="dash-version">
           {systems.find(({ id: value }) => value === system)?.label} version
           <select value={version.name} onChange={({ target }) => setPicked(target.value)}>
-            {versions.toReversed().map(({ name, year }) => <option key={name} value={name}>{name} ({year})</option>)}
+            {versions.toReversed().map(({ name, year }) => <option key={name} value={name}>{system === 'linux' ? name : `${name} (${year})`}</option>)}
           </select>
         </label>
       )}

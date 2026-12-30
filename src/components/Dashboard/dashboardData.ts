@@ -2,6 +2,7 @@ import { CircleDollarSign, Cpu, Globe, HardDrive, LayoutGrid } from 'lucide-reac
 import { environments } from '../BrowserHub/browserHubData'
 import { sizes } from '../HowItWorks/howItWorksData'
 import { distanceKm, estimateDelay, visitorPlace } from '../Regions/geo'
+import { distros } from '../Linux/distros'
 import { macVersions } from '../Mac/macVersions'
 import type { OsVersion } from '../OsPage'
 import { versions as windowsVersions } from '../Windows/versions'
@@ -24,7 +25,7 @@ export type System = (typeof systems)[number]
 export type Size = (typeof sizes)[number]
 
 /** Systems that come in more than one version, oldest first. */
-export const systemVersions: Partial<Record<System['id'], readonly OsVersion[]>> = { windows: windowsVersions, mac: macVersions }
+export const systemVersions: Partial<Record<System['id'], readonly OsVersion[]>> = { windows: windowsVersions, mac: macVersions, linux: distros }
 
 /** Example disk sizes in GB. */
 export const storageSizes = [64, 128, 256, 512] as const
@@ -38,7 +39,7 @@ export interface Machine {
   id: string
   name: string
   system: System['id']
-  /** Windows and macOS only; desktops made before versions existed have none. */
+  /** Of Linux, the distribution; desktops made before versions existed have none. */
   version?: string
   size: Size['label']
   storage: number

@@ -21,7 +21,7 @@ export const footerGroups: readonly FooterGroup[] = [
     links: [
       { label: 'Windows', href: '/operating-systems/windows', built: true },
       { label: 'Mac', href: '/operating-systems/mac', built: true },
-      { label: 'Linux', href: '/operating-systems/linux' },
+      { label: 'Linux', href: '/operating-systems/linux', built: true },
       { label: 'Shellter Home', href: '/products/home' },
       { label: 'Shellter Pro', href: '/products/pro' },
     ],
