@@ -1,0 +1,68 @@
+/* Drawings play twice when their card comes into view (`data-seen`), and keep going under the pointer. */
+.post-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.post-art text { fill: var(--foreground); font-weight: 600; letter-spacing: -0.03em; text-anchor: middle; }
+.post-art .art-start { text-anchor: start; }
+.post-art :is(g, path, rect, circle) { transform-box: fill-box; }
+
+.art-ink { fill: var(--foreground); }
+.art-white { fill: white; }
+.art-tone { fill: var(--tone); }
+.art-soft { fill: color-mix(in srgb, var(--tone) 24%, white); }
+.art-off { fill: #ffffff24; }
+.art-edge { stroke: var(--foreground); stroke-width: 2.5; }
+.art-line { fill: none; stroke: var(--foreground); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art-line-white { stroke: white; }
+.art-faint { stroke: color-mix(in srgb, var(--tone) 55%, white); }
+.art-thick { stroke-width: 7; }
+
+.art-flow { stroke-dasharray: 2 10; }
+.art-pulse { stroke-width: 7; stroke-dasharray: 0 200; }
+.art-page { transform: translate(-146px, 132px) rotate(-16deg) scale(0.6); transform-origin: 50% 0; }
+.art-hop { transform: translateX(144px); transform-origin: 50% 100%; }
+.art-core:not([data-kept="true"]) { opacity: 0; }
+.art-chamber { fill: color-mix(in srgb, var(--tone) calc(100% - var(--step) * 2.8%), white); stroke: var(--foreground); stroke-width: 3; stroke-linejoin: round; }
+.art-knob { transform: translateX(var(--to)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-seen="true"] .post-art :is(g, path, rect, circle) { animation: 2.4s cubic-bezier(0.45, 0, 0.35, 1) 2 none; }
+  [data-seen="true"] .post-art .art-drift { animation-name: art-drift; }
+  [data-seen="true"] .post-art .art-bob { animation-name: art-bob; }
+  [data-seen="true"] .post-art .art-blink { animation-name: art-blink; }
+  [data-seen="true"] .post-art .art-flow { animation-name: art-flow; animation-timing-function: linear; }
+  [data-seen="true"] .post-art .art-pulse { animation-name: art-pulse; animation-duration: calc(2.4s * var(--step)); animation-timing-function: linear; }
+  [data-seen="true"] .post-art .art-page { animation-name: art-page; }
+  [data-seen="true"] .post-art .art-stamp { transform-origin: 50% 50%; animation-name: art-stamp; }
+  [data-seen="true"] .post-art .art-hop { animation-name: art-hop; }
+  [data-seen="true"] .post-art .art-flame { transform-origin: 50% 100%; animation-name: art-flame; }
+  [data-seen="true"] .post-art .art-toss { transform-origin: 100% 50%; animation-name: art-toss; }
+  [data-seen="true"] .post-art .art-food { animation-name: art-food; }
+  [data-seen="true"] .post-art .art-core { animation-name: art-core; animation-delay: calc(var(--step) * 45ms); }
+  [data-seen="true"] .post-art .art-chamber { transform-origin: 50% 50%; animation-name: art-chamber; animation-delay: calc(var(--step) * 30ms); }
+  [data-seen="true"] .post-art .art-knob { animation-name: art-knob; animation-delay: calc(var(--step) * 120ms); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .blog-card[data-seen="true"]:hover .post-art :is(g, path, rect, circle) { animation-iteration-count: infinite; }
+}
+
+@keyframes art-drift { 50% { transform: translateX(14px); } }
+@keyframes art-bob { 50% { transform: translateY(-9px); } }
+@keyframes art-blink { 25%, 75% { opacity: 0.2; } 50% { opacity: 1; } }
+@keyframes art-flow { to { stroke-dashoffset: 60; } }
+@keyframes art-pulse { from { stroke-dasharray: 8 200; stroke-dashoffset: 8; } to { stroke-dasharray: 8 200; stroke-dashoffset: -100; } }
+@keyframes art-page { 0%, 20% { transform: none; } 55%, 100% { transform: translate(-146px, 132px) rotate(-16deg) scale(0.6); } }
+@keyframes art-stamp { 0%, 50% { transform: scale(0); } 66% { transform: scale(1.15); } 76% { transform: none; } }
+@keyframes art-hop {
+  0%, 12% { transform: none; }
+  22% { transform: translate(72px, -84px) rotate(12deg); }
+  32%, 46% { transform: translateX(144px); }
+  56% { transform: translate(216px, -84px) rotate(12deg); }
+  66%, 78% { transform: translateX(288px); }
+  89% { transform: translate(216px, -84px) rotate(-12deg); }
+}
+@keyframes art-flame { 20%, 60% { transform: scaleY(1.2); } 40%, 80% { transform: scaleY(0.85); } }
+@keyframes art-toss { 30% { transform: rotate(3deg); } 42% { transform: rotate(-7deg); } 56% { transform: none; } }
+@keyframes art-food { 40% { transform: none; } 58% { transform: translateY(-58px); } 78% { transform: none; } }
+@keyframes art-core { 0%, 10% { opacity: 0; } 25%, 75% { opacity: 1; } }
+@keyframes art-chamber { 0% { opacity: 0; transform: scale(0.6); } 30% { opacity: 1; transform: none; } }
+@keyframes art-knob { 0%, 15% { transform: none; } 45% { transform: translateX(var(--to)); } }

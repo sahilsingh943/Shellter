@@ -121,29 +121,50 @@
 
 .blog-list { display: grid; gap: 16px; margin-top: 20px; }
 
+/* Flex, not grid: a sticky grid item cannot leave its own row. */
+.blog-stack { display: flex; flex-direction: column; gap: 24px; margin-top: 20px; }
+
+/* The narrow card is a picture above text, the wide one has them side by side. */
+.blog-list > li, .blog-stack > li { container-type: inline-size; }
+
 .blog-card {
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
   overflow: hidden;
   height: 100%;
-  padding: 32px 24px 24px;
-  border: 1px solid var(--card-border);
+  min-height: 480px;
+  border: 1px solid color-mix(in srgb, var(--tone) 60%, white);
   border-radius: var(--radius-card);
-  transition: background-color 150ms ease;
+  background: color-mix(in srgb, var(--tone) 28%, white);
 }
 
-/* The same strip as on the sheets in the folder. */
-.blog-card::before { position: absolute; inset: 0 0 auto; height: 8px; background: var(--tone); content: ""; }
-.blog-card:hover { background: var(--muted); }
-.blog-card:focus-within:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
-.blog-card h3 { margin-block: 8px; font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.blog-card:focus-within:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: -4px; }
+.blog-card-text { display: flex; flex: 1; flex-direction: column; padding: 0 24px 24px; }
+.blog-card-art { height: 236px; padding: 20px 24px; }
+.blog-card h3 { margin-block: 8px; font-size: 1.5rem; font-weight: var(--heading-weight); line-height: 1.2; letter-spacing: var(--heading-spacing); text-wrap: balance; }
 .blog-card h3 a { outline: none; }
 .blog-card h3 a::after { position: absolute; inset: 0; content: ""; }
-.blog-card > p:not([class]) { color: var(--muted-foreground); text-wrap: pretty; }
+.blog-card-text > p:not([class]) { max-width: 30em; text-wrap: pretty; }
 .blog-label { font-size: 0.875rem; font-weight: 500; }
 .blog-meta { color: var(--muted-foreground); font-size: 0.875rem; }
-.blog-card .blog-meta { margin-top: auto; padding-top: 20px; }
+.blog-card .blog-meta { margin-top: auto; padding-top: 20px; color: var(--foreground); }
+
+@container (min-width: 640px) {
+  .blog-card { flex-direction: row; align-items: stretch; min-height: 400px; }
+  .blog-card-text { padding: 32px 0 32px 32px; }
+  .blog-card-art { width: 54%; height: auto; padding: 24px 32px; }
+  .blog-card h3 { margin-block: auto 16px; font-size: clamp(1.75rem, 4.2cqw, 2.75rem); line-height: 1.1; }
+  .blog-card-text > p:not([class]) { font-size: 1.125rem; }
+  .blog-card .blog-meta { margin-top: 0; }
+}
+
+/* Piling needs room for a whole card under the navbar. */
+@media (min-height: 700px) {
+  .blog-stack > li { position: sticky; top: calc(var(--navbar-height) + 16px + var(--index) * 8px); }
+  .blog-stack > li > div { transform-origin: 50% 0; }
+}
 
 .blog-post { max-width: 680px; margin-inline: auto; font-size: 1.0625rem; line-height: 1.7; }
 .blog-back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 0.875rem; }
@@ -190,6 +211,5 @@
 @media (prefers-reduced-motion: reduce) {
   .blog-folder-scene,
   .blog-sheet,
-  .blog-folder-front,
-  .blog-card { transition: none; }
+  .blog-folder-front { transition: none; }
 }

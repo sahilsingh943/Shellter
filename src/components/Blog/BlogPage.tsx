@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
-import { motion, MotionConfig } from 'motion/react'
+import { MotionConfig } from 'motion/react'
 import { useSearchParams } from 'react-router-dom'
-import { easeOutQuint } from '../Hero/heroData'
 import { Navbar } from '../Navbar'
 import { blogCopy, categories } from './blogData'
 import { CategoryFolder } from './CategoryFolder'
-import { PostCard } from './PostCard'
+import { PostStack } from './PostStack'
 import { posts } from './posts'
 import './Blog.css'
 
@@ -41,13 +40,7 @@ export function BlogPage() {
           <h2 aria-live="polite">{open?.label ?? blogCopy.all}</h2>
           {open && <button type="button" className="blog-button" onClick={() => show()}>{blogCopy.all}</button>}
         </div>
-        <ul key={open?.id ?? 'all'} className="blog-list">
-          {shown.map((post, index) => (
-            <motion.li key={post.slug} initial={{ opacity: 0, y: -32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: Math.min(index, 3) * 0.07, ease: easeOutQuint }}>
-              <PostCard post={post} />
-            </motion.li>
-          ))}
-        </ul>
+        <PostStack key={open?.id ?? 'all'} posts={shown} />
       </main>
     </MotionConfig>
   )
