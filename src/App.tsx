@@ -12,6 +12,7 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Navbar } from './components/Navbar'
+import { NotFoundPage } from './components/NotFound'
 import { PrivacyPage } from './components/Privacy'
 import { RegionsPage } from './components/Regions'
 import { LinuxPage } from './components/Linux'
@@ -87,7 +88,8 @@ function App() {
           <Route path="/docs/:slug" element={<GuidePage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
-          <Route path="*" element={<LandingPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

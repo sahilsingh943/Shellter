@@ -1,0 +1,17 @@
+.not-found { max-width: 1120px; margin-inline: auto; padding: 24px 16px 80px; text-align: center; }
+
+.not-found-pixels { display: block; width: 100%; height: clamp(200px, 36vw, 420px); border-radius: var(--radius-card); background: #ffe39a; touch-action: pan-y; }
+
+.not-found h1 { margin-top: 32px; font-size: clamp(2.25rem, 5vw, 3.625rem); font-weight: var(--heading-weight); line-height: 1.15; letter-spacing: var(--heading-spacing); text-wrap: balance; }
+.not-found h1 + p { margin-top: 12px; color: var(--muted-foreground); font-size: 1.125rem; }
+.not-found code { padding: 2px 6px; border-radius: 6px; background: var(--muted); color: var(--foreground); font-size: 0.9em; overflow-wrap: anywhere; }
+
+.not-found-guess { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 10px 16px; border-radius: var(--radius-control); background: #fff3d0; }
+.not-found-guess strong { font-weight: 600; }
+a.not-found-guess:hover { background: #ffe39a; }
+
+.not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.not-found-actions a { display: inline-flex; align-items: center; height: 44px; padding-inline: 16px; border: 1px solid var(--control-border); border-radius: var(--radius-control); font-weight: 500; }
+.not-found-actions a:hover { background: var(--muted); }
+.not-found-actions a:first-child { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.not-found-actions a:first-child:hover { background: var(--primary-hover); }

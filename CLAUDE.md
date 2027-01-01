@@ -41,6 +41,7 @@ plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, 
 | `/docs` (`DocsPage`) and `/docs/<slug>` (`GuidePage`): dark hero with a window that lists, searches and previews all guides (arrow keys, Enter, Cmd or Ctrl K), then the four topics on a loop; the guide page has lists whose ticks grow near the pointer. The look follows designs on 21st.dev, the code is our own | 14 guides. They name real buttons and say what is a preview, so update the guide when a page changes. |
 | `/privacy` (`PrivacyPage`): pick an action and see what stays in the browser and what reaches us, then the full policy | Built; a draft the owner and a lawyer must check before launch. It states what the code stores, so update `privacyData.ts` and its date whenever a table, a `localStorage` key or an outside service changes. Before launch add the legal name, a contact address and the company that hosts the site. |
 | `/terms` (`TermsPage`): the deal as two halves of one cut sheet with a seal, then the full terms | Built; a draft the owner and a lawyer must check before launch. Governing law and the legal name are not decided, so the text leaves them out. Update `termsData.ts` and its dates when something costs money or real desktops start |
+| Unknown addresses (`NotFoundPage`): 404 in pixels that flee the pointer, with the shell as the zero, and a guess at the page that was meant | Built. Guesses come from `footerData.ts` and `notFoundData.ts`; a link without `built` is named as not built yet. Unknown blog and docs slugs have their own message |
 | Every other destination in `footerData.ts` | No page yet, shown as "Soon"; set `built: true` on a link once its page exists |
 | Primary action | One label everywhere: "Get Early Access" to `/early-access` (hero, footer, About, Regions). The navbar has Log in and Sign up instead, at the owner's request. Do not add competing CTAs |
 | `BrowserHub` below the hero: OS screens in a 3D browser window | Built |
@@ -95,7 +96,7 @@ OS/macos/                  # source of the framed macOS demo (Svelte), same rule
 server/                    # app.ts (Express, morgan, future API routes), index.ts (production server), app.test.ts
 src/
   main.tsx                 # createRoot + StrictMode, imports styles/globals.css
-  App.tsx                  # BrowserRouter routes; unknown paths render LandingPage (Navbar + Hero + BrowserHub + UseCases + HowItWorks + Explore)
+  App.tsx                  # BrowserRouter routes; unknown paths render NotFoundPage; LandingPage is (Navbar + Hero + BrowserHub + UseCases + HowItWorks + Explore)
   styles/globals.css       # @import "tailwindcss"; root font/colors; :focus-visible ring
   assets/images/hero/      # macos-reference.webp, used by the stream cards
   assets/images/mac/       # screenshots of OS/macos at 1280 x 800, 1.25x, for the MacBook on the Mac page
@@ -128,6 +129,7 @@ src/
     Docs/                  # /docs; GuideFinder (the window), TopicLoop, guides.ts (all guides as data), docsData.ts (groups, copy), search.ts (pure, tested in server/docsSearch.test.ts), tone.ts (group color)
     Privacy/               # /privacy; RecordStage (the two sides), privacyData.ts (actions and policy). The text and contents list come from Docs/Sections.tsx, which guides use too
     Terms/                 # /terms; Agreement (two halves with a shared wavy edge), termsData.ts. Layout and long text come from Privacy (PolicyText, Privacy.css)
+    NotFound/              # 404 page; PixelShell (canvas), closest.ts (guesses the page, pure, tested in server/closest.test.ts), notFoundData.ts
     Regions/               # /infra/regions; regionsData.ts (regions, example rates), geo.ts (projection, distance, time zone guess), worldData.ts (coastlines, time zone cities), Flag.tsx (SVG flags by country name; emoji flags do not show on Windows), RegionMap
     ShellStore/            # /shell-store page; storeData.ts (catalog, categories, copy), useInstalledApps.ts (localStorage), AppsView, MyAppsView (system switcher)
     ImageStream/           # two rails of cards riding out of the center in 3D, own code after 21st.dev's Image Stream Hero; used by Hero
@@ -261,7 +263,7 @@ blank card slides in; use `srcSet`/`sizes` and `decoding="async"` for new images
 
 Found by reading the code on 2026-12-23; not fixed. Remove an entry when you fix it.
 
-- Unknown URLs render the landing page (no 404 page), so unbuilt nav links reload the page and show the hero.
+- Unknown URLs show the 404 page, but the server still answers them with status 200; the page carries `noindex` instead.
 - `npm start` has the SPA fallback; a static host needs its own, or direct visits to `/sign-in` and the links in emails fail.
 - `index.html` has no social tags.
 - Naming is inconsistent: the hero and tabs say "Shellter", while the footer lists Shellter Home and Shellter Pro.
