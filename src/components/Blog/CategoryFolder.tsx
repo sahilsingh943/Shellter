@@ -40,7 +40,7 @@ export function CategoryFolder({ category: { id, label, description, icon: Icon,
         <span className="blog-folder-front">
           <span className="blog-folder-glass" />
           <svg className="blog-folder-edge" viewBox="0 0 400 300" preserveAspectRatio="none"><path d={front} /></svg>
-          <Icon className="blog-folder-icon" strokeWidth={1.75} />
+          <Icon className="blog-folder-icon" />
         </span>
       </span>
       <strong>{label}</strong>

@@ -56,7 +56,7 @@ export function AboutPage() {
             {principles.map(({ icon: Icon, title, description }) => (
               <li key={title}>
                 <GlowingEffect />
-                <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+                <Icon size={26} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{description}</p>
               </li>

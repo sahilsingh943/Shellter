@@ -28,7 +28,7 @@ export function Navbar() {
             {navbarTabs.map(({ label, href, icon: Icon, color }) => (
               <li key={href}>
                 <Link className="navbar-tab" to={href} aria-current={pathname === href ? 'page' : undefined}>
-                  <span className="navbar-tab-icon" style={{ background: color }}><Icon size={14} strokeWidth={2.2} aria-hidden="true" /></span>
+                  <span className="navbar-tab-icon" style={{ background: color }}><Icon size={16} aria-hidden="true" /></span>
                   {label}
                 </Link>
               </li>

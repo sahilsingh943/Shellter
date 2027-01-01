@@ -1,4 +1,5 @@
-import { AppWindow, Eye, LifeBuoy, MonitorPlay, Rocket, UserRound, type LucideIcon } from 'lucide-react'
+import type { IconType } from 'react-icons'
+import { PiAppWindowDuotone, PiEyeDuotone, PiLifebuoyDuotone, PiMonitorPlayDuotone, PiRocketLaunchDuotone, PiUserDuotone } from 'react-icons/pi'
 import type { Section } from '../Docs/guides'
 
 export const privacyHref = '/privacy'
@@ -30,7 +31,7 @@ interface Item {
 interface Action {
   id: string
   label: string
-  icon: LucideIcon
+  icon: IconType
   browser: readonly Item[]
   shellter: readonly Item[]
   note: string
@@ -44,37 +45,37 @@ const visit: readonly Item[] = [
 /** Keep in step with the tables in supabase/migrations and with every use of localStorage. */
 export const actions: readonly Action[] = [
   {
-    id: 'visit', label: 'Look around', icon: Eye,
+    id: 'visit', label: 'Look around', icon: PiEyeDuotone,
     browser: [],
     shellter: [...visit, { label: 'Page', value: '/blog, 10:42' }],
     note: 'Web servers write these lines for every visit. We use them to find faults and stop attacks, not to follow you.',
   },
   {
-    id: 'account', label: 'Create an account', icon: UserRound,
+    id: 'account', label: 'Create an account', icon: PiUserDuotone,
     browser: [{ label: 'Sign-in key', value: 'Until you log out' }],
     shellter: [{ label: 'Name', value: 'Asha Rao' }, { label: 'Email', value: 'asha@example.com' }, { label: 'Password', hidden: true }, ...visit],
     note: 'The address and browser belong to your sign-in. They are removed from it when you log out.',
   },
   {
-    id: 'early-access', label: 'Ask for early access', icon: Rocket,
+    id: 'early-access', label: 'Ask for early access', icon: PiRocketLaunchDuotone,
     browser: [],
     shellter: [{ label: 'Name', value: 'Asha Rao' }, { label: 'Email', value: 'asha@example.com' }, { label: 'System', value: 'Windows 11' }, { label: 'What you plan to do', value: 'School projects' }],
     note: 'What you plan to do is optional. You can leave it empty.',
   },
   {
-    id: 'ticket', label: 'Send a ticket', icon: LifeBuoy,
+    id: 'ticket', label: 'Send a ticket', icon: PiLifebuoyDuotone,
     browser: [],
     shellter: [{ label: 'Ticket number', value: 'SH-7K2M-Q9XD' }, { label: 'Email', value: 'asha@example.com' }, { label: 'Subject', value: 'I cannot sign in' }, { label: 'Message and our answers', value: 'As you wrote them' }],
     note: 'Opening a ticket takes its number and your email together, or your own account.',
   },
   {
-    id: 'dashboard', label: 'Use the dashboard', icon: AppWindow,
+    id: 'dashboard', label: 'Use the dashboard', icon: PiAppWindowDuotone,
     browser: [{ label: 'Your desktops', value: 'My Windows PC, 4 CPU' }, { label: 'Installed apps', value: '3 from the Shell Store' }, { label: 'Notifications', value: 'Which ones you read' }],
     shellter: [],
     note: 'We cannot see your desktops yet, because they never leave your browser.',
   },
   {
-    id: 'demo', label: 'Try a demo', icon: MonitorPlay,
+    id: 'demo', label: 'Try a demo', icon: PiMonitorPlayDuotone,
     browser: [],
     shellter: [],
     note: 'Files and notes you make in a demo are gone when you reload. Sites you open inside the demo’s own browser do see your visit.',

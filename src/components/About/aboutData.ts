@@ -1,4 +1,4 @@
-import { Blocks, Gauge, House, KeyRound, MessageSquareText, Zap } from 'lucide-react'
+import { PiChatCircleTextDuotone, PiCubeDuotone, PiGaugeDuotone, PiHouseDuotone, PiKeyDuotone, PiLightningDuotone } from 'react-icons/pi'
 import { FaApple, FaLinux, FaWindows } from 'react-icons/fa'
 
 export const aboutCopy = {
@@ -17,8 +17,8 @@ export const flowSystems = [
   { label: 'Windows', icon: FaWindows, curvature: 70, tail: '#0078d4', head: '#5cb8ff' },
   { label: 'macOS', icon: FaApple, curvature: 35, tail: '#f5821f', head: '#ffc08a' },
   { label: 'Linux', icon: FaLinux, curvature: 0, tail: '#f4cb5a', head: '#ffe9ad' },
-  { label: 'Shellter Home', icon: House, curvature: -35, tail: '#5263ff', head: '#a9b8ff' },
-  { label: 'Shellter Pro', icon: Zap, curvature: -70, tail: '#5263ff', head: '#a9b8ff' },
+  { label: 'Shellter Home', icon: PiHouseDuotone, curvature: -35, tail: '#5263ff', head: '#a9b8ff' },
+  { label: 'Shellter Pro', icon: PiLightningDuotone, curvature: -70, tail: '#5263ff', head: '#a9b8ff' },
 ] as const
 
 export const startCopy = {
@@ -81,22 +81,22 @@ export const principlesHeading = 'What we stand by'
 
 export const principles = [
   {
-    icon: Blocks,
+    icon: PiCubeDuotone,
     title: 'You choose the system',
     description: 'Windows, macOS, Linux or our own. The work decides which one you open, not the machine on your desk.',
   },
   {
-    icon: Gauge,
+    icon: PiGaugeDuotone,
     title: 'Power follows the work',
     description: 'Light for notes and email, heavy for video and code. You should not pay for a workstation to write a letter.',
   },
   {
-    icon: KeyRound,
+    icon: PiKeyDuotone,
     title: 'Your work stays yours',
     description: 'Each workspace belongs to one person. We are designing Shellter to keep them apart from the start.',
   },
   {
-    icon: MessageSquareText,
+    icon: PiChatCircleTextDuotone,
     title: 'We say what is real',
     description: 'If something is not ready, this site says so. You will not find made-up numbers or customers here.',
   },

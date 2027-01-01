@@ -99,7 +99,7 @@ export function GuideFinder() {
         </div>
         {guide && (
           <div key={guide.slug} className="docs-peek" aria-hidden="true">
-            <div><guide.icon size={52} strokeWidth={1.6} /></div>
+            <div><guide.icon size={52} /></div>
             <strong>{guide.title}</strong>
             <p>{guide.summary}</p>
             <dl><dt>{copy.state}</dt><dd>{statusLabels[guide.status]}</dd></dl>

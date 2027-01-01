@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { LockKeyhole } from 'lucide-react'
+import { PiLockKeyDuotone } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
 import { signInCopy } from './storeData'
 
@@ -13,7 +13,7 @@ export function SignInReminder({ waiting }: { waiting: number }) {
         {Array.from({ length: 40 }, (_, index) => <span key={index} />)}
       </div>
       <div className="store-gate-card">
-        <LockKeyhole size={24} strokeWidth={1.6} aria-hidden="true" />
+        <PiLockKeyDuotone size={24} aria-hidden="true" />
         <h2 id={id}>{signInCopy.heading}</h2>
         <p>{signInCopy.description}</p>
         {waiting > 0 && <p>{waiting === 1 ? '1 app you picked is' : `${waiting} apps you picked are`} waiting for you.</p>}

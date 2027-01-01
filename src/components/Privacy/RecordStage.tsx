@@ -30,7 +30,7 @@ export function RecordStage() {
         {actions.map(({ id: value, label, icon: Icon }) => (
           <label key={value}>
             <input type="radio" name={id} value={value} checked={picked === value} onChange={() => setPicked(value)} />
-            <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+            <Icon size={20} aria-hidden="true" />
             {label}
           </label>
         ))}

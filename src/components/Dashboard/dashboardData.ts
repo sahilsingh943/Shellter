@@ -1,4 +1,4 @@
-import { CircleDollarSign, Cpu, Globe, HardDrive, LayoutGrid } from 'lucide-react'
+import { PiCpuDuotone, PiCurrencyCircleDollarDuotone, PiGlobeHemisphereWestDuotone, PiHardDriveDuotone, PiSquaresFourDuotone } from 'react-icons/pi'
 import { environments } from '../BrowserHub/browserHubData'
 import { sizes } from '../HowItWorks/howItWorksData'
 import { distanceKm, estimateDelay, visitorPlace } from '../Regions/geo'
@@ -9,11 +9,11 @@ import { versions as windowsVersions } from '../Windows/versions'
 import { baseRate, regions, type Region } from '../Regions/regionsData'
 
 export const panels = [
-  { id: 'compute', label: 'Compute', icon: Cpu },
-  { id: 'storage', label: 'Storage', icon: HardDrive },
-  { id: 'region', label: 'Region', icon: Globe },
-  { id: 'apps', label: 'Apps', icon: LayoutGrid },
-  { id: 'cost', label: 'Cost', icon: CircleDollarSign },
+  { id: 'compute', label: 'Compute', icon: PiCpuDuotone },
+  { id: 'storage', label: 'Storage', icon: PiHardDriveDuotone },
+  { id: 'region', label: 'Region', icon: PiGlobeHemisphereWestDuotone },
+  { id: 'apps', label: 'Apps', icon: PiSquaresFourDuotone },
+  { id: 'cost', label: 'Cost', icon: PiCurrencyCircleDollarDuotone },
 ] as const
 
 export type PanelId = (typeof panels)[number]['id']

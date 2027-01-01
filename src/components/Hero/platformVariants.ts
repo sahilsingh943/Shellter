@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { House, Zap } from 'lucide-react'
+import { PiHouseDuotone, PiLightningDuotone } from 'react-icons/pi'
 import { FaChrome, FaEdge, FaFirefoxBrowser, FaSafari, FaWindows } from 'react-icons/fa'
 import { SiArchlinux, SiBrave, SiDebian, SiFedora, SiKalilinux, SiUbuntu } from 'react-icons/si'
 import type { Platform } from './heroData'
@@ -52,8 +52,8 @@ export const platformVariants: Partial<Record<Platform, VariantGroup>> = {
   shelter: {
     name: 'Shellter editions',
     variants: [
-      { label: 'Home', icon: House, background: 'linear-gradient(135deg, #7b96ff, #5263ff)' },
-      { label: 'Pro', icon: Zap, background: 'linear-gradient(135deg, #3a3f5c, #101218)' },
+      { label: 'Home', icon: PiHouseDuotone, background: 'linear-gradient(135deg, #7b96ff, #5263ff)' },
+      { label: 'Pro', icon: PiLightningDuotone, background: 'linear-gradient(135deg, #3a3f5c, #101218)' },
     ],
   },
   browser: {

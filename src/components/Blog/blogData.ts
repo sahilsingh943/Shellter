@@ -1,4 +1,5 @@
-import { AppWindow, Cloud, Cpu, Hammer, type LucideIcon } from 'lucide-react'
+import type { IconType } from 'react-icons'
+import { PiAppWindowDuotone, PiCloudDuotone, PiCpuDuotone, PiHammerDuotone } from 'react-icons/pi'
 import { posts, type CategoryId, type Post } from './posts'
 
 export const blogCopy = {
@@ -16,16 +17,16 @@ interface Category {
   id: CategoryId
   label: string
   description: string
-  icon: LucideIcon
+  icon: IconType
   /** Tints the folder and the strip on its articles. */
   tone: string
 }
 
 export const categories: readonly Category[] = [
-  { id: 'cloud', label: 'Cloud desktops', description: 'How a computer fits in a tab', icon: Cloud, tone: '#5cb8ff' },
-  { id: 'systems', label: 'Systems', description: 'Windows, macOS and Linux', icon: AppWindow, tone: '#ff9447' },
-  { id: 'hardware', label: 'Hardware', description: 'CPU, memory and disk', icon: Cpu, tone: '#45d483' },
-  { id: 'building', label: 'Building Shellter', description: 'What we do and why', icon: Hammer, tone: '#b98cf7' },
+  { id: 'cloud', label: 'Cloud desktops', description: 'How a computer fits in a tab', icon: PiCloudDuotone, tone: '#5cb8ff' },
+  { id: 'systems', label: 'Systems', description: 'Windows, macOS and Linux', icon: PiAppWindowDuotone, tone: '#ff9447' },
+  { id: 'hardware', label: 'Hardware', description: 'CPU, memory and disk', icon: PiCpuDuotone, tone: '#45d483' },
+  { id: 'building', label: 'Building Shellter', description: 'What we do and why', icon: PiHammerDuotone, tone: '#b98cf7' },
 ]
 
 export const categoryOf = (post: Post) => categories.find(({ id }) => id === post.category)!

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { LogOut, Plus, Store } from 'lucide-react'
+import { Plus } from 'lucide-react'
+import { PiSignOutDuotone, PiStorefrontDuotone } from 'react-icons/pi'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { Brand } from '../Navbar'
 import { signOut, useSession, type User } from '../Auth/useSession'
@@ -57,16 +58,16 @@ function Dashboard({ user }: { user: User }) {
         <span className="dash-user">{user.name}</span>
         <p role="alert">{signOutError}</p>
         <p>{running.length} of {machines.length} running, <strong>${total.toFixed(2)}/h</strong></p>
-        <button type="button" className="dash-button" title={user.email} onClick={async () => setSignOutError(await signOut())}><LogOut size={16} aria-hidden="true" />Sign out</button>
+        <button type="button" className="dash-button" title={user.email} onClick={async () => setSignOutError(await signOut())}><PiSignOutDuotone size={16} aria-hidden="true" />Sign out</button>
       </header>
 
       <nav className="dash-rail" aria-label="Desktop settings">
         {panels.map(({ id, label, icon: Icon }) => (
           <button key={id} type="button" aria-pressed={!showNew && id === panel} disabled={showNew} onClick={() => setPanel(id)}>
-            <span><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>{label}
+            <span><Icon size={22} aria-hidden="true" /></span>{label}
           </button>
         ))}
-        <Link to="/shell-store"><span><Store size={20} strokeWidth={1.8} aria-hidden="true" /></span>Store</Link>
+        <Link to="/shell-store"><span><PiStorefrontDuotone size={22} aria-hidden="true" /></span>Store</Link>
       </nav>
 
       {!showNew && (

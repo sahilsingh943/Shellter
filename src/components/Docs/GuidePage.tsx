@@ -70,7 +70,7 @@ export function GuidePage() {
             <nav aria-label={copy.all}><GuideList /></nav>
           </details>
           <header>
-            <span className="docs-tile" aria-hidden="true"><guide.icon size={30} strokeWidth={1.7} /></span>
+            <span className="docs-tile" aria-hidden="true"><guide.icon size={30} /></span>
             <p className="docs-status" data-status={guide.status}>{statusLabels[guide.status]}</p>
             <h1>{title}</h1>
             <p>{guide.summary}</p>

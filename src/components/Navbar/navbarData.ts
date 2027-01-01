@@ -1,22 +1,22 @@
+import type { IconType } from 'react-icons'
 import {
-  AppWindow,
-  Bell,
-  CircleQuestionMark,
-  CircleUserRound,
-  Cpu,
-  Download,
-  Gift,
-  LayoutGrid,
-  Settings,
-  ShoppingBag,
-  Smile,
-  Sparkles,
-  Star,
-  Sun,
-  UserRound,
-  UsersRound,
-  type LucideIcon,
-} from 'lucide-react'
+  PiAppWindowDuotone,
+  PiBellDuotone,
+  PiCpuDuotone,
+  PiDownloadSimpleDuotone,
+  PiGearSixDuotone,
+  PiGiftDuotone,
+  PiQuestionDuotone,
+  PiSmileyDuotone,
+  PiSparkleDuotone,
+  PiSquaresFourDuotone,
+  PiStarDuotone,
+  PiStorefrontDuotone,
+  PiSunDuotone,
+  PiUserCircleDuotone,
+  PiUserDuotone,
+  PiUsersThreeDuotone,
+} from 'react-icons/pi'
 
 export interface NavigationLink {
   label: string
@@ -27,45 +27,45 @@ export interface NavigationLink {
 
 /** shortcut: Compute opens the landing page's hardware picker until `/infra/compute` exists. */
 export const navbarTabs = [
-  { label: 'Compute', href: '/#how-it-works', icon: Cpu, color: '#b98cf7' },
-  { label: 'Shell Store', href: '/shell-store', icon: ShoppingBag, color: '#45d483' },
-  { label: 'Playground', href: '/dashboard', icon: AppWindow, color: '#ff9447' },
+  { label: 'Compute', href: '/#how-it-works', icon: PiCpuDuotone, color: '#b98cf7' },
+  { label: 'Shell Store', href: '/shell-store', icon: PiStorefrontDuotone, color: '#45d483' },
+  { label: 'Playground', href: '/dashboard', icon: PiAppWindowDuotone, color: '#ff9447' },
 ] as const
 
 interface AccountOption {
   label: string
-  icon: LucideIcon
+  icon: IconType
   /** Left out until the page exists; the option then shows "Soon". */
   href?: string
 }
 
 export const accountGroups: readonly (readonly AccountOption[])[] = [
-  [{ label: 'Update status', icon: Smile }],
+  [{ label: 'Update status', icon: PiSmileyDuotone }],
   [
-    { label: 'Dashboard', icon: AppWindow, href: '/dashboard' },
-    { label: 'My Apps', icon: LayoutGrid, href: '/shell-store?tab=my-apps' },
+    { label: 'Dashboard', icon: PiAppWindowDuotone, href: '/dashboard' },
+    { label: 'My Apps', icon: PiSquaresFourDuotone, href: '/shell-store?tab=my-apps' },
   ],
   [
-    { label: 'Your profile', icon: CircleUserRound },
-    { label: 'Appearance', icon: Sun },
-    { label: 'Settings', icon: Settings },
+    { label: 'Your profile', icon: PiUserCircleDuotone },
+    { label: 'Appearance', icon: PiSunDuotone },
+    { label: 'Settings', icon: PiGearSixDuotone },
   ],
   [
-    { label: 'Upgrade to Pro', icon: Star },
-    { label: 'Referrals', icon: Gift },
+    { label: 'Upgrade to Pro', icon: PiStarDuotone },
+    { label: 'Referrals', icon: PiGiftDuotone },
   ],
   [
-    { label: 'Download app', icon: Download },
-    { label: 'What’s new?', icon: Sparkles },
-    { label: 'Get help?', icon: CircleQuestionMark, href: '/help/support-ticket' },
+    { label: 'Download app', icon: PiDownloadSimpleDuotone },
+    { label: 'What’s new?', icon: PiSparkleDuotone },
+    { label: 'Get help?', icon: PiQuestionDuotone, href: '/help/support-ticket' },
   ],
 ]
 
 export const accountTabs = [
-  { id: 'profile', label: 'Profile', icon: UserRound },
-  { id: 'notifications', label: 'Notifications', icon: Bell },
+  { id: 'profile', label: 'Profile', icon: PiUserDuotone },
+  { id: 'notifications', label: 'Notifications', icon: PiBellDuotone },
 ] as const
 
 export type AccountTab = (typeof accountTabs)[number]['id']
 
-export const switchAccount: AccountOption = { label: 'Switch account', icon: UsersRound }
+export const switchAccount: AccountOption = { label: 'Switch account', icon: PiUsersThreeDuotone }

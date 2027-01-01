@@ -1,4 +1,4 @@
-import { LayoutGrid, LifeBuoy, Monitor, Rocket } from 'lucide-react'
+import { PiLifebuoyDuotone, PiMonitorDuotone, PiRocketLaunchDuotone, PiSquaresFourDuotone } from 'react-icons/pi'
 
 export const docsCopy = {
   title: 'Documentation',
@@ -28,10 +28,10 @@ export const docsCopy = {
 export const statusLabels = { works: 'Works today', preview: 'Preview' } as const
 
 export const groups = [
-  { id: 'start', label: 'Get started', tone: '#5cb8ff', icon: Rocket },
-  { id: 'desktops', label: 'Desktops', tone: '#ff9447', icon: Monitor },
-  { id: 'apps', label: 'Apps and demos', tone: '#45d483', icon: LayoutGrid },
-  { id: 'help', label: 'Help', tone: '#b98cf7', icon: LifeBuoy },
+  { id: 'start', label: 'Get started', tone: '#5cb8ff', icon: PiRocketLaunchDuotone },
+  { id: 'desktops', label: 'Desktops', tone: '#ff9447', icon: PiMonitorDuotone },
+  { id: 'apps', label: 'Apps and demos', tone: '#45d483', icon: PiSquaresFourDuotone },
+  { id: 'help', label: 'Help', tone: '#b98cf7', icon: PiLifebuoyDuotone },
 ] as const
 
 export type GroupId = (typeof groups)[number]['id']

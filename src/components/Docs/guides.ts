@@ -1,4 +1,20 @@
-import { AppWindow, CircleDollarSign, Cpu, Database, DoorOpen, Globe, Layers, LayoutGrid, LifeBuoy, Monitor, Rocket, SquareTerminal, UserRound, Wrench, type LucideIcon } from 'lucide-react'
+import type { IconType } from 'react-icons'
+import {
+  PiAppWindowDuotone,
+  PiCpuDuotone,
+  PiCurrencyCircleDollarDuotone,
+  PiDatabaseDuotone,
+  PiDoorOpenDuotone,
+  PiGlobeHemisphereWestDuotone,
+  PiLifebuoyDuotone,
+  PiMonitorDuotone,
+  PiRocketLaunchDuotone,
+  PiSquaresFourDuotone,
+  PiStackDuotone,
+  PiTerminalWindowDuotone,
+  PiUserDuotone,
+  PiWrenchDuotone,
+} from 'react-icons/pi'
 import { minPasswordLength } from '../Auth/authData'
 import { maxMachines, storageSizes } from '../Dashboard/dashboardData'
 import { sizes } from '../HowItWorks/howItWorksData'
@@ -23,7 +39,7 @@ export interface Guide {
   /** The address: /docs/<slug>. Do not change it once the guide is live. */
   slug: string
   group: GroupId
-  icon: LucideIcon
+  icon: IconType
   title: string
   summary: string
   status: keyof typeof statusLabels
@@ -39,7 +55,7 @@ const money = (amount: number) => `$${amount.toFixed(2)}`
 /** In reading order, which is also the order of "Next". */
 export const guides: readonly Guide[] = [
   {
-    slug: 'start-here', group: 'start', icon: Rocket, status: 'works',
+    slug: 'start-here', group: 'start', icon: PiRocketLaunchDuotone, status: 'works',
     title: 'Start here',
     summary: 'What Shellter is, what you can use today, and what is still a preview.',
     words: 'intro introduction overview begin what is shellter',
@@ -51,7 +67,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Try the Windows 11 demo', href: '/operating-systems/windows/try' },
   },
   {
-    slug: 'your-account', group: 'start', icon: UserRound, status: 'works',
+    slug: 'your-account', group: 'start', icon: PiUserDuotone, status: 'works',
     title: 'Your account',
     summary: 'Create an account, confirm your email, sign in, and set a new password.',
     words: 'login log in sign up register forgot reset email google github',
@@ -64,7 +80,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Create an account', href: '/sign-up' },
   },
   {
-    slug: 'early-access', group: 'start', icon: DoorOpen, status: 'works',
+    slug: 'early-access', group: 'start', icon: PiDoorOpenDuotone, status: 'works',
     title: 'Early access',
     summary: 'Ask to be one of the first people in, and know what happens next.',
     words: 'waitlist invite join request beta',
@@ -76,7 +92,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Request early access', href: '/early-access' },
   },
   {
-    slug: 'create-a-desktop', group: 'desktops', icon: Monitor, status: 'preview',
+    slug: 'create-a-desktop', group: 'desktops', icon: PiMonitorDuotone, status: 'preview',
     title: 'Create a desktop',
     summary: 'Make, start, stop and delete desktops in the dashboard.',
     words: 'dashboard playground machine new start stop restart delete remove full screen',
@@ -88,7 +104,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Open the dashboard', href: '/dashboard' },
   },
   {
-    slug: 'systems-and-versions', group: 'desktops', icon: Layers, status: 'preview',
+    slug: 'systems-and-versions', group: 'desktops', icon: PiStackDuotone, status: 'preview',
     title: 'Systems and versions',
     summary: 'Pick between Windows, macOS and Linux, and get a version from its maker.',
     words: 'windows mac macos linux ubuntu iso download install distribution operating system',
@@ -101,7 +117,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'See every Windows version', href: '/operating-systems/windows' },
   },
   {
-    slug: 'power-and-storage', group: 'desktops', icon: Cpu, status: 'preview',
+    slug: 'power-and-storage', group: 'desktops', icon: PiCpuDuotone, status: 'preview',
     title: 'Power and storage',
     summary: 'Choose a size, change it later, and add disk space.',
     words: 'cpu ram memory processor size compute disk upgrade slow',
@@ -113,7 +129,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Open the dashboard', href: '/dashboard' },
   },
   {
-    slug: 'regions', group: 'desktops', icon: Globe, status: 'works',
+    slug: 'regions', group: 'desktops', icon: PiGlobeHemisphereWestDuotone, status: 'works',
     title: 'Regions and delay',
     summary: 'Choose where a desktop runs, so it feels fast.',
     words: 'location latency ping lag map country server data center',
@@ -125,7 +141,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Open the region map', href: '/infra/regions' },
   },
   {
-    slug: 'cost', group: 'desktops', icon: CircleDollarSign, status: 'preview',
+    slug: 'cost', group: 'desktops', icon: PiCurrencyCircleDollarDuotone, status: 'preview',
     title: 'What it costs',
     summary: 'How the example prices work. Today nothing is charged.',
     words: 'price pricing money bill billing pay payment free plan',
@@ -137,7 +153,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Open the dashboard', href: '/dashboard' },
   },
   {
-    slug: 'install-apps', group: 'apps', icon: LayoutGrid, status: 'preview',
+    slug: 'install-apps', group: 'apps', icon: PiSquaresFourDuotone, status: 'preview',
     title: 'Install apps',
     summary: 'Collect apps in the Shell Store and find them again in My Apps.',
     words: 'shell store software program my apps remove uninstall',
@@ -149,7 +165,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Open the Shell Store', href: '/shell-store' },
   },
   {
-    slug: 'windows-and-mac-demos', group: 'apps', icon: AppWindow, status: 'works',
+    slug: 'windows-and-mac-demos', group: 'apps', icon: PiAppWindowDuotone, status: 'works',
     title: 'Windows and macOS demos',
     summary: 'Use a look-alike desktop in your browser, with no account.',
     words: 'sandbox try test windows 11 macos guest',
@@ -161,7 +177,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Try the macOS demo', href: '/operating-systems/mac/try' },
   },
   {
-    slug: 'linux-commands', group: 'apps', icon: SquareTerminal, status: 'works',
+    slug: 'linux-commands', group: 'apps', icon: PiTerminalWindowDuotone, status: 'works',
     title: 'Linux terminal commands',
     summary: 'Every command the small terminal on the Linux page knows.',
     words: 'shell bash console command line ls cat rm',
@@ -173,7 +189,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Open the terminal', href: '/operating-systems/linux' },
   },
   {
-    slug: 'support-tickets', group: 'help', icon: LifeBuoy, status: 'works',
+    slug: 'support-tickets', group: 'help', icon: PiLifebuoyDuotone, status: 'works',
     title: 'Support tickets',
     summary: 'Ask for help, keep your number, and read our answer.',
     words: 'contact email help problem question number answer',
@@ -186,7 +202,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Raise a support ticket', href: '/help/support-ticket' },
   },
   {
-    slug: 'fix-a-problem', group: 'help', icon: Wrench, status: 'works',
+    slug: 'fix-a-problem', group: 'help', icon: PiWrenchDuotone, status: 'works',
     title: 'Fix a problem',
     summary: 'Quick answers for the things that go wrong most often.',
     words: 'error broken not working troubleshoot blank empty bug',
@@ -199,7 +215,7 @@ export const guides: readonly Guide[] = [
     open: { label: 'Raise a support ticket', href: '/help/support-ticket' },
   },
   {
-    slug: 'what-we-keep', group: 'help', icon: Database, status: 'works',
+    slug: 'what-we-keep', group: 'help', icon: PiDatabaseDuotone, status: 'works',
     title: 'What is kept, and where',
     summary: 'What stays in your browser and what is stored with us.',
     words: 'privacy data security storage cookies delete account',

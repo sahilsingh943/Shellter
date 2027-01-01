@@ -1,4 +1,14 @@
-import { Box, Clapperboard, Code, Gamepad2, Globe, MessageCircle, Music, NotebookPen, Palette } from 'lucide-react'
+import {
+  PiChatCircleDuotone,
+  PiCodeDuotone,
+  PiCubeDuotone,
+  PiFilmSlateDuotone,
+  PiGameControllerDuotone,
+  PiGlobeHemisphereWestDuotone,
+  PiMusicNotesDuotone,
+  PiNotebookDuotone,
+  PiPaletteDuotone,
+} from 'react-icons/pi'
 import { FaApple, FaCloud, FaLinux, FaWindows } from 'react-icons/fa'
 import {
   SiAnki, SiArdour, SiAudacity, SiBitwarden, SiBlender, SiBrave, SiDavinciresolve, SiDbeaver, SiElement, SiFirefoxbrowser,
@@ -37,15 +47,15 @@ export const signInCopy = {
 }
 
 export const categories = [
-  { id: 'video', label: 'Video editing', icon: Clapperboard },
-  { id: 'design', label: 'Designing', icon: Palette },
-  { id: 'coding', label: 'Coding', icon: Code },
-  { id: '3d', label: '3D and game making', icon: Box },
-  { id: 'audio', label: 'Music and media', icon: Music },
-  { id: 'office', label: 'Office and notes', icon: NotebookPen },
-  { id: 'chat', label: 'Mail and chat', icon: MessageCircle },
-  { id: 'internet', label: 'Web and security', icon: Globe },
-  { id: 'games', label: 'Games', icon: Gamepad2 },
+  { id: 'video', label: 'Video editing', icon: PiFilmSlateDuotone },
+  { id: 'design', label: 'Designing', icon: PiPaletteDuotone },
+  { id: 'coding', label: 'Coding', icon: PiCodeDuotone },
+  { id: '3d', label: '3D and game making', icon: PiCubeDuotone },
+  { id: 'audio', label: 'Music and media', icon: PiMusicNotesDuotone },
+  { id: 'office', label: 'Office and notes', icon: PiNotebookDuotone },
+  { id: 'chat', label: 'Mail and chat', icon: PiChatCircleDuotone },
+  { id: 'internet', label: 'Web and security', icon: PiGlobeHemisphereWestDuotone },
+  { id: 'games', label: 'Games', icon: PiGameControllerDuotone },
 ] as const
 
 export type CategoryId = (typeof categories)[number]['id']

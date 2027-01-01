@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
-import { LogOut } from 'lucide-react'
+import { PiSignOutDuotone } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
 import { signOut, type User } from '../Auth/useSession'
 import { avatarFor } from './avatars'
@@ -9,7 +9,7 @@ import { useNotifications } from './notifications'
 import { UserAvatar } from './UserAvatar'
 
 function Option({ option: { label, icon: Icon, href }, onOpen }: { option: typeof switchAccount; onOpen: () => void }) {
-  const content = <><Icon size={16} aria-hidden="true" />{label}</>
+  const content = <><Icon size={18} aria-hidden="true" />{label}</>
   if (href) return <Link className="account-option" to={href} onClick={onOpen}>{content}</Link>
   return <button className="account-option" type="button" disabled>{content}<span className="account-soon">Soon</span></button>
 }
@@ -55,7 +55,7 @@ export function AccountMenu({ user }: { user: User }) {
           <div className="account-tabs" role="tablist" aria-label="Account" data-tab={tab} onKeyDown={moveTab}>
             {accountTabs.map(({ id: name, label, icon: Icon }) => (
               <button key={name} id={`${id}-${name}`} type="button" role="tab" aria-selected={tab === name} aria-controls={`${id}-panel`} tabIndex={tab === name ? 0 : -1} onClick={() => setTab(name)}>
-                <Icon size={16} aria-hidden="true" />
+                <Icon size={18} aria-hidden="true" />
                 {label}
                 {name === 'notifications' && unread.length > 0 && <span className="account-count">{unread.length}</span>}
               </button>
@@ -71,7 +71,7 @@ export function AccountMenu({ user }: { user: User }) {
         </div>
         <div className="account-group">
           <Option option={switchAccount} onOpen={close} />
-          <button className="account-option" type="button" onClick={async () => setError(await signOut())}><LogOut size={16} aria-hidden="true" />Log out</button>
+          <button className="account-option" type="button" onClick={async () => setError(await signOut())}><PiSignOutDuotone size={18} aria-hidden="true" />Log out</button>
           <p className="account-error" role="alert">{error}</p>
         </div>
       </div>

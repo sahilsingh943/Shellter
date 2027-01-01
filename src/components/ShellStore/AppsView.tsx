@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
-import { LayoutGrid, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
+import { PiSquaresFourDuotone } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
 import { AppIcon } from './AppIcon'
 import { apps, categories, featured, storeCopy, type StoreApp } from './storeData'
@@ -59,7 +60,7 @@ export function AppsView({ category, installed, onInstall, onView }: AppsViewPro
           <ul className="store-categories">
             <li>
               <Link to="/shell-store" aria-current={active ? undefined : 'page'}>
-                <LayoutGrid size={18} aria-hidden="true" />{storeCopy.all}
+                <PiSquaresFourDuotone size={18} aria-hidden="true" />{storeCopy.all}
               </Link>
             </li>
             {categories.map(({ id: categoryId, label, icon: Icon }) => (

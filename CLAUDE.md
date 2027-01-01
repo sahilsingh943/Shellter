@@ -61,7 +61,7 @@ plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, 
 | Build | Vite 8 with `@vitejs/plugin-react` and `@tailwindcss/vite` |
 | Styling | Plain per-component CSS + Tailwind v4 (imported, used sparingly) |
 | Animation | `motion` (import from `motion/react`) |
-| Icons | `lucide-react` (generic UI icons), `react-icons/fa` (brand logos) |
+| Icons | `react-icons/pi`, only the `Duotone` ones (Phosphor, MIT, picked on shadcn.io/icons): anything that stands for a page, topic or category. `lucide-react`: small controls and form fields (arrows, close, search). `react-icons/fa` and `si`: brand logos. Do not mix sets in one list |
 | Lint | `oxlint` (`.oxlintrc.json`: react, typescript, oxc plugins) |
 | API | Express 5 on Node 24, which runs the TypeScript directly; `morgan` logs requests; no routes yet |
 | Accounts | Supabase Auth through `@supabase/supabase-js`, called from the browser; keys in `.env.local` (see `README.md`) |
