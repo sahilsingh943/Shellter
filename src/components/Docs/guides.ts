@@ -8,7 +8,7 @@ import { baseRate, regions } from '../Regions/regionsData'
 import { versions as windowsVersions } from '../Windows/versions'
 import type { GroupId, statusLabels } from './docsData'
 
-interface Section {
+export interface Section {
   heading: string
   text?: readonly string[]
   /** In `text`, `steps` and `points`, **double stars** mark a button or field and `backticks` something to type. */
@@ -205,10 +205,10 @@ export const guides: readonly Guide[] = [
     words: 'privacy data security storage cookies delete account',
     sections: [
       { heading: 'Only in your browser', points: ['The desktops in your dashboard.', 'The apps you installed from the Shell Store.', 'Which notifications you have read.', 'Your sign-in, so you do not have to type it each time.'], text: ['Clearing the site data in your browser removes all of these.'] },
-      { heading: 'Stored with us', points: ['Your account: name and email. Your password is stored only in scrambled form.', 'Your early access request: what you entered in the form.', 'Your support tickets and our answers.'] },
+      { heading: 'Stored with us', points: ['Your account: name and email. Your password is stored only in scrambled form.', 'The internet address and browser of each device that is signed in.', 'Your early access request: what you entered in the form.', 'Your support tickets and our answers.'] },
       { heading: 'Not kept at all', points: ['What you do in the Windows and macOS demos.', 'What you type in the Linux terminal.'] },
-      { heading: 'Have something removed', text: ['There is no button for this yet. Send a support ticket from the email in question.'], note: 'This guide explains how the site works today. It is not a privacy policy.' },
+      { heading: 'Have something removed', text: ['There is no button for this yet. Send a support ticket from the email in question.'], note: 'This is the short version. The privacy policy has all of it, with who handles it and your rights.' },
     ],
-    open: { label: 'Raise a support ticket', href: '/help/support-ticket' },
+    open: { label: 'Read the privacy policy', href: '/privacy' },
   },
 ]

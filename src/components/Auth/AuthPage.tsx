@@ -146,6 +146,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
             <button type="submit" disabled={sending || badResetLink} className="mt-4 h-11 cursor-pointer rounded-(--radius-control) bg-(--primary) text-base font-medium text-(--primary-foreground) transition-colors hover:bg-(--primary-hover) disabled:cursor-default disabled:opacity-60 motion-reduce:transition-none">
               {copy.action}
             </button>
+            {isSignUp && <p className="text-center text-sm text-(--muted-foreground)">Our <Link className="underline underline-offset-3" to="/privacy">privacy policy</Link> says what we keep and why.</p>}
           </form>}
           <p className="mt-3 text-center text-sm text-(--muted-foreground) empty:mt-0" role="status">{notice || (badResetLink ? linkErrors.reset : returnedError)}</p>
           {!(isReset && user) && (

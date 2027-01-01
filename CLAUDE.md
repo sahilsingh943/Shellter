@@ -11,7 +11,7 @@ Windows, macOS, Linux, Shellter Home (everyday use), and Shellter Pro (demanding
 environment, configure hardware, and use the desktop from a browser.
 
 This repo is the website plus a small Express server: a landing page (`Navbar` + animated `Hero`)
-plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, `/help/support-ticket`, `/operating-systems/windows`, `/operating-systems/mac`, `/operating-systems/linux`, `/blog`, `/docs`, `/sign-in`, `/sign-up`, `/forgot-password` and `/reset-password` pages. Accounts live in Supabase Auth. There is no state management library or CI yet.
+plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, `/help/support-ticket`, `/operating-systems/windows`, `/operating-systems/mac`, `/operating-systems/linux`, `/blog`, `/docs`, `/privacy`, `/sign-in`, `/sign-up`, `/forgot-password` and `/reset-password` pages. Accounts live in Supabase Auth. There is no state management library or CI yet.
 
 - The product name is **Shellter** (two l's) in all copy. Internal names keep the old spelling: this folder, `package.json`, CSS classes,
   `shelter.svg` and identifiers such as `ShelterScreen`. Never show that spelling to visitors.
@@ -39,11 +39,12 @@ plus `/early-access`, `/about`, `/dashboard`, `/shell-store`, `/infra/regions`, 
 | `/infra/regions` (`RegionsPage`): dotted world map, region list, delay and price | Built; AWS region list, prices are examples, choice is kept in `?region=` only |
 | `/blog` (`BlogPage`) and `/blog/<slug>` (`PostPage`): one folder per category that filters the list through `?category=`, eight articles as cores of a processor on a drawn motherboard, between system logos; an open folder powers only its cores and memory stick | Built; articles were drafted for the owner to review. They state what works today, so update `what-works-on-shellter-today` when that changes, and check dated facts before editing them |
 | `/docs` (`DocsPage`) and `/docs/<slug>` (`GuidePage`): dark hero with a window that lists, searches and previews all guides (arrow keys, Enter, Cmd or Ctrl K), then the four topics on a loop; the guide page has lists whose ticks grow near the pointer. The look follows designs on 21st.dev, the code is our own | 14 guides. They name real buttons and say what is a preview, so update the guide when a page changes. |
+| `/privacy` (`PrivacyPage`): pick an action and see what stays in the browser and what reaches us, then the full policy | Built; a draft the owner and a lawyer must check before launch. It states what the code stores, so update `privacyData.ts` and its date whenever a table, a `localStorage` key or an outside service changes. Before launch add the legal name, a contact address and the company that hosts the site. No terms page yet |
 | Every other destination in `footerData.ts` | No page yet, shown as "Soon"; set `built: true` on a link once its page exists |
 | Primary action | One label everywhere: "Get Early Access" to `/early-access` (hero, footer, About, Regions). The navbar has Log in and Sign up instead, at the owner's request. Do not add competing CTAs |
 | `BrowserHub` below the hero: OS screens in a 3D browser window | Built |
 | `HowItWorks`: three-step interactive demo; sizes are examples, not real plans | Built |
-| `Footer` on every page except sign in and sign up | Built; unbuilt pages show "Soon" instead of a link. No legal pages or social links yet |
+| `Footer` on every page except sign in and sign up | Built; unbuilt pages show "Soon" instead of a link. No terms page or social links yet |
 | `UseCases`: row of five small cards with drawn characters, below `BrowserHub` | Built; link only to pages that work |
 | `Explore`: cards on the landing page that lead to Windows, Shell Store and Regions | Built; add a card only for a page that works |
 | Other landing sections | Not started |
@@ -124,6 +125,7 @@ src/
                            # GrowingShell + shellChambers.ts (nautilus that fills with hardware size), aboutData.ts (all copy)
     Blog/                  # /blog; posts.ts (all articles as data), blogData.ts (categories, copy), CategoryFolder (glass folder adapted from 21st.dev; its outline is also the mask in Blog.css), PostChip (the processor that lists all articles), BoardParts (disk, memory, fan and the traces around it; the wide board has fixed coordinates, so change PostChip.css with it), PostCard ("Keep reading"), PostArt (its drawings, one per article, by slug; an article without one gets the shell)
     Docs/                  # /docs; GuideFinder (the window), TopicLoop, guides.ts (all guides as data), docsData.ts (groups, copy), search.ts (pure, tested in server/docsSearch.test.ts), tone.ts (group color)
+    Privacy/               # /privacy; RecordStage (the two sides), privacyData.ts (actions and policy). The text and contents list come from Docs/Sections.tsx, which guides use too
     Regions/               # /infra/regions; regionsData.ts (regions, example rates), geo.ts (projection, distance, time zone guess), worldData.ts (coastlines, time zone cities), Flag.tsx (SVG flags by country name; emoji flags do not show on Windows), RegionMap
     ShellStore/            # /shell-store page; storeData.ts (catalog, categories, copy), useInstalledApps.ts (localStorage), AppsView, MyAppsView (system switcher)
     ImageStream/           # two rails of cards riding out of the center in 3D, own code after 21st.dev's Image Stream Hero; used by Hero

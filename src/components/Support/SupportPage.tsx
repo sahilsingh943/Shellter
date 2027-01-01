@@ -109,7 +109,7 @@ export function SupportPage() {
                     <label className="support-label" htmlFor={`${id}-message`}>{copy.message}</label>
                     <textarea id={`${id}-message`} name="message" rows={5} maxLength={maxLength.message} placeholder={copy.messagePlaceholder} required />
                   </div>
-                  <p className="support-note">{copy.note}</p>
+                  <p className="support-note">{copy.note} See our <Link className="underline underline-offset-3" to="/privacy">privacy policy</Link>.</p>
                 </>
               ) : (
                 <>

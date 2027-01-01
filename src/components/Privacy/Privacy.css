@@ -1,0 +1,91 @@
+.privacy { max-width: 1120px; margin-inline: auto; padding: 44px 16px 80px; }
+
+.privacy-intro { text-align: center; }
+.privacy-intro h1 { font-size: clamp(2.25rem, 5vw, 3.625rem); font-weight: var(--heading-weight); line-height: 1.15; letter-spacing: var(--heading-spacing); text-wrap: balance; }
+.privacy-intro p { max-width: 36em; margin: 16px auto 0; color: var(--muted-foreground); font-size: 1.125rem; text-wrap: pretty; }
+
+/* A black bar that slides off the words. */
+.privacy-intro h1 span { position: relative; display: inline-block; }
+.privacy-intro h1 span::after { position: absolute; inset: 0.08em -0.1em; border-radius: 6px; background: var(--primary); transform: scaleX(0); transform-origin: right; content: ""; }
+
+.privacy-stage { margin-top: 44px; padding: 12px; border-radius: var(--radius-card); background: #dfe9ff; }
+
+.privacy-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-block: 4px; }
+.privacy-actions label { position: relative; display: flex; align-items: center; gap: 8px; height: 40px; padding-inline: 12px; border-radius: var(--radius-control); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; }
+.privacy-actions label:hover { background: rgb(255 255 255 / 50%); }
+.privacy-actions label:has(:checked) { background: white; }
+.privacy-actions label:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.privacy-actions input { position: absolute; opacity: 0; }
+
+.privacy-sides { display: grid; margin-top: 12px; }
+.privacy-sides section { position: relative; min-width: 0; padding: 20px; border-radius: var(--radius-tile); }
+.privacy-sides h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.privacy-sides h2 + p { font-size: 0.875rem; }
+
+.privacy-browser { background: white; }
+.privacy-browser h2 + p { color: var(--muted-foreground); }
+.privacy-chrome { display: flex; gap: 6px; height: 22px; margin-bottom: 12px; }
+.privacy-chrome i { width: 10px; height: 10px; border-radius: 50%; background: var(--control-border); }
+
+.privacy-shellter { background: var(--primary); color: white; }
+.privacy-shellter h2 + p { color: #b9bfc2; }
+.privacy-mark { display: block; height: 22px; margin-bottom: 12px; }
+.privacy-mark img { border-radius: 5px; }
+
+.privacy-sides dl { margin-top: 16px; }
+.privacy-sides dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--border); font-size: 0.875rem; }
+.privacy-shellter dl > div { border-color: rgb(255 255 255 / 16%); }
+.privacy-sides dt { color: var(--muted-foreground); }
+.privacy-shellter dt { color: #b9bfc2; }
+.privacy-sides dd { font-weight: 500; overflow-wrap: anywhere; }
+.privacy-sides small { display: block; margin-top: 4px; color: #b9bfc2; font-size: 0.8125rem; font-weight: 400; }
+.privacy-bar { display: block; width: 130px; height: 18px; border-radius: 3px; background: #5f686c; }
+.privacy-nothing { display: grid; place-items: center; min-height: 96px; margin-top: 16px; border: 1px dashed currentcolor; border-radius: var(--radius-control); font-weight: 500; opacity: 0.72; }
+
+/* The way from the browser to us; it only moves when something is sent. */
+.privacy-wire { position: relative; justify-self: center; width: 2px; height: 32px; background: #8fa9e0; }
+.privacy-wire i { position: absolute; top: 0; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); opacity: 0; }
+.privacy-wire[data-active="false"] { background: repeating-linear-gradient(#8fa9e0 0 4px, transparent 4px 8px); }
+
+.privacy-note { min-height: 3em; margin-top: 20px; padding-inline: 8px; text-align: center; text-wrap: balance; }
+.privacy-example { margin-block: 8px 4px; color: var(--muted-foreground); font-size: 0.8125rem; text-align: center; }
+
+/* The text and the list of headings come from Docs. */
+.privacy-policy { --tone: #b9ccff; margin-top: 80px; }
+.privacy-policy header h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: var(--heading-weight); line-height: 1.15; letter-spacing: var(--heading-spacing); }
+.privacy-policy section h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: var(--heading-weight); line-height: 1.2; letter-spacing: var(--heading-spacing); }
+
+@media (min-width: 900px) {
+  .privacy { padding: 60px 32px 80px; }
+  .privacy-stage { padding: 20px; }
+  .privacy-sides { grid-template-columns: 1fr 72px 1fr; grid-template-rows: minmax(330px, auto) auto; }
+  .privacy-sides section { padding: 24px; }
+  .privacy-wire { align-self: center; width: 100%; height: 2px; }
+  .privacy-wire i { top: -3px; left: 0; }
+  .privacy-wire[data-active="false"] { background: repeating-linear-gradient(90deg, #8fa9e0 0 4px, transparent 4px 8px); }
+  .privacy-note { grid-column: 1 / -1; min-height: 0; }
+  .privacy-policy { grid-template-columns: 232px minmax(0, 680px); justify-content: center; }
+  .privacy-policy .docs-toc { display: block; }
+  .privacy-policy .docs-toc p { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .privacy-intro h1 span::after { animation: privacy-uncover 800ms 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .privacy-sides dl > div { animation: privacy-arrive 420ms calc(var(--index) * 60ms) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .privacy-wire[data-active="true"] i { animation: privacy-send-down 1.8s linear infinite; }
+  .privacy-wire[data-active="true"] i:nth-child(2) { animation-delay: -0.6s; }
+  .privacy-wire[data-active="true"] i:nth-child(3) { animation-delay: -1.2s; }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .privacy-wire[data-active="true"] i { animation-name: privacy-send; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-actions label { transition: none; }
+}
+
+@keyframes privacy-uncover { from { transform: scaleX(1); } }
+@keyframes privacy-arrive { from { opacity: 0; transform: translateX(-20px); } }
+@keyframes privacy-send { 0% { left: 0; opacity: 0; } 20%, 80% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+@keyframes privacy-send-down { 0% { top: 0; opacity: 0; } 20%, 80% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }

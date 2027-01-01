@@ -89,7 +89,7 @@ export function EarlyAccessPage() {
               </div>
               <button className="early-action" type="submit" disabled={sending}>{sending ? copy.sending : copy.action}</button>
               <p className="early-error" role="alert">{failed && copy.error}</p>
-              <p className="early-note">{copy.note}</p>
+              <p className="early-note">{copy.note} See our <Link className="underline underline-offset-3" to="/privacy">privacy policy</Link>.</p>
             </form>
           )}
         </section>
