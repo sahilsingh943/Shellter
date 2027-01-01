@@ -19,6 +19,7 @@ import { MacPage } from './components/Mac'
 import { macDemo, SandboxPage, windowsDemo } from './components/Sandbox'
 import { ShellStorePage } from './components/ShellStore'
 import { SupportPage } from './components/Support'
+import { TermsPage } from './components/Terms'
 import { UseCases } from './components/UseCases'
 import { WindowsPage } from './components/Windows'
 
@@ -85,6 +86,7 @@ function App() {
           <Route path="/docs" element={<DocsPage />} />
           <Route path="/docs/:slug" element={<GuidePage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<LandingPage />} />
         </Route>
       </Routes>
